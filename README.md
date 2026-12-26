@@ -1,20 +1,39 @@
 # Violet Computer Lab
 
-**[Open SuccessMaker](https://dills122.github.io/successmaker-computer-lab/)** · **[Open Accelerated Reader](https://dills122.github.io/successmaker-computer-lab/#reader)** · [Deployment status](https://github.com/dills122/successmaker-computer-lab/actions/workflows/pages.yml) · [Historical references](docs/research.md)
+**[Open SuccessMaker](https://dills122.github.io/successmaker-computer-lab/)** · **[Open Accelerated Reader](https://dills122.github.io/successmaker-computer-lab/#reader)** · **[Open Cool Math Games](https://dills122.github.io/successmaker-computer-lab/#arcade)** · [Deployment status](https://github.com/dills122/successmaker-computer-lab/actions/workflows/pages.yml) · [Historical references](docs/research.md)
 
 A January morning in a 2004 elementary school computer lab. Press **Return** to let a fictional student sign in, choose **Classroom**, then click the teal laptop. **QuickStart → Assignments** gets you to the same lessons.
 
 [![Five games and the completed sticker book](docs/gameplay.png)](https://dills122.github.io/successmaker-computer-lab/)
 
-This is an unofficial tribute inspired by memories of SuccessMaker Enterprise and Accelerated Reader. It has no affiliation with the publisher or any school. All activities, demo profiles, classroom mail and awards are fictional. The login boxes are buttons. They cannot receive or transmit credentials.
+This is an unofficial tribute inspired by memories of SuccessMaker Enterprise, Accelerated Reader and Cool Math Games. It has no affiliation with the publishers or any school. All activities, demo profiles, classroom mail and awards are fictional. The login boxes are buttons. They cannot receive or transmit credentials.
 
-## Two apps on one Mac
+## Three apps on one Mac
 
-Use the **Accelerated Reader** desktop icon, the book button at the purple login screen or the application menu by the clock. Switch applications without losing your place, even in the middle of a problem. Each application keeps its own fictional student and clears its own session at logout. Reloading clears both.
+Use the desktop shortcuts or the application menu by the clock to switch between apps. You can come back to a half-finished sum or quiz. Each student application has its own fictional profile and clears its own session at logout. Arcade games keep their progress until you start that game over or reload the lab. Reloading clears all three sessions.
+
+## Cool Math Games
+
+[![Classroom directory, Snow Cone Stand, Moon Mail and Glow Grid](docs/arcade.png)](https://dills122.github.io/successmaker-computer-lab/#arcade)
+
+The simulated browser is a local school directory inspired by [a screenshot from 2004](https://www.webdesignmuseum.org/gallery/cool-math-games-in-2004). All six games, their illustrations and their levels are original. The address bar is scenery. **Links** opens a list of optional online references, including two games on Coolmath’s own website.
+
+| Game | How to play |
+| --- | --- |
+| Snow Cone Stand | Check the forecast, buy ice and set your price. Try to clear $30 in profit by Friday. |
+| Moon Mail | Deliver three letters. Hold the arrow buttons or keys to steer and thrust. Keep both speeds green on landing. P pauses or resumes. |
+| Glow Grid | Turn wire tiles to light every bulb. Each of the four boards starts from a connected circuit. |
+| Bubble Sums | Pair bubbles to make 10, 12, 15 and 20. Try for ten guesses per round. |
+| Number Hike | Follow the signs in order while stepping on every square once. Use the arrow keys or click adjacent squares. |
+| Fraction Flags | Paint six flags to match the fractions. Click a square again to erase it. |
+
+Use **Home** or **Escape** to return to the directory. **Back** and **Forward** retrace your visits. Try the dice banner for a random game.
+
+## Accelerated Reader
 
 [![Reader menu and quiz above the SuccessMaker column exercise and reading toolbar](docs/classroom.png)](https://dills122.github.io/successmaker-computer-lab/#reader)
 
-In **Reader**, select a student and choose **Login**. Open **Reading Practice**, select a title and choose **Read** to turn its pages. The literacy and newspaper options have their own readings. Click **Take Quiz** for five questions. Choose A–D or 1–4 and press Return. Review your answers and check the record or your three-point goal. A score of at least 3 out of 5 earns a proportion of the available points. Only the best result for each title counts. This is a demo scoring system.
+In **Reader**, select a student and choose **Login**. Open **Reading Practice**, select a title and choose **Read** to turn its pages. The literacy and newspaper options have their own readings. Click **Take Quiz** for five questions. Choose A–D or 1–4 and press Return. Print a take-home report, review your answers and check the record or your three-point goal. A score of at least 3 out of 5 earns a proportion of the available points. Only the best result for each title counts. This is a demo scoring system.
 
 ## At your desk
 
@@ -29,7 +48,7 @@ In **Reader**, select a student and choose **Login**. Open **Reading Practice**,
 | Rocket Math | Click a planet or aim with the arrow keys and fire with Space. |
 | Turtle Trails | Plan with the arrow keys or adjacent squares. Collect the stars and reach the boat. |
 
-The circular tools in reading and math include a worked example and a current-session graph. Repeat uses a local English voice when available and always shows the text.
+The circular tools in reading and math include a worked example and a current-session graph. Choose the owl and then **Practice** for a guided math example. A correct answer earns a yellow ribbon. The report counts first tries separately. Repeat uses a local English voice when available and always shows the text.
 
 Every completed lesson adds a sticker to the book. Earn all eight for a printable certificate. The speaker in the menu bar toggles sound effects. Use **F1** for help or **Escape** to leave an activity. Logging out or reloading clears your visit.
 
@@ -49,11 +68,17 @@ npx playwright-core install chromium
 npm run check
 ```
 
-You can also set `CHROME_BIN` to an existing Chrome executable. After installing the corresponding Playwright browsers, run both `node tests/browser.cjs chromium webkit firefox` and `node tests/reader.cjs chromium webkit firefox`.
+You can also set `CHROME_BIN` to an existing Chrome executable. After installing the corresponding Playwright browsers, run the following checks.
+
+```sh
+node tests/browser.cjs chromium webkit firefox
+node tests/reader.cjs chromium webkit firefox
+node tests/arcade.cjs chromium webkit firefox
+```
 
 ## Publishing
 
-Pull requests to `main` run the build and browser tests for both apps. Pushes to `main` and manual runs on that branch also deploy the checked `dist` folder through the GitHub Pages environment. Only the playable file goes to Pages.
+Pull requests to `main` run the build and browser tests for all three apps. Pushes to `main` and manual runs on that branch also deploy the checked `dist` folder through the GitHub Pages environment. Only the playable file goes to Pages.
 
 ## Credits
 

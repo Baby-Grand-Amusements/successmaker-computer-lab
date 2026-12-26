@@ -60,7 +60,6 @@ const library=[
 ];
 const readerNode=$('#readingApp'),readerFoot=$('#readingFoot');
 const studentNames=['Jamie Park','Maya Chen','Sam Rivera'];
-let readerActive=false;
 function newReader(){return {page:'roster',profile:user,kind:0,book:0,leaf:0,record:{},picks:[],idx:0,answer:-1}}
 let ar=newReader();
 const arButton=(cmd,title,attr='')=>button('ar_'+cmd,title,'arButton',attr);
@@ -70,23 +69,9 @@ const arTotal=()=>library.reduce((n,b,i)=>n+pointsFor(b,ar.record[i]?.best||0),0
 const arInfo=()=>'<div class="arIdentity">Class &nbsp; Ms. Reed’s third grade<br>Name &nbsp; '+arStudent()+' &nbsp; · &nbsp; ID '+(3061+ar.profile)+'</div>';
 const arPencil='<i class="arPencil" aria-hidden="true"></i>';
 const arSections=['Reading Practice','Literacy Skills','Other Reading'];
-function setReader(on){
- readerActive=on;
- scene.hidden=foot.hidden=on;
- readerNode.hidden=readerFoot.hidden=!on;
- const label=on?'Accelerated Reader Student':'SuccessMaker';
- $('#bar h1').textContent=label+' • Unofficial Demo';
- $('#appmenu span').textContent=on?'Accelerated Reader':'SuccessMaker';
- $('#appmenu use').setAttribute('href',on?'#readerBook':'#app');
- frame.setAttribute('aria-label',label);
- $('[data-menu=utility]').textContent=on?'Commands':'Window';
-}
 function openReader(){
- if(playing)login();
- frame.hidden=false;
- if(frame.classList.contains('rolled'))shade();
  if(ar.page==='roster'&&!readerNode.childElementCount)ar.profile=user;
- setReader(true);place();renderReader();
+ showApp('reader');renderReader();
 }
 function exitReader(){
  const quit=()=>{ar=newReader();readerNode.replaceChildren();openApp()};
@@ -108,7 +93,7 @@ function readerHelp(){
   list:'Select a title. Click Read to open it or Take Quiz if you already know the story.',
   book:'Turn the pages with the arrow keys. You can return to the list or begin the quiz.',
   quiz:'Pick A, B, C or D. Click Next or press Return. You can change your choice until you move on.',
-  result:'Click Review to see how your answers compare with the correct ones.',
+  result:'Print a fictional take-home report or click Review to check the answers.',
   review:'Your choice is listed first, followed by the correct answer.',
   records:'The best result for each title counts toward your points. Logging out clears the record.',
   goals:'This visit’s goal is three points. Score at least three out of five to earn points. Replays can improve your best score.'
@@ -127,6 +112,20 @@ function readerRecord(goals){
   const r=ar.record[i];
   return '<div class="arRow"><span>'+b.title+'</span><span>'+(r?.count||0)+'</span><span>'+(r?r.last*20+'%':'—')+'</span><span>'+(r?r.best*20+'%':'—')+'</span><span>'+pointsFor(b,r?.best||0).toFixed(1)+'</span></div>';
  }).join('')+'<small>Total &nbsp; '+total.toFixed(1)+' points</small></div>';
+}
+function takeHome(b){
+ const {last:n,when}=ar.record[ar.book];
+ const greeting=n===5?'A perfect score':n>=3?'Good reading':'Keep practicing';
+ return '<div class="goalSheet takeHome">'+
+  '<header><b>Accelerated Reader</b><span>'+when+'</span></header>'+
+  '<h2>'+arSections[b.kind]+' TOPS Report</h2>'+
+  '<p>Maple Grove Elementary &nbsp; • &nbsp; Ms. Reed’s third grade</p>'+
+  '<h3>'+greeting+', '+arStudent()+'!</h3>'+
+  '<p><b>'+b.title+'</b> &nbsp; by '+b.author+'</p>'+
+  '<p>Quiz No. '+b.id+' &nbsp;&nbsp;&nbsp; Book level '+b.level+'</p>'+
+  '<div class="topsScore"><strong>'+n+' of 5 correct &nbsp; '+n*20+'%</strong><b>'+pointsFor(b,n).toFixed(1)+' of '+b.points.toFixed(1)+' points</b></div>'+
+  '<p>Total points this visit &nbsp; '+arTotal().toFixed(1)+' &nbsp; (best scores)</p>'+
+  '<footer>Parent signature ____________________ &nbsp; <b>Demo copy</b></footer></div>';
 }
 function renderReader(){
  const b=library[ar.book];
@@ -153,9 +152,8 @@ function renderReader(){
   body='<div class="arTest"><header>'+icon('readerBook')+arStudent()+'<b>'+arPencil+b.title+'</b></header><p>'+q[0]+'</p><div class="responses">'+ar.order[ar.idx].map((num,i)=>button('ar_option'+i,'<b>'+'ABCD'[i]+'.</b><span>'+q[num]+'</span>','response','aria-pressed="'+(ar.answer===i)+'"')).join('')+'</div><div class="arBottom"><span>Question '+(ar.idx+1)+' of 5 &nbsp;&nbsp; '+arSections[ar.kind]+'</span>'+arButton('cancel','Stop')+arButton('next',ar.idx===4?'Finish':'Next >',ar.answer<0?'disabled':'')+'</div></div>';
   status='Choose A, B, C or D.';
  }else if(ar.page==='result'){
-  title='Quiz Results';const n=ar.record[ar.book].last;
-  body='<div class="goalSheet">'+decal(n>=3?11:0)+'<h2>'+b.title+'</h2><strong>'+n+' of 5 correct &nbsp; · &nbsp; '+n*20+'%</strong><p>'+pointsFor(b,n).toFixed(1)+' points on this quiz</p><p>Reading total &nbsp; '+arTotal().toFixed(1)+' points</p></div>';
-  commands=arButton('review','Review')+arButton('records','Record')+arButton('menu','Done');
+  title='Quiz Results';body=takeHome(b);
+  commands=arButton('print','Print…')+arButton('review','Review')+arButton('records','Record')+arButton('menu','Done');
  }else if(ar.page==='review'){
   title='Review • '+b.title;
   body='<div class="arReview">'+b.questions.map((q,i)=>'<div><b>'+(i+1)+'. '+q[0]+'</b><p>'+ (ar.picks[i]===1?'✓ '+q[1]:'Your answer — '+q[ar.picks[i]]+' &nbsp; | &nbsp; Correct — '+q[1])+'</p></div>').join('')+'</div>';
@@ -166,7 +164,7 @@ function renderReader(){
  }
  readerNode.dataset.page=ar.page;
  readerNode.innerHTML=title?'<h2 class="arTitle">'+title+'</h2>'+body+'<div class="arControls">'+commands+'</div>':body;
- readerFoot.innerHTML=button('help','?','classic tiny','aria-label="Reader help"')+'<span class="hint">'+status+'</span>'+opener('SuccessMaker','open');
+ readerFoot.innerHTML=button('help','?','classic tiny','aria-label="Reader help"')+'<span class="hint">'+status+'</span>'+arcadeLink()+opener('SuccessMaker','open');
  readerNode.focus({preventScroll:true});live(title||b.questions[ar.idx][0]);
 }
 
@@ -176,6 +174,7 @@ function readerAction(cmd){
  if(cmd==='help')return readerHelp();
  if(cmd==='about')return popup('About Accelerated Reader','<div class="about">'+icon('readerBook')+'<strong>Accelerated Reader Student</strong></div><p>Unofficial classroom demo inspired by Mac screenshots of version 6.1. Stories, questions, authors, book levels and scoring are illustrative. No school account or real book data is used.</p>',[['Sources…',sourcesPanel],['OK']]);
  if(cmd==='quit')return exitReader();
+ if(cmd==='print'&&ar.page==='result')return window.print();
  if(cmd==='logout')return ask('Log out of Reader?','Your reading record will be cleared. Your SuccessMaker session stays open.','Log Out',()=>{ar=newReader();renderReader()});
  if(cmd.startsWith('profile')||cmd.startsWith('pick')){
   const roster=cmd.startsWith('profile');
@@ -203,7 +202,8 @@ function readerAction(cmd){
   ar.picks.push(ar.order[ar.idx][ar.answer]);ar.answer=-1;
   if(++ar.idx===5){
    const score=ar.picks.filter(n=>n===1).length,prior=ar.record[ar.book];
-   ar.record[ar.book]={last:score,best:Math.max(score,prior?.best||0),count:1+(prior?.count||0)};
+   const when=schoolTime().toLocaleString('en-US',{dateStyle:'short',timeStyle:'short'});
+   ar.record[ar.book]={last:score,when,best:Math.max(score,prior?.best||0),count:1+(prior?.count||0)};
    ar.page='result';blip('yes');
   }
  }else if(cmd==='cancel')return ask('Stop this quiz?','This unfinished quiz will be left out of your record.','Stop',()=>arGo('list'));

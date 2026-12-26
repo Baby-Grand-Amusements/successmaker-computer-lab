@@ -12,7 +12,9 @@ let code = insert(read('src/lab.js'), '// SHARED', read('src/desktop.js'));
 code = insert(code, '// GAMES', read('src/games.js'));
 code = insert(code, '// READER', read('src/reader.js'));
 code = insert(code, '// CLASSIC', read('src/classic.js'));
-let css = ['desktop', 'edition', 'games', 'classic', 'reader'].map(s => read('src/' + s + '.css')).join('\n');
+const arcadeFiles = ['arcade','stand','moon','puzzles'];
+code = insert(code, '// ARCADE', arcadeFiles.map(s => read('src/' + s + '.js')).join('\n'));
+let css = ['desktop', 'edition', 'games', 'classic', 'reader', ...arcadeFiles].map(s => read('src/' + s + '.css')).join('\n');
 let html = insert(read('src/index.html'), '<!--PICTURES-->', read('assets/icons.svg'));
 code = insert(code, 'ROOM_ASSET', read('assets/room.webp', 'base64'));
 for (const [token,name] of Object.entries({PORTRAIT_ASSET:'portrait',SCENE_SHEET:'locations',STICKER_SHEET:'sprites'})) {

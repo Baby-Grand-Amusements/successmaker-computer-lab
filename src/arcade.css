@@ -1,0 +1,64 @@
+#arcShortcut span{font-style:italic}
+.listing{flex-wrap:wrap;padding:8px;gap:10px}
+@media(max-height:650px){.desktop{gap:10px}.desktop svg{width:34px;height:34px}}
+@media(max-height:560px){.desktop{display:grid;grid-template-columns:1fr 1fr;width:200px;height:max-content}}
+@media(max-width:740px),(max-height:560px){
+ .foot .switchReader span{display:none}
+ #foot:has(#profiles){gap:4px}
+ #foot:has(#profiles) .switchReader{padding-inline:3px}
+}
+@media(max-width:390px){#foot:has(#profiles) .tiny{display:none}}
+@media(max-width:344px){#foot:has(#profiles) .classic,#foot:has(#profiles) #profiles{padding-inline:2px;font-size:11px}}
+@media(max-width:740px) and (min-height:calc(75vw + 305px)){
+ body:has(.window:not([hidden]):not(.rolled)) .desktop{display:flex;flex-direction:row;justify-content:space-evenly;inset:calc(var(--bar) + 8px) 0 auto;width:100%;align-items:start;gap:4px}
+ .window:not(.rolled) #foot:has(#profiles) .switchReader{display:none}
+ .window:not(.rolled) #foot:has(#profiles) .tiny{display:block}
+ .window:not(.rolled) #foot:has(#profiles){gap:6px}
+ .desktop button:is([data-do=drive],[data-do=folder],[data-do=trash]){display:none}
+ body:has(.window[hidden],.window.rolled) .desktop button{display:grid}
+}
+#arcadeApp{background:black}
+.webTools{height:5.9cqw;display:flex;align-items:center;gap:1cqw;box-shadow:inset 0 .17cqw #fff,inset 0 -.35cqw #939393;background:linear-gradient(#eee,#c5c5c5);padding:0 .85cqw;color:black;font-size:1.85cqw}
+.webTools button{display:flex;align-items:center;gap:.54cqw;font-weight:bold;height:4.6cqw;border:.2cqw solid transparent;padding:0 .55cqw}
+.webTools button:hover:enabled{border:.2cqw outset white}
+.webTools button:active:enabled{border-style:inset}
+.webTools button b{font-size:2.56cqw;text-shadow:.12cqw .12cqw white}
+.webTools button:enabled b{color:#24589b}
+.webTools span{flex:1;font:1.92cqw/3.02cqw Arial,sans-serif;background:white;border:.28cqw inset #ededed;padding-left:.6cqw;white-space:nowrap;overflow:hidden}
+.webTools svg{width:4.6cqw;height:4.6cqw}
+#webPage{height:69.1cqw;position:relative;overflow:hidden;font:bold 2.25cqw/1.18 Arial,sans-serif;color:white;text-align:center}
+.webDirectory{position:relative;width:87%;margin:.65cqw auto;border:.43cqw solid #ec3926;background:black;font-size:2cqw}
+.webDirectory button{color:#68b3f9;font-weight:bold;text-decoration:underline}
+.webDirectory button:hover{color:#fff746}
+.webLinks,.webBottom{display:flex;justify-content:center;gap:1.05cqw;align-items:center;color:white;height:4.35cqw;font-size:1.87cqw}
+.webLinks button:first-child{color:#39e8d7}
+.webLinks button:nth-child(2){color:#ff66e3}
+.webLinks button:last-child{color:#8fff30}
+.webLinks b{color:#fff438}
+.webLogo{display:flex;align-items:center;justify-content:center;gap:.65cqw;border-block:.43cqw solid #ed3221;height:13.4cqw}
+.webLogo>svg{height:12.2cqw;width:15.6cqw;transform:rotate(41deg)}
+.webLogo h2{width:60cqw;height:12cqw}
+.webLogo text{font:1000 75px Georgia,serif;fill:#fa4126;paint-order:stroke fill;stroke:#fff53a;stroke-width:4.3px;text-shadow:3px 4px #903114}
+.webLogo i{color:#ffe400;font-size:5cqw;margin:0 .65cqw 4.5cqw 1.2cqw}
+.webNews{border:.36cqw solid #398fef;margin:.78cqw;height:4.76cqw;line-height:4cqw;color:white;font-size:2.07cqw}
+.webNews b,.webFeature strong{color:#fffa38}
+.webNews strong{color:#77ff29}
+.webFeature{text-align:left;padding:.9cqw 1.6cqw;border-block:.42cqw solid #ee3826;font-size:3.08cqw;line-height:1.2}
+.webFeature small{font-size:2.18cqw;color:#ff503d}
+.webFeature p{font-size:2.06cqw;margin-top:.39cqw}
+.gameLinks{display:grid;grid-template-columns:repeat(3,1fr);width:95%;margin:1.14cqw auto;border:solid #f8f435;border-width:.26cqw 0 0 .26cqw}
+.gameLinks button{display:flex;align-items:center;justify-content:center;gap:.68cqw;border:solid #f8f435;border-width:0 .26cqw .26cqw 0;height:9.6cqw;font-size:2.14cqw}
+.gameLinks svg{width:6cqw;height:6.9cqw}
+.gameLinks button:hover{background:#03134e}
+.gameLinks button:hover svg{transform:rotate(-10deg) scale(1.08)}
+.webDirectory .webBanner{width:97%;display:flex;align-items:center;justify-content:space-evenly;border:.48cqw solid #397df4;margin:.83cqw auto .27cqw;height:8.63cqw;text-decoration:none;letter-spacing:-.06cqw;background:linear-gradient(110deg,#041053,black 32% 68%,#041053)}
+.webBanner b{font-size:3.33cqw;color:white;transform:rotate(-3deg)}
+.webBanner strong{font:bold 3.78cqw/1 Impact,"Arial Black",sans-serif;word-spacing:.56cqw;letter-spacing:-.09cqw;color:#ffdb3a;paint-order:stroke fill;-webkit-text-stroke:.68cqw #de2014}
+.webBanner:hover strong{color:white}
+.webBanner svg{width:8.3cqw}
+.webBanner svg:last-child{transform:rotate(-47deg)}
+.webBottom{font-size:1.8cqw;height:3.5cqw;gap:0}
+#webPage .gameButton{font:bold 2.45cqw/1 Arial,sans-serif;min-height:5.8cqw;padding:.72cqw 1.67cqw;border:.43cqw outset #ffea79;border-radius:1.16cqw;background:linear-gradient(#fffaaa,#ffb91a);box-shadow:0 .3cqw 0 .18cqw #321631;color:#241637}
+#webPage .gameButton:hover:enabled{filter:brightness(1.13)}
+#webPage .gameButton:active:enabled{border-style:inset;transform:translateY(.22cqw)}
+#webPage .gameButton:disabled{filter:grayscale(.96);opacity:.61}

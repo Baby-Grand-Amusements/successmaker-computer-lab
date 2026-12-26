@@ -1,0 +1,10 @@
+.standArt{position:absolute;inset:0}
+.standProfit{position:absolute;left:3cqw;top:1.2cqw;color:#172258;padding:.56cqw 1.7cqw;font-size:2.53cqw;background:#fffdc2;border:.35cqw solid #652626;border-radius:2cqw}
+.standPaper{position:absolute;inset:4cqw 2.7cqw 4cqw 56.5cqw;display:flex;flex-direction:column;justify-content:space-around;padding:1.2cqw 2cqw 2cqw;background:repeating-linear-gradient(transparent 0 3.66cqw,#bfddf4 3.66cqw 3.8cqw),#fffdec;color:#182564;border:.34cqw solid #9b6331;box-shadow:.52cqw .57cqw #61311b80;font-size:2.52cqw}
+.standPaper h2{font:bold 3.43cqw/1 Georgia,serif;color:#d12c18}
+.standLine,.standAdjust{display:flex;align-items:center;justify-content:space-between}
+.standLine b{color:#156339;font-size:2.91cqw}
+.standAdjust strong{width:10cqw;font-size:3.11cqw}
+.standAdjust b{text-align:left;width:8.6cqw}
+.standAdjust .gameButton{width:6.47cqw;font-size:3cqw!important}
+#webPage .standPaper>.gameButton{background:linear-gradient(#74dd3e,#278823);border-color:#86ed40;color:white;text-shadow:0 .16cqw #12391d;font-size:2.87cqw;min-height:6.46cqw}

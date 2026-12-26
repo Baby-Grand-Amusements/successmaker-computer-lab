@@ -32,3 +32,17 @@ The [Pearson school proposal, page 4](https://agenda.brevardschools.org/publishi
 The original screenshots show password prompts. This demo skips them. Its built-in story reader, books, student names, quiz IDs, difficulty levels, points and feedback were created for this project. No publisher software, downloaded course content or original quiz questions are included.
 
 [![The project's two student applications](classroom.png)](https://dills122.github.io/successmaker-computer-lab/#reader)
+
+## Classroom clues in print
+
+[Cheryl Manning’s 2004 dissertation](https://stars.library.ucf.edu/etd/211/) describes the Math Concepts and Skills rewards and tutorial tools. The [searchable text](https://www.academia.edu/127281232/The_effect_of_the_Math_Concepts_and_Skills_MCS_computer_program_on_standardized_test_scores_at_a_middle_school_in_east_central_Florida) mentions a yellow ribbon and points for correct answers. [Pikula’s screens on PDF page 55](https://files.eric.ed.gov/fulltext/ED455837.pdf#page=55) illustrate the owl, feedback and contextual tools. The owl in this lab offers a two-step example and each correct math problem earns one ribbon point. The examples, point value and placement are design choices.
+
+[Fruitland Library’s 2006–07 presentation](https://www.slideshare.net/slideshow/accelerated-reader-powerpoint-16994520/16994520) describes bringing a TOPS report home. A [2007 training packet with a dated sample, page 15](https://doczz.net/doc/3286288/vocabulary-practice-quizzes) gives a vocabulary quiz example. The printable report borrows that routine and adapts it to our quizzes. Its layout is an interpretation based on slightly later evidence. A [2003 field study, pp. 268–269](https://uk.renaissance.com/wp-content/uploads/2010/12/Computerised%20formative%20assessment%20of%20reading%20comprehension.pdf#page=2) describes four answer choices and a default of one attempt. Our short stories allow replays so students can experiment with the interface.
+
+## The games directory
+
+[Web Design Museum’s 2004 Cool Math Games screenshot](https://www.webdesignmuseum.org/gallery/cool-math-games-in-2004) shows a black page, small multicolored navigation, a ringed planet, red section borders, a featured title and a yellow grid with blue underlined links. The directory lists Lemonade Stand, Lunar Lander, All Lights, Tower of Hanoi, several arithmetic challenges and others. The [teacher guide](https://www.coolmath4teachers.com/cool-math-games.html) describes using simulation and strategy games in class. It does not date individual releases.
+
+[![Arcade directory and three games from this project](arcade.png)](https://dills122.github.io/successmaker-computer-lab/#arcade)
+
+The lab’s six links lead to original browser games. We drew a new directory header, added a dice banner in place of advertising, and built local Back, Forward and Home controls. The portal, fictional intranet address and game art are new. No archived games or assets are bundled. **Links** points to the museum and to the official [Lemonade Stand](https://www.coolmathgames.com/0-lemonade-stand) and [Tower of Hanoi](https://www.coolmathgames.com/0-tower-of-hanoi) pages. Those sites may offer different versions today.
