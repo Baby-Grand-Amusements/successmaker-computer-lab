@@ -58,6 +58,12 @@ async function run(page, file, engine) {
   assert.equal(await page.locator('#digits').innerText(), '5');
   await key('2');
   await key('Enter');
+  assert.match(await page.locator('.yellowRibbon').innerText(),/1 point/);
+  await study('tutor');
+  await page.locator('dialog .actions').getByText('Practice').click();
+  for (const n of ['4','24']) await page.locator('dialog .actions').getByText(n,{exact:true}).click();
+  assert.match(await page.locator('dialog').innerText(),/16 . 8 = 24/);
+  await ok();
   await study('chart');
   assert.match(await page.locator('dialog').innerText(), /0% right/);
   await ok();
@@ -113,6 +119,14 @@ async function run(page, file, engine) {
     }
     await screen('result');
     assert.match(await page.locator('.goalSheet').innerText(),new RegExp(right+' of 5'));
+    assert.match(await page.locator('.takeHome h2').innerText(),/TOPS Report/);
+    if(book===0 && right===5){
+      await page.emulateMedia({media:'print'});
+      assert(await page.locator('.takeHome footer').isVisible());
+      assert(!await page.locator('.system').isVisible());
+      assert(!await page.locator('.arControls').isVisible());
+      await page.emulateMedia({media:'screen'});
+    }
     await ar('review');
     assert.equal(await page.locator('.arReview b').count(),5);
     await ar('menu');

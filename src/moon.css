@@ -1,0 +1,11 @@
+.moon{background:#070714;height:100%;position:relative}
+.moon>svg{width:100%;height:50cqw}
+.moonStats{display:flex;justify-content:space-around;align-items:center;background:#171630;height:7.3cqw;border-bottom:.35cqw solid #7466b5}
+.moonStats *{font:bold 2.68cqw/1 Courier,monospace;color:#7df797}
+.moonStats .warning{color:#ff746e}
+.moonStats b{color:#ffed52;font-style:italic}
+.flightKeys{height:11.7cqw;display:flex;align-items:center;justify-content:center;gap:2.8cqw;background:linear-gradient(#484368,#13152a);touch-action:none}
+.flightKeys .burn{touch-action:none;min-height:8.32cqw;width:21cqw;background:linear-gradient(#abf4ff,#4268be);border:.54cqw outset #96bffa;border-radius:1cqw;font:bold 3.21cqw/1 Arial;color:#070838}
+.flightKeys .burn:active{border-style:inset;background:#ff9940}
+.flightNotice{position:absolute;left:12%;width:76%;top:25cqw;padding:1.76cqw;background:#09052ee8;border:.46cqw double #8be4ff;font-size:2.82cqw;line-height:1.5}
+.flightNotice p{margin:0 auto 1.4cqw}

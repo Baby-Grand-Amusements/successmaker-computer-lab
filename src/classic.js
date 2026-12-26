@@ -95,7 +95,29 @@ function studyAction(cmd){
   if(!done)tries++;
   return popup('Worked Example',reading?'<p>'+prompt+'</p><p><strong>'+choices[correct]+'</strong></p><p>'+clue+'</p>':'<p><b>'+a+' '+op+' '+b+' = '+answer+'</b></p><p>'+hint+'</p><p>'+explainSum(a,b,op)+'</p>');
  }
- if(cmd==='tutor')return popup('Tutor','<div class="about"><svg viewBox="0 0 44 44">'+toolsArt[2]+'</svg><b>'+(reading?title:'Think it through')+'</b></div><p>'+(reading?clue:hint)+'</p>');
+ if(cmd==='tutor'){
+  if(reading)return popup('Tutor',owlTip(title,clue));
+  const [x,y,sign]=[[16,8,'+'],[37,8,'−'],[4,6,'×']][current];
+  const prompts=[
+   [['How much do we add to 16 to make 20?',4,6],['That leaves 4 of the 8. What is 20 + 4?',24,28]],
+   [['Start with 37. What is 37 minus 10?',27,17],['We took away 2 too many. What is 27 + 2?',29,25]],
+   [['Make two groups of 6. How many is that?',12,8],['Double that to get four groups. What is 12 + 12?',24,18]]
+  ][current];
+  const practice=(step=0,retry=false)=>{
+   const [line,right,other]=prompts[step];
+   const buttons=shuffled([right,other]).map(n=>[String(n),()=>{
+    blip(n===right?'yes':'try');
+    if(n!==right)return practice(step,true);
+    if(step===0)return practice(1);
+    popup('Tutor',owlTip('Good work!',x+' '+sign+' '+y+' = '+right+'. Try that same idea on your own problem.'));
+   }]);
+   popup('Tutor',owlTip('Practice • '+x+' '+sign+' '+y,(retry?'Try once more. ':'')+line),[['Back'],...buttons]);
+  };
+  return popup('Tutor',owlTip('Think it through',hint),[['Practice',()=>practice()],['OK']]);
+ }
+}
+function owlTip(title,tip){
+ return '<div class="about"><svg viewBox="0 0 44 44">'+toolsArt[2]+'</svg><b>'+title+'</b></div><p>'+tip+'</p>';
 }
 function explainSum(a,b,op){
  if(op==='×')return Array(a).fill(b).join(' + ')+' = '+a*b+'.';
@@ -120,7 +142,7 @@ function counters(n){
 function progressChart(){
  const attempted=current+Number(done),miss=attempted-score;
  const row=(t,n,c)=>'<div class="chartLine"><span>'+t+'</span><div><i style="width:'+(n*100/3)+'%;background:'+c+'"></i></div><b>'+n+'</b></div>';
- popup('Session Report','<div class="oldReport"><strong>'+labels[selection]+'</strong>'+row('First try',score,'#6ae363')+row('Practice',miss,'#ffb75d')+'<p>'+(attempted?Math.round(score/attempted*100)+'% right on the first try':'No exercises finished yet.')+'</p></div>',[['Done']]);
+ popup('Session Report','<div class="oldReport"><strong>'+labels[selection]+'</strong>'+(selection===2?'<p>'+attempted+' ribbon points</p>':'')+row('First try',score,'#6ae363')+row('Practice',miss,'#ffb75d')+'<p>'+(attempted?Math.round(score/attempted*100)+'% right on the first try':'No exercises finished yet.')+'</p></div>',[['Done']]);
 }
 const paints=['#22325d','#d52d3b','#15813d','#ffcf29','#fafafa'];
 function showInk(){

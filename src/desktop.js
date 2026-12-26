@@ -24,8 +24,9 @@ function toggleSound(){
 // Local Mac-style desktop
 const clockStart=Date.now();
 let showDate=false;
+const schoolTime=()=>new Date(2004,0,22,9,41,Math.floor((Date.now()-clockStart)/1000));
 function time(){
- const date=new Date(2004,0,22,9,41,Math.floor((Date.now()-clockStart)/1000));
+ const date=schoolTime();
  const message=date.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
  const reading=date.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
  $('#clock').textContent=showDate?message:reading;
@@ -44,6 +45,7 @@ function popup(title,html,buttons=[['OK']]){
   b.onclick=()=>{dialog.close();callback?.()};
   row.append(b);
  });
+ pauseFlight();
  dialog.showModal();
  row.lastElementChild.focus({preventScroll:true});
 }
@@ -63,6 +65,7 @@ function place(x=0,y=0){
 function shade(){
  const y=frame.getBoundingClientRect().top;
  const rolled=frame.classList.toggle('rolled');
+ if(rolled)pauseFlight();
  const b=$('#bar [data-do=shade]');
  b.setAttribute('aria-expanded',String(!rolled));
  b.title=rolled?'Roll down window':'Roll up window';b.setAttribute('aria-label',b.title);
@@ -95,7 +98,7 @@ function closeMenu(focus=false){
  menu.hidden=true;menuSource=null;
 }
 function openMenu(source,keyboard=false){
- closeMenu();menuSource=source;source.setAttribute('aria-expanded','true');
+ pauseFlight();closeMenu();menuSource=source;source.setAttribute('aria-expanded','true');
  menu.replaceChildren();
  menuItems(source.dataset.menu).forEach(item=>{
   if(!item){menu.append(document.createElement('hr'));return}

@@ -77,3 +77,19 @@ button.arRow:hover{background:#e5edff}
  .response{font-size:3.2cqw}
 }
 @media(max-width:360px){#foot:has(.switchReader) .classic{font-size:11px;padding-inline:3px}}
+.goalSheet.takeHome{inset:9cqw 8cqw 10cqw;align-content:space-between;gap:0;padding:2.2cqw 4cqw;font-size:2.16cqw;color:#101010;border:0;box-shadow:.32cqw .49cqw #193f66}
+.takeHome header,.takeHome footer,.topsScore{display:flex;justify-content:space-between;align-items:center;width:100%}
+.takeHome header{border-bottom:.22cqw solid black;padding-bottom:.71cqw}
+#readingApp .takeHome h2{font:bold 3.65cqw/1 Georgia,serif}
+.takeHome h3{font-size:3cqw}
+.topsScore{border-block:.45cqw double black;padding:1.67cqw 1cqw;font-size:2.52cqw}
+.topsScore strong{color:black;font-size:2.91cqw}
+.takeHome footer{padding:2.1cqw 0 .6cqw}
+@media print{
+ body:has(#readingApp[data-page=result]:not([hidden])){display:block;height:auto;overflow:visible;background:white}
+ body:has(#readingApp[data-page=result]:not([hidden])) :is(.wallpaper,.system,.desktop,.titlebar,.foot,.arTitle,.arControls){display:none!important}
+ .window:has(#readingApp[data-page=result]:not([hidden])){width:100%!important;position:static;transform:none!important;border:0;padding:0;margin:0;box-shadow:none}
+ #readingApp[data-page=result]:not([hidden]){display:block;background:white;box-shadow:none}
+ #readingApp[data-page=result]::before{display:none}
+ .takeHome{inset:0!important;box-shadow:none!important}
+}

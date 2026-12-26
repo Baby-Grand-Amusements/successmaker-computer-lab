@@ -1,0 +1,43 @@
+.puzzleStage{height:100%;display:flex;justify-content:space-evenly;align-items:center}
+.puzzleInfo{width:30cqw;line-height:1.24;font-size:2.64cqw}
+.puzzleInfo h2{font:bold italic 4.5cqw/1 Georgia,serif;letter-spacing:-.18cqw;text-shadow:.27cqw .32cqw #071739}
+.puzzleInfo p{margin:3cqw 0}
+.puzzleInfo strong{font-size:3.31cqw;color:#ffff4b}
+.glowStage{background:repeating-linear-gradient(#11123e 0 .26cqw,#1a1c51 .26cqw .51cqw)}
+.glowStage h2{font:bold italic 5.3cqw/1 "Arial Black",Arial,sans-serif;color:#77fff6;text-shadow:.33cqw .23cqw #5a2bb3,0 0 1cqw #03c5ff}
+.wireGrid,.trailMap,.flagCloth{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr);width:61cqw;height:61cqw;border:.68cqw ridge #92add3;box-shadow:.53cqw .6cqw .21cqw #0a173a7d}
+.wireGrid button{background:radial-gradient(#135084,#0a1845);border:.18cqw solid #5172a9;stroke:#537f98;min-width:0;min-height:0}
+.wireGrid button.lit{stroke:#47ffef}
+.wireGrid .lit svg{filter:drop-shadow(0 0 .39cqw #20e1ff)}
+.wireGrid .fixed{box-shadow:inset 0 0 0 .45cqw #f6d55c}
+.wireGrid button:hover:enabled{background:#233d94}
+.bubbleStage{height:100%;display:grid;align-content:space-evenly;align-items:center;grid-template-columns:repeat(3,1fr);background:radial-gradient(ellipse at top,#168baf,#052968 67%,#16134a)}
+.bubbleStage h2{font:900 italic 3.91cqw/1 Georgia,serif;letter-spacing:-.14cqw;text-shadow:.21cqw .35cqw #182143}
+.bubbleStage>strong{font-size:4cqw;color:#fff75d}
+.bubbleStage p,.sumBalls{grid-column:1/-1;font-size:3cqw}
+.sumBalls{width:77cqw;justify-self:center;display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:12.6cqw;justify-items:center}
+.sumBall{width:12cqw;height:12cqw;border-radius:50%;font-size:5.45cqw;font-weight:bold;border:.27cqw solid #c8f6ff;background:radial-gradient(ellipse 31% 16% at 33% 13%,#fff,transparent 98%),radial-gradient(at 58% 39%,hsl(var(--hue) 89% 56%) 15%,hsl(var(--hue) 94% 28%) 58%,#6ee6ff 73%);text-shadow:0 .32cqw .14cqw #181242,0 0 .34cqw black;box-shadow:.41cqw .49cqw .34cqw #061941}
+.sumBall:hover{filter:brightness(1.2)}
+.sumBall[aria-pressed=true]{box-shadow:0 0 0 .46cqw #fff96e,0 0 1.3cqw .6cqw #f07007}
+.puzzleWin{position:absolute;inset:41% 12% auto;padding:3cqw;font-size:3.1cqw;background:#091039;border:.44cqw solid white}
+.puzzleWin button{margin-left:1.7cqw}
+.trailStage{background:radial-gradient(ellipse at bottom left,#659d14,#163d28)}
+.trailStage h2{color:#fff5aa}
+.trailMap{border-color:#a66835;background:#f6d999}
+.trailMap button{background:#f4d893;border:.17cqw dashed #c69d53}
+.trailMap button:hover{background-color:#ffefbb}
+.trailMap button.used{background:#d8b470}
+.trailMap button.here{background:#ff8b3a;box-shadow:inset 0 0 0 .4cqw #942d0c}
+.trailMap button b{position:relative;z-index:1;display:inline-grid;place-items:center;width:8.7cqw;height:8.7cqw;font:bold 4.65cqw/1 Georgia,serif;border-radius:50%;background:#327144;border:.4cqw solid white;box-shadow:0 .3cqw .13cqw #383721}
+.trailMap .used b{background:#834f1f}
+.trailMap .here b{background:#ca3708}
+.trailMap button b:empty{display:none}
+.trailMap svg{position:absolute;inset:0;pointer-events:none}
+.flagStage{background:radial-gradient(ellipse 19% 4% at 22% 91%,#ffffffa6,transparent),linear-gradient(#3096ed,#bdf1ff 75%,#0065a9 75%,#0aadd0)}
+.flagPole{height:59cqw;width:57cqw;position:relative;margin-top:9cqw;border-left:1.65cqw ridge gold}
+.flagPole:before{content:"";position:absolute;left:-3cqw;top:-2cqw;border-radius:50%;width:4.38cqw;height:4.38cqw;background:radial-gradient(at 28% 27%,#fff,#ffbb00,#d78000)}
+.flagCloth{--n:4;margin-top:4cqw;width:55cqw;height:41.2cqw;grid-template-rows:repeat(3,1fr);border:.33cqw solid #223257}
+.flagCloth button{background:#fffdef;border:.17cqw dashed #9095ac}
+.flagCloth button[aria-pressed=true]{background:var(--dye)}
+.flagCloth button:hover:enabled{box-shadow:inset 0 0 0 .52cqw #ffce0b}
+.flagStage .puzzleInfo{background:#032950;border:.79cqw double #fff;padding:2.3cqw 1cqw;width:33cqw}

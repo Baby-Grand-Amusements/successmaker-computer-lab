@@ -46,3 +46,4 @@
 .skybox{touch-action:none}
 .skybox .stroke{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 @media(prefers-reduced-motion:no-preference){.stripe{transition:right .19s}}
+.yellowRibbon{background:linear-gradient(#ffed54,#fffdb5 45%,#ffd11b);padding:1.29cqw 4.8cqw;color:#472306;text-shadow:0 .12cqw #fffece;clip-path:polygon(0 0,100% 0,93% 50%,100% 100%,0 100%,7% 50%)}
