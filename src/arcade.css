@@ -1,7 +1,3 @@
-#arcShortcut span{font-style:italic}
-.listing{flex-wrap:wrap;padding:8px;gap:10px}
-@media(max-height:650px){.desktop{gap:10px}.desktop svg{width:34px;height:34px}}
-@media(max-height:560px){.desktop{display:grid;grid-template-columns:1fr 1fr;width:200px;height:max-content}}
 @media(max-width:740px),(max-height:560px){
  .foot .switchReader span{display:none}
  #foot:has(#profiles){gap:4px}
@@ -10,12 +6,9 @@
 @media(max-width:390px){#foot:has(#profiles) .tiny{display:none}}
 @media(max-width:344px){#foot:has(#profiles) .classic,#foot:has(#profiles) #profiles{padding-inline:2px;font-size:11px}}
 @media(max-width:740px) and (min-height:calc(75vw + 305px)){
- body:has(.window:not([hidden]):not(.rolled)) .desktop{display:flex;flex-direction:row;justify-content:space-evenly;inset:calc(var(--bar) + 8px) 0 auto;width:100%;align-items:start;gap:4px}
  .window:not(.rolled) #foot:has(#profiles) .switchReader{display:none}
  .window:not(.rolled) #foot:has(#profiles) .tiny{display:block}
  .window:not(.rolled) #foot:has(#profiles){gap:6px}
- .desktop button:is([data-do=drive],[data-do=folder],[data-do=trash]){display:none}
- body:has(.window[hidden],.window.rolled) .desktop button{display:grid}
 }
 #arcadeApp{background:black}
 .webTools{height:5.9cqw;display:flex;align-items:center;gap:1cqw;box-shadow:inset 0 .17cqw #fff,inset 0 -.35cqw #939393;background:linear-gradient(#eee,#c5c5c5);padding:0 .85cqw;color:black;font-size:1.85cqw}

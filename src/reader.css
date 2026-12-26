@@ -1,7 +1,6 @@
 .switchReader{display:flex;gap:4px;align-items:center}
 .foot .switchReader svg{width:18px;height:18px}
 .foot .switchReader.classic{padding-inline:6px}
-#arShortcut span{font-style:italic}
 #readingApp{background-color:#487fac;color:black;font:2.3cqw/1.19 Geneva,Arial,sans-serif;box-shadow:0 0 0 1px #141229,inset 0 1cqw 2cqw #07244c33}
 #readingApp *{font-family:Arial,Geneva,sans-serif}
 #readingApp :is(.arChoices .arButton,.arChoices span,.arRow:first-child,.arTitle,.arTest,.arBottom,.arIdentity){font-weight:700}

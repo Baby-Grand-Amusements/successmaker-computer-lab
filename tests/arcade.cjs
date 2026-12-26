@@ -104,9 +104,9 @@ async function run(page,url,engine){
  }
  await act('home');await act('random');
  assert.notEqual(await page.locator('#arcadeApp').getAttribute('data-page'),'home');
- await click('#bar [data-do=quit]');
+ await click('#bar [data-do=closeWindow]');
  await page.setViewportSize({width:320,height:568});
- await click('#arcShortcut');await act('home');
+ await page.locator('#arcShortcut').dblclick();await screen('home');
  for(const [width,height] of [[320,568],[390,844],[740,390],[1024,768]]){
   await page.setViewportSize({width,height});
   assert(await page.evaluate(()=>{

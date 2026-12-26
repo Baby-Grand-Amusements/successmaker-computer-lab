@@ -30,7 +30,7 @@ async function run(page,file,engine){
  await act('dearer');
  assert.equal(await page.locator('#lemonPrice').textContent(),'$1.05');
  await act('pause');
- await page.locator('#arShortcut').click();
+ await page.locator('#arShortcut').dblclick();
  await page.locator('#readingFoot [data-do=arcade]').click();
  assert.equal((await game()).paused,true);
  await act('skip');await stage('receipt');

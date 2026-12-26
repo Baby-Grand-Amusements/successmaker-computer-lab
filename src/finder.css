@@ -1,0 +1,94 @@
+/* The desktop keeps the disk and Trash on the right, program aliases on the left. */
+.desktop{position:absolute;inset:calc(var(--bar) + 15px) 6px 13px;display:grid;grid-template-columns:var(--rail) 1fr var(--rail);grid-template-rows:repeat(3,min(104px,24%)) 1fr;place-items:start center;pointer-events:none;outline:0}
+.desktop button,.listing .item{cursor:default;display:grid;justify-items:center;align-content:start;gap:4px;font:13px/1.16 Geneva,"Lucida Grande",Arial,sans-serif;color:#000}
+.desktop button{pointer-events:auto;touch-action:none;position:relative;-webkit-touch-callout:none;outline:none}
+.desktop button>*,.listing .item>*{pointer-events:none}
+.desktop [data-do=drive]{grid-area:1/3}
+.desktop [data-do=folder]{grid-area:2/3}
+.desktop #shortcut{grid-area:1/1}
+.desktop #arShortcut{grid-area:2/1}
+.desktop #arcShortcut{grid-area:3/1}
+.desktop [data-do=trash]{grid-area:4/3;align-self:end}
+.desktop svg,.listing svg{width:43px;height:43px;filter:drop-shadow(1px 1px 0 #13103855)}
+.desktop span,.listing .item span{padding:1px 4px 2px;border-radius:2px}
+.desktop span{background:#e8e8eb}
+.desktop :is(#shortcut,#arShortcut,#arcShortcut) span{font-style:italic}
+:is(.desktop,.listing) button[aria-pressed=true] span{background:#20196a;color:white}
+:is(.desktop,.listing) button[aria-pressed=true] svg{filter:brightness(.58) saturate(1.35) drop-shadow(1px 1px #18132c)}
+:is(.desktop,.listing) button:focus-visible span{outline:1px dotted #070532;outline-offset:1px}
+.desktop button.dragging{opacity:.78;z-index:6;cursor:grabbing}
+.zoomOutline{position:fixed;z-index:7;pointer-events:none;border:1px solid white;mix-blend-mode:difference}
+body[data-color=Lagoon] .wallpaper{filter:hue-rotate(-54deg)}
+body[data-color=Graphite] .wallpaper{filter:grayscale(1) brightness(.88)}
+.window.inactive .titlebar i{background:none}
+.window.inactive .titlebar h1{color:#727272}
+.window.inactive .titlebar button{opacity:.5}
+#window[data-app=finder]{width:min(552px,100vw - 24px);margin:0;padding-bottom:5px}
+#window[data-app=finder].zoom{width:min(850px,100vw - 16px)}
+#window[data-app=finder].rolled{padding-bottom:0}
+#window[data-app=finder] #bar h1{display:flex;align-items:center;gap:6px}
+#window[data-app=finder] #bar h1 svg{width:18px;height:18px}
+#finderWindow{outline:none}
+.rolled #finderWindow{display:none}
+.finderStatus{display:flex;justify-content:space-between;align-items:center;height:27px;padding:0 7px;font:13px Geneva,Arial,sans-serif;box-shadow:inset 0 1px #fff,0 -1px #858585}
+.finderStatus svg{width:22px;height:22px}
+.upFolder{font-size:12px;background:#dedede;border:1px solid #444;box-shadow:inset 1px 1px #fff,inset -1px -1px #999;padding:1px 6px}
+.upFolder:active{background:#281f7b;color:white}
+.listing{height:min(218px,100dvh - 140px);background:white;overflow:auto;display:grid;padding:18px 4px;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));align-content:start;justify-items:center;row-gap:21px;box-shadow:inset 1px 1px #777,1px 1px #fff;border:1px solid #0a0a0a}
+.zoom .listing{height:min(515px,100dvh - 120px)}
+.listing .item{width:116px}
+.listing .item small{display:none}
+.asList .listing{grid-template-columns:1fr;padding:2px;gap:0}
+.asList .item{width:100%;grid-template-columns:auto 1fr auto;align-items:center;justify-items:start;border-bottom:1px solid #e7e7e7;padding:4px;gap:4px;text-align:left}
+.asList .item small{display:block;font-size:12px;color:#414141}
+.asList .item svg{width:22px;height:22px}
+#controlStrip{position:absolute;bottom:16px;left:0;display:flex;align-items:stretch;height:31px;border:1px solid #111;border-left:none;border-radius:0 6px 6px 0;box-shadow:1px 1px 0 #0d0a2c;background:#ddd;overflow:hidden}
+#controlStrip button{position:relative;box-shadow:inset 1px 1px white,inset -1px -1px #929292;display:grid;place-items:center;background:linear-gradient(#ececec,#ccc);width:37px}
+#controlStrip button:active{background:#aaa;box-shadow:inset 1px 1px #555}
+#controlStrip button:focus-visible{outline-offset:-2px}
+#controlStrip svg{height:21px;width:21px;--fill:#281c75}
+#controlStrip [data-do=finderHelp] svg{width:17px;height:17px;border-radius:50%;border:1px solid #141534;box-sizing:content-box;padding:2px;background:#f6f5ed}
+#bar h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#bar button{flex-shrink:0}
+#bar i{min-width:4px}
+#controlStrip [data-do=foldStrip]{width:20px;background:repeating-linear-gradient(#aaa 0 1px,#fff 1px 2px,#ddd 2px 3px)}
+#controlStrip [data-do=foldStrip]::before{content:"";border-block:6px solid transparent;border-right:8px solid #303030}
+#controlStrip.folded [data-do=foldStrip]::before{transform:rotate(180deg)}
+#controlStrip.folded button:not(:first-child){display:none}
+:is(#controlStrip,.system) [data-do=sound][aria-pressed=false]::after{content:"";position:absolute;width:23px;height:2px;background:#aa1414;transform:rotate(-47deg)}
+body:has(#window:not([hidden]):not([data-app=finder]):not(.rolled)) #controlStrip{display:none}
+@media(min-width:741px) and (max-width:980px) and (min-height:561px){
+ .desktop{grid-template-rows:repeat(5,min(90px,16.66%)) 1fr;inset-inline:2px}
+ .desktop button{font-size:12px}
+ .desktop #shortcut{grid-area:3/3}
+ .desktop #arShortcut{grid-area:4/3}
+ .desktop #arcShortcut{grid-area:5/3}
+ .desktop [data-do=trash]{grid-area:6/3}
+}
+@media(max-width:740px),(max-height:560px){
+ .desktop{grid-template-rows:repeat(2,min(102px,31%)) 1fr;inset-inline:4px}
+ .desktop [data-do=trash]{grid-area:3/3;align-self:end}
+ .desktop button{font-size:12px}
+ body:has(#window:not([hidden]):not(.rolled)) .desktop{display:none}
+ #controlStrip{bottom:9px}
+ #appmenu{padding-inline:6px}
+ .system button{padding-inline:5px}
+ .system button[data-menu=special]{display:none}
+}
+@media(max-height:425px){
+ #bar h1{font-size:11px}
+ .desktop{inset-block:calc(var(--bar) + 8px) 7px}
+ .desktop svg{width:31px;height:31px}
+ .desktop button{font-size:11px;gap:1px}
+ #controlStrip{display:none}
+}
+@media(max-width:740px) and (min-height:calc(75vw + 305px)){
+ body:has(#window:not([hidden]):not(.rolled)) .desktop{display:flex;justify-content:space-evenly;inset:calc(var(--bar) + 8px) 0 auto}
+ body:has(#window:not([hidden]):not(.rolled)) .desktop button:is([data-do=drive],[data-do=folder],[data-do=trash]){display:none}
+}
+@media(max-width:380px){
+ #appmenu{padding-inline:4px}
+ .system button{padding-inline:4px}
+ #clock{max-width:80px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media print{#controlStrip{display:none}}

@@ -20,7 +20,7 @@ const labels=['Reading Adventures Primary','Story Painter','Math Concepts and Sk
 // READER
 // CLASSIC
 // ARCADE
-const play=()=>!scene.hidden&&!frame.hidden&&!frame.classList.contains('rolled');
+const play=()=>!scene.hidden&&!inFinder()&&!frame.classList.contains('rolled');
 const signed=()=>view!=='login';
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const opener=(caption,action,primary=false)=>button(action,caption,'classic'+(primary?' primary':''));
@@ -228,10 +228,11 @@ function resources(){
 }
 function globe(){popup('World Atlas','<p>The globe in the classroom shows North and South America. The Pacific Ocean lies to their west and the Atlantic Ocean to their east.</p>')}
 function help(){
+ if(inFinder())return finderHelp();
  if(arcadeActive())return arcadeHelp();
  if(!readerNode.hidden)return readerHelp();
  const tips={certificate:'You earned all eight stickers! Print opens your browser’s print dialog. Back returns to your sticker book.',game:gameHelp[selection],album:'Pick a sticker to open its lesson. When you finish, your sticker appears in full color. You can use it in Story Painter.',login:'Press Return or click a white box to play a demo. No text or passwords are accepted. The 1.6 Login button compares a blue screen photographed in a 2009 staff walkthrough. Both designs open the 2004 student path.',picker:'Choose QuickStart for a list of buttons or Classroom for the picture of the room. Both lead to the same lessons.',quick:'Choose Assignments to start. Use Interfaces below the window to try the classroom.',room:'Click the laptop for a lesson, the books for a dictionary or the envelope for a note. The backpack opens your student information. The door logs you out.',chooser:'Pick a title and press Return or click Go. Stop takes you back.',paint:'Choose a picture stamp, then click the scene to place it. Use Scene to change the setting. Your stickers are in the second row. Finish with Done.',exercise:selection===2?'Enter the full answer, or choose Column Practice to start with the ones. The owl offers guided practice. Help shows the answer and counts as practice.':'Try Word Study or click the underlined word. Then read the story and choose your answer.',done:'Choose another lesson or use the buttons below to see your report and go back.'};
- popup('SuccessMaker Help','<p>'+(frame.hidden?'Use the purple desktop icon to reopen the demo.':tips[view])+'</p><p>File lets you log out. Help includes the historical references. All work stays in this tab until you leave.</p>',[['About…',about],['OK']]);
+ popup('SuccessMaker Help','<p>'+tips[view]+'</p><p>File lets you log out. Help includes the historical references. All work stays in this tab until you leave.</p>',[['About…',about],['OK']]);
 }
 function about(){
  popup('About SuccessMaker Enterprise','<div class="about">'+icon('app')+'<div><strong>SuccessMaker Enterprise</strong><br>Computer Lab edition</div></div><p>An unofficial fan project, unaffiliated with the publisher. The January 2004 Cherokee County training slides show the purple login, interface choice and lesson selector. The desktop is an imagined Mac OS 9 setting.</p><p>The five extra games, sticker book, artwork and lessons were created for this demo. Maple Grove, its students, mail and sample activities are fictional. No account or password is used.</p>',[['Sources…',sourcesPanel],['OK']]);
@@ -245,59 +246,41 @@ function sourcesPanel(){
  refs.push(['Cool Math Games in 2004, Web Design Museum','https://www.webdesignmuseum.org/gallery/cool-math-games-in-2004']);
  popup('Historical references','<p>These sources open online in a separate tab. The Mac report leaves the edition unspecified.</p><ul>'+refs.map(([title,url])=>'<li><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+title+'</a></li>').join('')+'</ul>');
 }
-function directory(which){
- popup(which==='drive'?'Macintosh HD':'Classroom','<div class="listing">'+(which==='drive'?button('folder',icon('folder')+'Classroom','item'):'')+button('open',icon('alias')+'SuccessMaker<br>Enterprise','item')+button('reader',icon('readerBook')+'Accelerated<br>Reader','item')+button('arcade',icon('arcIcon')+'Cool Math<br>Games','item')+button('sources',icon('reading')+'References','item')+'</div>',[['Close']]);
+// FINDER
+function openApp(){
+ if(!scene.childElementCount)login();
+ showApp('lab');
 }
-function showApp(key){
- if(playing&&key!=='lab')login();
- if(arcadeActive())pauseArcade();
- window.speechSynthesis?.cancel();
- const apps={
-  lab:[scene,foot,'SuccessMaker','app'],
-  reader:[readerNode,readerFoot,'Accelerated Reader','readerBook'],
-  arcade:[arcadeNode,arcadeFoot,'Cool Math Games','arcIcon']
- };
- for(const [id,[node,controls]] of Object.entries(apps))node.hidden=controls.hidden=id!==key;
- const [node,,label,art]=apps[key];
- $('#bar h1').textContent=label+(key==='reader'?' Student':'')+' • Unofficial Demo';
- $('#appmenu span').textContent=label;
- $('#appmenu use').setAttribute('href','#'+art);
- frame.setAttribute('aria-label',label);
- $('[data-menu=utility]').textContent=key==='reader'?'Commands':'Window';
- frame.hidden=false;
- if(frame.classList.contains('rolled'))shade();
- place();node.focus({preventScroll:true});
-}
-function openApp(){showApp('lab')}
 function logout(){ask('Log out?','This will close your lessons and clear your work for this visit.','Log Out',()=>{clearSession();blip('drop')})}
 function quit(){
- if(arcadeActive())return openApp();
  if(!readerNode.hidden)return exitReader();
- ask('Quit SuccessMaker?',signed()?'Quitting clears the work for this visit and returns you to the desktop.':'You can open the program again with the purple desktop icon.', 'Quit',()=>{
-  if(frame.classList.contains('rolled'))shade();
-  if(frame.classList.contains('zoom'))zoom();
-  user=0;clearSession();frame.hidden=true;$('#appmenu span').textContent='Finder';$('#appmenu use').setAttribute('href','#folder');
-  $('#shortcut').focus();blip('drop');
- });
+ if(!scene.hidden&&signed()){
+  return ask('Quit SuccessMaker?','Quitting clears the work for this visit and returns you to the desktop.', 'Quit',()=>{
+   user=0;clearSession();closeWindow();
+  });
+ }
+ if(!scene.hidden){user=0;clearSession()}
+ closeWindow();
 }
 function menuItems(key){
- const idle=frame.hidden,ready=!signed(),closed=frame.classList.contains('rolled');
- const reopen=['Open SuccessMaker','open'];
- const readerActive=!readerNode.hidden;
- const override=readerActive?readerMenu(key):arcadeActive()?arcadeMenu(key):null;
+ const ready=!signed(),closed=frame.classList.contains('rolled');
+ if(key==='apps')return [['Finder','finder',inFinder()],null,
+  ...Object.entries(apps).filter(([id])=>id!=='finder').map(([id,app])=>[app.label,app.action,!inFinder()&&frame.dataset.app===id])];
+ if(key==='clock')return [['Show Time','time',!showDate],['Show Date','date',showDate]];
+ if(inFinder())return finderMenu(key);
+ const override=!readerNode.hidden?readerMenu(key):arcadeActive()?arcadeMenu(key):null;
  if(override)return override;
  return {
   apple:[['About This Computer…','computer'],['About SuccessMaker…','about'],null,['Classroom','folder']],
-  file:idle?[reopen,['Open Classroom','folder']]:[ready?['Log In','start',false,closed||playing,'↩']:['Log Out…','logout'],null,['Quit SuccessMaker…','quit']],
-  edit:idle?[['Open Classroom','folder']]:ready?names.map((n,i)=>['Demo • '+n,'profile'+i,i===user,playing]):[['User Info…','info'],['Student Report…','report'],null,['Select an Interface','picker']],
-  utility:[['Sound','sound',sound],null,...(idle?[reopen]:[['Zoom Window','zoom',frame.classList.contains('zoom')],[closed?'Roll Down Window':'Roll Up Window','shade'],['Center Window','center']])],
-  help:[['SuccessMaker Help…','help',false,false,'F1'],['Historical References…','sources'],['About SuccessMaker…','about']],
-  clock:[['Show Time','time',!showDate],['Show Date','date',showDate]],
-  apps:[['Finder','drive',idle],['SuccessMaker','open',!idle&&!scene.hidden],['Accelerated Reader','reader',readerActive],['Cool Math Games','arcade',arcadeActive()]]
+  file:[ready?['Log In','start',false,closed||playing,'↩']:['Log Out…','logout'],null,['Close Window','closeWindow'],['Quit SuccessMaker'+(ready?'':'…'),'quit']],
+  edit:ready?names.map((n,i)=>['Demo • '+n,'profile'+i,i===user,playing]):[['User Info…','info'],['Student Report…','report'],null,['Select an Interface','picker']],
+  utility:[['Sound','sound',sound],null,...windowCommands()],
+  help:[['SuccessMaker Help…','help',false,false,'F1'],['Historical References…','sources'],['About SuccessMaker…','about']]
  }[key];
 }
 // SHARED
 const actions={
+ ...finderActions,closeWindow,
  reader:openReader,arcade:openArcade,
  album,certificate,fromCertificate:()=>{const saved=returnPage;album();returnPage=saved},printAward:()=>{if(view==='certificate')window.print()},backAlbum:closeAlbum,again:go,landscape:()=>{scenery=(scenery+1)%scenes.length;paint()},
  help,about,quit,zoom,shade,start,logout,quick,picker,room,choose,go,next,report,mail,resources,globe,switchScreen,
@@ -307,7 +290,7 @@ const actions={
  info:()=>popup('User Info','<p><strong>'+name()+'</strong> · Grade 3</p><p>Maple Grove Elementary<br>Ms. Reed’s class · Station 6</p><p>Fictional student for this visit.</p>',[['Stickers',album],['Report',report],['OK']]),
  request:()=>popup('Request Help','<p>A real classroom could call for a teacher. This demo can give you a hint here instead.</p>',[['Close'],['Show Help',help]]),
  fact:()=>popup('Apple of the Day','<p>“An apple a day keeps the doctor away” is a saying. Can you find the two words that rhyme?</p>',[['Close'],['Answer',()=>popup('Rhyming Words','The words <b>day</b> and <b>away</b> rhyme.')]]),
- trash:()=>popup('Trash','<div class="about">'+icon('trash')+'<p>The Trash is empty.</p></div>'),
+ trash:()=>directory('trash'),
  computer:()=>popup('About This Computer','<div class="about">'+icon('drive')+'<p><strong>Maple Grove Elementary</strong><br>Computer Lab · Station 6</p></div><p>A simulated Mac OS 9 desktop set on January 22, 2004.</p>'),
  time:()=>{showDate=false;time()},date:()=>{showDate=true;time()},center:()=>place()
 };
@@ -316,7 +299,10 @@ document.addEventListener('click',e=>{
  if(!b||b.disabled)return;
  const a=b.dataset.do;
  if(menuSource)closeMenu(true);
- if(dialog.open&&b.closest('.listing'))dialog.close();
+ if(b.closest('.desktop,.listing')){
+  handleIconClick(b,e);
+  return;
+ }
  if(a!=='sound')blip('click');
  const n=Number(a.match(/\d+$/)?.[0]);
  if(a.startsWith('arc_')){arcadeAction(a.slice(4));return}
@@ -333,7 +319,9 @@ document.addEventListener('click',e=>{
 });
 scene.addEventListener('dblclick',e=>{if(view==='chooser'&&e.target.closest('.list button'))go()});
 document.addEventListener('keydown',e=>{
- if(dialog.open||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(dialog.open)return;
+ if(!menuSource&&inFinder()&&finderKey(e))return;
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
  if(menuSource){
   const rows=[...menu.querySelectorAll('button:enabled')],i=rows.indexOf(document.activeElement);
   if(e.key==='Escape'){e.preventDefault();closeMenu(true)}
@@ -341,12 +329,14 @@ document.addEventListener('keydown',e=>{
   else if(['ArrowDown','ArrowUp'].includes(e.key)){
    e.preventDefault();rows[(i+(e.key==='ArrowDown'?1:i===-1?0:-1)+rows.length)%rows.length]?.focus();
   }else if(['ArrowRight','ArrowLeft'].includes(e.key)){
-   e.preventDefault();openMenu(sources[(sources.indexOf(menuSource)+(e.key==='ArrowRight'?1:-1)+sources.length)%sources.length],true);
+   e.preventDefault();const shown=sources.filter(b=>b.offsetWidth);
+   openMenu(shown[(shown.indexOf(menuSource)+(e.key==='ArrowRight'?1:-1)+shown.length)%shown.length],true);
   }
   return;
  }
  if(e.key==='F1'){e.preventDefault();help();return}
  if(e.target.closest('[data-menu]')&&e.key==='ArrowDown'){e.preventDefault();openMenu(e.target,true);return}
+ if(inFinder())return;
  if(arcadeActive()){if(!frame.classList.contains('rolled'))arcadeKey(e);return}
  if(!readerNode.hidden){if(!e.repeat&&!frame.classList.contains('rolled'))readerKey(e);return}
  if(!play()||e.repeat||e.target.closest('select'))return;
@@ -371,14 +361,20 @@ document.addEventListener('keydown',e=>{
   if(view==='login')start();else if(view==='chooser')go();else if(view==='room'||view==='quick')choose();
  }
 });
-layout();login();
+layout();
 function route(){
+ closeMenu();
+ if(dialog.open)dialog.close();
  if(location.hash==='#reader')openReader();
  else if(location.hash==='#arcade'||location.hash==='#lemonade'){
   showApp('arcade');
   browseGame(location.hash==='#lemonade'?'lemon':'home');
  }
- else openApp();
+ else if(['#successmaker','#school'].includes(location.hash)){
+  blue=location.hash==='#school';
+  if(view==='login')login();
+  openApp();
+ }else closeWindow();
 }
 route();
 window.addEventListener('hashchange',route);

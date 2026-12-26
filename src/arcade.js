@@ -29,7 +29,7 @@ function pauseArcade(){
 }
 function arcadeMenu(key){
  return {
-  file:[['Games Home','arc_home'],['New Game…','arc_new',false,arcade.page==='home'],null,['Close Window','quit']],
+  file:[['Games Home','arc_home'],['New Game…','arc_new',false,arcade.page==='home'],null,['Close Window','closeWindow']],
   edit:[['Back','arc_back',false,!arcade.back.length],['Forward','arc_forward',false,!arcade.forward.length]],
   help:[['How to Play…','help',false,false,'F1'],['Historical References…','sources'],['About the Arcade…','arc_about']]
  }[key];

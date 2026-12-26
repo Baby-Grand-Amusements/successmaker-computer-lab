@@ -25,6 +25,7 @@ async function play(p,old,engine){
  const wait=async()=>p.waitForFunction(()=>game&&!game.busy);
  const win=async n=>{await p.waitForSelector('.victory');await g('finish');await assertScene('done');assert.equal(await p.evaluate(n=>n in log,n),true);console.log(engine,'earned sticker',n);await act('choose')};
  const start=async n=>{await act('course'+n);await click('.traffic .go')};
+ await p.locator('#shortcut').dblclick();
  await key('Enter');await act('room');await click('.hot[data-do=choose]');await assertScene('chooser');
  assert.equal(await p.locator('.list button').count(),8);
  await key('ArrowUp');assert.equal(await p.evaluate(()=>selection),2);
