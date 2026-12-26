@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Violet Computer Lab | Unofficial SuccessMaker tribute</title>
+<meta name="description" content="A local, unofficial memory of the violet computer lab. Play eight original activities as a fictional student. No real credentials are accepted.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23462b94' width='32' height='32' rx='5'/%3E%3Cpath fill='%23ffcc26' d='M16 1L20 11 31 12 22 20 25 31 16 24 6 31 9 20 1 12 12 11Z'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<!--PICTURES-->
+<div class="wallpaper" aria-hidden="true">
+<svg preserveAspectRatio="none" viewBox="0 0 1440 900">
+ <defs>
+  <linearGradient id="wallLight" x1="0" x2="0.9" y1="0" y2="1">
+   <stop stop-color="#636db0"/><stop offset=".31" stop-color="#909ed2"/><stop offset=".66" stop-color="#8187bf"/><stop offset="1" stop-color="#585ba0"/>
+  </linearGradient>
+  <linearGradient id="silk" x2="0.7" y2="1">
+   <stop stop-color="#d2e2ff" stop-opacity=".75"/><stop offset=".29" stop-color="#a7bce8" stop-opacity=".2"/><stop offset=".8" stop-color="#504e99" stop-opacity=".3"/><stop offset="1" stop-color="#32367f" stop-opacity=".45"/>
+  </linearGradient>
+  <pattern id="weave" patternUnits="userSpaceOnUse" width="4" height="4"><path d="M0 .5h4M0 2.5h4" stroke="white" opacity=".07"/><path d="M.5 0v4M2.5 0v4" stroke="#343768" opacity=".06"/></pattern>
+ </defs>
+ <path fill="url(#wallLight)" d="M0 0h1440v900H0z"/>
+ <g fill="url(#silk)">
+  <path d="M0 260 C400 400 960 -90 1440 135V0H0Z" opacity=".45"/>
+  <path d="M0 380 C340 400 1030 -5 1440 128V0C1050 -92 340 395 0 240Z" opacity=".48"/>
+  <path d="M0 734C350 255 920 565 1440 172 V900H0Z"/>
+  <path d="M0 662C310 250 1120 530 1440 220 V337C1010 575 300 355 0 898Z" opacity=".7"/>
+  <path d="M0 765 C390 450 1040 645 1440 355V900H0Z" opacity=".65"/>
+  <path d="M-30 945 C340 505 1120 940 1440 415 V900Z" opacity=".55"/>
+ </g>
+ <g id="threads" stroke="#ddedff" stroke-width="1.2" opacity=".16" fill="none"></g>
+ <path fill="url(#weave)" d="M0 0h1440v900H0z"/>
+</svg></div>
+<header class="system" aria-label="Menu bar">
+ <nav aria-label="Application">
+  <button type="button" data-menu="apple" aria-label="Apple menu"><svg class="apple"><use href="#apple"/></svg></button>
+  <button type="button" data-menu="file">File</button><button type="button" data-menu="edit">Edit</button><button type="button" data-menu="utility">Window</button><button type="button" data-menu="help">Help</button>
+ </nav>
+ <div class="sysright">
+  <button type="button" data-do="sound" class="volume" title="Turn sound off" aria-label="Sound" aria-pressed="true"><svg><use href="#speaker"/></svg></button>
+  <button type="button" data-menu="clock" id="clock" aria-label="Classroom clock">9:41 AM</button>
+  <button type="button" data-menu="apps" id="appmenu" aria-label="Application menu"><svg><use href="#app"/></svg><span>SuccessMaker</span></button>
+ </div>
+ <div id="menu" hidden></div>
+</header>
+<div class="desktop" role="group" aria-label="Desktop">
+ <button type="button" data-do="drive"><svg><use href="#drive"/></svg><span>Macintosh HD</span></button>
+ <button type="button" data-do="folder"><svg><use href="#folder"/></svg><span>Classroom</span></button>
+ <button type="button" data-do="open" id="shortcut"><svg><use href="#alias"/></svg><span>SuccessMaker<br>Enterprise</span></button>
+ <button type="button" data-do="trash"><svg><use href="#trash"/></svg><span>Trash</span></button>
+</div>
+<main class="window" id="window" aria-label="SuccessMaker Enterprise">
+ <div id="bar" class="titlebar">
+  <button type="button" data-do="quit" title="Close" aria-label="Close"></button><i></i>
+  <h1>SuccessMaker • Unofficial Demo</h1><i></i>
+  <button type="button" data-do="zoom" title="Zoom" aria-label="Zoom" aria-pressed="false"></button>
+  <button type="button" data-do="shade" title="Roll up window" aria-label="Roll up window" aria-expanded="true"></button>
+ </div>
+<div id="scene" class="canvas" tabindex="-1"></div><div id="foot" class="foot"></div></main>
+<dialog id="dialog" aria-labelledby="dialog-title">
+ <div class="titlebar"><i></i><h2 id="dialog-title"></h2><i></i></div>
+ <div class="message"></div><div class="actions"></div>
+</dialog>
+<div class="sr-only" id="live" role="status"></div>
+<script>/*SCRIPT*/</script>
+</body>
+</html>
