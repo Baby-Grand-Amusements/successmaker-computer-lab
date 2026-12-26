@@ -1,5 +1,5 @@
 /* The desktop keeps the disk and Trash on the right, program aliases on the left. */
-.desktop{position:absolute;inset:calc(var(--bar) + 15px) 6px 13px;display:grid;grid-template-columns:var(--rail) 1fr var(--rail);grid-template-rows:repeat(3,min(104px,24%)) 1fr;place-items:start center;pointer-events:none;outline:0}
+.desktop{position:absolute;inset:calc(var(--bar) + 15px) 6px 13px;display:grid;grid-template-columns:var(--rail) 1fr var(--rail);grid-template-rows:repeat(4,min(100px,18%)) 1fr;place-items:start center;pointer-events:none;outline:0}
 .desktop button,.listing .item{cursor:default;display:grid;justify-items:center;align-content:start;gap:4px;font:13px/1.16 Geneva,"Lucida Grande",Arial,sans-serif;color:#000}
 .desktop button{pointer-events:auto;touch-action:none;position:relative;-webkit-touch-callout:none;outline:none}
 .desktop button>*,.listing .item>*{pointer-events:none}
@@ -8,11 +8,15 @@
 .desktop #shortcut{grid-area:1/1}
 .desktop #arShortcut{grid-area:2/1}
 .desktop #arcShortcut{grid-area:3/1}
-.desktop [data-do=trash]{grid-area:4/3;align-self:end}
+.desktop #paintShortcut{grid-area:4/1}
+.desktop #writerShortcut{grid-area:5/1}
+.desktop #dayShortcut{grid-area:3/3}
+.desktop #savedReport{grid-area:4/3}
+.desktop [data-do=trash]{grid-area:5/3;align-self:end}
 .desktop svg,.listing svg{width:43px;height:43px;filter:drop-shadow(1px 1px 0 #13103855)}
 .desktop span,.listing .item span{padding:1px 4px 2px;border-radius:2px}
 .desktop span{background:#e8e8eb}
-.desktop :is(#shortcut,#arShortcut,#arcShortcut) span{font-style:italic}
+.desktop :is(#shortcut,#arShortcut,#arcShortcut,#paintShortcut,#writerShortcut,#dayShortcut) span{font-style:italic}
 :is(.desktop,.listing) button[aria-pressed=true] span{background:#20196a;color:white}
 :is(.desktop,.listing) button[aria-pressed=true] svg{filter:brightness(.58) saturate(1.35) drop-shadow(1px 1px #18132c)}
 :is(.desktop,.listing) button:focus-visible span{outline:1px dotted #070532;outline-offset:1px}
@@ -58,22 +62,21 @@ body[data-color=Graphite] .wallpaper{filter:grayscale(1) brightness(.88)}
 :is(#controlStrip,.system) [data-do=sound][aria-pressed=false]::after{content:"";position:absolute;width:23px;height:2px;background:#aa1414;transform:rotate(-47deg)}
 body:has(#window:not([hidden]):not([data-app=finder]):not(.rolled)) #controlStrip{display:none}
 @media(min-width:741px) and (max-width:980px) and (min-height:561px){
- .desktop{grid-template-rows:repeat(5,min(90px,16.66%)) 1fr;inset-inline:2px}
+ .desktop{inset-inline:2px}
  .desktop button{font-size:12px}
- .desktop #shortcut{grid-area:3/3}
- .desktop #arShortcut{grid-area:4/3}
- .desktop #arcShortcut{grid-area:5/3}
- .desktop [data-do=trash]{grid-area:6/3}
 }
 @media(max-width:740px),(max-height:560px){
- .desktop{grid-template-rows:repeat(2,min(102px,31%)) 1fr;inset-inline:4px}
- .desktop [data-do=trash]{grid-area:3/3;align-self:end}
+ .desktop{inset-inline:4px}
  .desktop button{font-size:12px}
  body:has(#window:not([hidden]):not(.rolled)) .desktop{display:none}
  #controlStrip{bottom:9px}
  #appmenu{padding-inline:6px}
  .system button{padding-inline:5px}
  .system button[data-menu=special]{display:none}
+}
+@media(max-height:510px){
+ .desktop{grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,1fr);align-items:center;bottom:42px}
+ .desktop #shortcut,.desktop #arShortcut,.desktop #arcShortcut,.desktop #paintShortcut,.desktop #writerShortcut,.desktop #dayShortcut,.desktop #savedReport,.desktop [data-do]{grid-area:auto;align-self:center}
 }
 @media(max-height:425px){
  #bar h1{font-size:11px}
@@ -84,11 +87,22 @@ body:has(#window:not([hidden]):not([data-app=finder]):not(.rolled)) #controlStri
 }
 @media(max-width:740px) and (min-height:calc(75vw + 305px)){
  body:has(#window:not([hidden]):not(.rolled)) .desktop{display:flex;justify-content:space-evenly;inset:calc(var(--bar) + 8px) 0 auto}
- body:has(#window:not([hidden]):not(.rolled)) .desktop button:is([data-do=drive],[data-do=folder],[data-do=trash]){display:none}
+ body:has(#window:not([hidden]):not(.rolled)) .desktop button:not(:is(#shortcut,#arShortcut,#arcShortcut)){display:none}
+ body:has(#window:is([data-app=paint],[data-app=writer],[data-app=day]):not(.rolled)) .desktop{display:none}
+}
+@media(max-width:460px) and (max-height:510px){
+ .desktop{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);bottom:4px}
+ .desktop svg{width:27px;height:27px}
+ .desktop button{font-size:10px;gap:1px}
+ #controlStrip{display:none}
 }
 @media(max-width:380px){
  #appmenu{padding-inline:4px}
  .system button{padding-inline:4px}
  #clock{max-width:80px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-height:610px) and (min-height:511px){
+ .desktop{grid-template-rows:repeat(4,17.5%) 1fr}
+ .desktop svg{width:36px;height:36px}
 }
 @media print{#controlStrip{display:none}}

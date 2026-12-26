@@ -121,6 +121,9 @@ async function run(page, file, engine) {
     assert.match(await page.locator('.goalSheet').innerText(),new RegExp(right+' of 5'));
     assert.match(await page.locator('.takeHome h2').innerText(),/TOPS Report/);
     if(book===0 && right===5){
+      await ar('print');
+      assert.match(await page.locator('#labPrinter .labSheet').innerText(),/TOPS Report/);
+      await click('#labPrinter .primary');
       await page.emulateMedia({media:'print'});
       assert(await page.locator('.takeHome footer').isVisible());
       assert(!await page.locator('.system').isVisible());

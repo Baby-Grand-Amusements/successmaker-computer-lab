@@ -69,7 +69,7 @@ function say(msg,signal=''){
 }
 const note=t=>'<div class="gameNote" role="status">'+t+'</div>';
 function award(message){
- game.won=true;game.busy=false;log[selection]=message;
+ game.won=true;game.busy=false;log[selection]=message;labEarn('lesson');
  scene.insertAdjacentHTML('beforeend','<div class="victory"><div>'+decal(selection)+'<strong>'+['','','','All six pairs!','All aboard!','Right on time!','Mission complete!','Safe at the dock!'][selection]+'</strong><p>'+message+'</p>'+keycap('finish','Get Sticker','green')+'</div></div>');
  blip('start');$('[data-do=g_finish]').focus({preventScroll:true});
 }

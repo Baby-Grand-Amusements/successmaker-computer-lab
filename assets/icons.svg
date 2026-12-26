@@ -146,4 +146,85 @@
  <path d="M4 6h24v7H4Z" fill="#ca2021"/><path d="M10 1v8M22 1v8" stroke="#191919" stroke-width="3"/>
  <text x="16" y="26" text-anchor="middle" font-size="15" font-weight="bold">22</text>
 </symbol>
+<symbol id="paperIcon" viewBox="0 0 44 44">
+ <path d="M7 2h22l9 9v31H7Z" stroke="#121627" stroke-width="1.5" fill="#fff"/>
+ <path d="M29 2v10h9" fill="#c6c6d6" stroke="black"/>
+ <path stroke="#81869a" stroke-width="1.5" d="M12 11h12m-12 5h21m-21 5h21m-21 5h21m-21 5h18m-18 5h11"/>
+</symbol>
+<symbol id="labAlias" viewBox="0 0 44 44">
+ <path fill="#fff" stroke="#10112b" d="M1 31h12v12H1Z"/>
+ <path d="m3 41 7-7m-5 0h5v5" stroke="#0d0c24" stroke-width="2" fill="none"/>
+</symbol>
+<symbol id="writerIcon" viewBox="0 0 44 44">
+ <use href="#paperIcon" x="-3" width="44" height="44"/>
+ <path d="M8 7h4v13H8Zm8 2v7h-2V9Zm4-3v11h-2V6" fill="#5981ba"/>
+ <g transform="rotate(36 33 18)" stroke="#1b1009" stroke-width="1.2">
+  <path d="M29 5v32l4 7 4-7V5Z" fill="#fce19e"/>
+  <path d="M29 9v27l2-1 2 1 2-1 2 1V9" fill="#ffba1e"/>
+  <path d="M31 10v24" stroke="#fffc98" stroke-width="2"/><path d="M36 10v24" stroke="#cc6a1a"/>
+  <path d="M29 9V1h8v8Z" fill="#fb8385"/><path d="M29 6h8v4h-8Z" fill="#c9ccda"/>
+  <path d="M32 41h2l-1 3Z" fill="#15131a"/>
+ </g>
+ <use href="#labAlias"/>
+</symbol>
+<symbol id="dayIcon" viewBox="0 0 44 44">
+ <g stroke="#151026" stroke-width="1.4">
+  <path d="M1 6 33 2l4 31-31 4Z" fill="#ffa6d5"/>
+  <path d="m12 4 31 6-6 32-31-6Z" fill="#70d4ef"/>
+  <path d="M6 8h32v23L27 41H6Z" fill="#ffed63"/>
+  <path d="M7 9h30v5H7" fill="#fff795" stroke="none"/>
+  <path d="M27 41v-9l11-1Z" fill="#fffbd4"/>
+  <path fill="#fff" d="M11 16h6v6h-6zm0 10h6v6h-6z"/>
+  <path d="M21 19h12m-12 10h8" stroke-width="2"/>
+  <path d="m11 18 3 3 6-9" stroke="#264ada" stroke-width="2" fill="none"/>
+ </g>
+ <use href="#labAlias"/>
+</symbol>
+<symbol id="paintBox" viewBox="0 0 44 44">
+ <path fill="#e2a962" stroke="#130915" stroke-width="1.6" fill-rule="evenodd" d="M26 4C12 2 0 14 2 26s17 21 24 14c6-7-7-10 1-13 4-1 12 3 14-4C44 15 37 6 26 4ZM14 28c-4 4 0 9 4 6 3-4 0-8-4-6Z"/>
+ <path d="M4 26Q3 11 20 6" fill="none" stroke="#fff096" stroke-width="2"/>
+ <g stroke="#261021"><circle cx="9" cy="22" r="4" fill="#168bde"/><circle cx="15" cy="13" r="4" fill="#e81737"/><circle cx="25" cy="11" r="4" fill="#faf412"/><circle cx="34" cy="18" r="4" fill="#37cb42"/></g>
+ <path d="m17 28 5-8L40 1q4-1 3 3L25 26Z" fill="#bd3433" stroke="#101127" stroke-width="1.5"/>
+ <path d="M24 19 15 28l5 5 10-9Z" fill="#ccdce2" stroke="#121022"/><path stroke="white" stroke-width="2" d="m19 27 6-6"/>
+ <path d="M8 39c8-2 1-10 11-11l3 4c-2 8-8 9-14 7Z" fill="#7130c3" stroke="#101020" stroke-width="1.3"/><path d="m16 31-3 6" stroke="#ef9eff" stroke-width="2"/>
+ <use href="#labAlias"/>
+</symbol>
+<symbol id="doodleIcon" viewBox="0 0 44 44">
+ <path d="M3 4h38v36H3Z" fill="white" stroke="#141433" stroke-width="1.5"/>
+ <use href="#monitor" x="4" y="7" width="36" height="36"/>
+ <path d="M4 33h36v6H4Z" fill="#fff"/>
+</symbol>
+<symbol id="printerIcon" viewBox="0 0 44 44">
+ <g stroke="#15151e" stroke-width="1.4">
+  <path d="M6 12h32l5 9v13H1V21Z" fill="#aaaabb"/>
+  <path d="M10 17V2h24v15Z" fill="white"/>
+  <path d="M14 6h16M14 10h14M14 14h12" stroke="#686575"/>
+  <path d="M2 21h40v12H2" fill="#d3d3df"/>
+  <path d="M2 22h39" stroke="white"/>
+  <path d="M7 27h30v4H7Z" fill="black"/>
+  <path d="M10 29h24l3 13H7Z" fill="white"/>
+  <path d="M13 33h17M13 37h15" stroke="#3e3d75"/>
+ </g><path d="M36 24h4" stroke="#00a40d" stroke-width="2"/>
+</symbol>
+<symbol id="keysIcon" viewBox="0 0 44 44">
+ <path d="M5 9h34l4 24H1Z" fill="#bbb" stroke="black" stroke-width="1.5"/>
+ <path d="M7 14h30M6 19h32M5 24h34" stroke="#fff" stroke-width="4" stroke-dasharray="4 1"/>
+ <path d="M6 16h32M5 21h34M4 26h36" stroke="black" stroke-dasharray="4 1"/>
+ <path d="M12 29h20" stroke="#fff" stroke-width="3"/>
+</symbol>
+<symbol id="fishIcon" viewBox="0 0 44 44">
+ <path d="M2 9 15 18Q28 0 43 22 28 43 15 26L2 35Z" fill="#ffab19" stroke="#1b112e" stroke-width="2"/>
+ <path d="M23 13q-6 10 0 18" stroke="white" stroke-width="5" fill="none"/>
+ <circle cx="34" cy="20" r="3" fill="#141025"/>
+</symbol>
+<symbol id="schoolMac" viewBox="0 0 48 48">
+ <g stroke="#171323" stroke-width="1.6" stroke-linejoin="round">
+  <path d="M8 37v8h32v-9Z" fill="#aaa8a4"/>
+  <path d="M5 5 8 2h32l3 3v34H5Z" fill="#eeede2"/>
+  <path d="M7 37h34V6" fill="none" stroke="#a59f97" stroke-width="2"/>
+  <rect x="10" y="7" width="28" height="21" rx="3" fill="#a8ceff"/>
+  <path d="M17 12v5m13-5v5M16 20q8 8 16-1M26 32h11" fill="none"/>
+ </g>
+ <path d="M10 32h5v3h-5z" fill="#5243bb"/>
+</symbol>
 </svg>

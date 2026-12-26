@@ -4,6 +4,9 @@ const apps={
  lab:{node:scene,controls:foot,label:'SuccessMaker',art:'app',action:'open'},
  reader:{node:readerNode,controls:readerFoot,label:'Accelerated Reader',art:'readerBook',action:'reader'},
  arcade:{node:arcadeNode,controls:arcadeFoot,label:'Cool Math Games',art:'arcIcon',action:'arcade'},
+ day:{node:$('#dayApp'),label:'Lab Day',art:'dayIcon',action:'day'},
+ paint:{node:$('#paintApp'),label:'Computer Lab Paint',art:'paintBox',action:'paint'},
+ writer:{node:$('#writerApp'),label:'SimpleText',art:'writerIcon',action:'writer'},
  finder:{node:finderWindow,label:'Finder',art:'finderFace'}
 };
 let selectedIcon=null,folderName='folder',listView=false;
@@ -40,9 +43,9 @@ function showApp(key){
  }
  frame.dataset.app=key;
  frame.hidden=false;
- const title=key==='finder'?folderTitle():app.label+(key==='reader'?' Student':'')+' • Unofficial Demo';
+ const title=key==='finder'?folderTitle():['day','paint','writer'].includes(key)?app.label:app.label+(key==='reader'?' Student':'')+' • Unofficial Demo';
  $('#bar h1').textContent=title;
- if(key==='finder')$('#bar h1').insertAdjacentHTML('afterbegin',icon(folderName));
+ if(key==='finder')$('#bar h1').insertAdjacentHTML('afterbegin',icon(['secret','shared'].includes(folderName)?'folder':folderName));
  frame.setAttribute('aria-label',title);
  setFront(true);
  normalPosition=app.position||[0,0];
@@ -72,37 +75,52 @@ function closeWindow(){
 function windowCommands(){
  return [['Zoom Window','zoom',frame.classList.contains('zoom')],[frame.classList.contains('rolled')?'Roll Down Window':'Roll Up Window','shade'],['Center Window','center']];
 }
-const folderTitle=()=>({drive:'Macintosh HD',folder:'Classroom',trash:'Trash'})[folderName];
+const folders={
+ drive:['Macintosh HD'],folder:['Classroom','drive'],trash:['Trash'],shared:['Shared','drive'],secret:['DO NOT OPEN','shared']
+};
+const folderTitle=()=>folders[folderName][0];
 function directory(which){
  folderName=which;
  const item=(id,art,name,kind)=>button(id,icon(art)+'<span>'+name+'</span><small>'+kind+'</small>','item','aria-pressed="false"');
- const contents=which==='trash'?[]:which==='drive'?[
+ const contents=which==='trash'?[]:which==='secret'?[
+  item('feedFish','fishIcon','Feed the Fish','Application')
+ ]:which==='shared'?[
+  item('doodle','doodleIcon','Untitled 3','Painting'),
+  item('bookReport','paperIcon','Book Report FINAL','Document'),
+  item('secret','folder','DO NOT OPEN','Folder')
+ ]:which==='drive'?[
   item('folder','folder','Classroom','Folder'),
+  item('shared','folder','Shared','Folder'),
+  item('printer','printerIcon','Lab Printer','Printer'),
   item('finderHelp','reading','Read Me','Document')
  ]:[
   item('open','app','SuccessMaker','Application'),
   item('reader','readerBook','Accelerated Reader','Application'),
   item('arcade','arcIcon','Cool Math Games','Application'),
+  item('day','dayIcon','Lab Day','Application'),
+  item('paint','paintBox','Computer Lab Paint','Application'),
+  item('writer','writerIcon','SimpleText','Application'),
+  item('typing','keysIcon','Typing Practice','Activity'),
   item('sources','reading','References','Document')
  ];
  finderWindow.classList.toggle('asList',listView);
- finderWindow.innerHTML='<div class="finderStatus">'+(which==='folder'?button('drive','▲ Macintosh HD','upFolder','title="Go to enclosing folder"'):icon(which))+
-  '<span>'+contents.length+' items</span><span>'+(which==='trash'?'Trash is empty':'3.4 GB available')+'</span></div>'+
+ const parent=folders[which][1];
+ finderWindow.innerHTML='<div class="finderStatus">'+(parent?button(parent,'▲ '+folders[parent][0],'upFolder','title="Go to enclosing folder"'):icon(which))+
+  '<span>'+contents.length+(contents.length===1?' item':' items')+'</span><span>'+(which==='trash'?'Trash is empty':'3.4 GB available')+'</span></div>'+
   '<div class="listing" role="group" aria-label="'+folderTitle()+'">'+contents.join('')+'</div>';
  showApp('finder');live(folderTitle()+', '+contents.length+' items');
 }
 function finderHelp(){
- popup('Finder Help','<div class="about">'+icon('finderFace')+'<strong>Maple Grove Computer Lab</strong></div><p>Click once to select an icon. Double-click or double-tap to open it. You can also use the arrow keys and Return.</p><p>Drag icons to arrange the desktop. Choose Special → Clean Up Desktop to put them back.</p><p>Drag the title bar to move a window or double-click it to roll it up. The box on the left closes the window. Reopen a lesson or game to continue. Reloading clears this visit.</p>');
+ popup('Finder Help','<div class="about">'+icon('finderFace')+'<strong>Maple Grove Computer Lab</strong></div><p>Click once to select an icon. Double-click or double-tap to open it. You can also use the arrow keys and Return.</p><p>Drag icons to arrange the desktop. Choose Special → Clean Up Desktop to put them back.</p><p>Drag the title bar to move a window or double-click it to roll it up. The box on the left closes the window. Reopen a lesson or game to continue.</p><p>Open Lab Day for Ms. Reed’s notes. Your four check marks stay in this browser when storage is available. Reset them in Lab Day. Reloading clears all other work.</p><p>Try the Apple menu for the aquarium and power controls. Look in Macintosh HD → Shared to see what the last class left behind.</p>');
 }
 function finderMenu(key){
  const selected=!!selectedIcon;
  return {
-  apple:[['About This Computer…','computer'],null,['Macintosh HD','drive'],['Classroom','folder']],
   file:[['Open','openIcon',false,!selected,'⌘O'],['Get Info…','iconInfo',false,!selected,'⌘I'],null,['Close Window','closeWindow',false,frame.hidden]],
   edit:[['Undo Move','undoIcon',false,!lastMove],['Deselect','deselect',false,!selected,'Esc']],
   utility:[...(!finderWindow.hidden?[['as Icons','asIcons',!listView],['as List','asList',listView],null]:[]),
    ...(frame.hidden?[['Open Classroom','folder'],['Clean Up Desktop','tidy']]:windowCommands())],
-  special:[['Clean Up Desktop','tidy'],['Change Desktop Color','appearance'],null,['Sound','sound',sound],['Control Strip','foldStrip',!$('#controlStrip').classList.contains('folded')]],
+  special:[['Clean Up Desktop','tidy'],['Change Desktop Color','appearance'],null,['Sound','sound',sound],['Control Strip','foldStrip',!$('#controlStrip').classList.contains('folded')],null,...powerCommands()],
   help:[['Finder Help…','finderHelp',false,false,'F1'],['Historical References…','sources']]
  }[key];
 }
@@ -119,7 +137,7 @@ function selectIcon(b){
 function iconInfo(){
  if(!selectedIcon)return;
  const item=selectedIcon,label=item.getAttribute('aria-label')||item.querySelector('span').innerText;
- const kind=item.querySelector('small')?.textContent||({drive:'Hard disk',folder:'Folder',trash:'Trash'})[item.dataset.do]||'Application alias';
+ const kind=item.querySelector('small')?.textContent||({savedStory:'Document',drive:'Hard disk',folder:'Folder',trash:'Trash'})[item.dataset.do]||'Application alias';
  const where=desktop.contains(item)?'Desktop':folderTitle();
  popup(label+' Info','<div class="about">'+item.querySelector('svg').outerHTML+'<div><strong>'+label+'</strong><br>'+kind+'</div></div><p>Location &nbsp; '+where+'</p>');
 }
@@ -130,7 +148,7 @@ function openIcon(b=selectedIcon){
  selectIcon(null);
  blip('click');
  actions[action]?.();
- if(dialog.open||frame.hidden||reduced())return;
+ if($('dialog[open]')||!$('#powerScreen').hidden||frame.hidden||reduced())return;
  // A short outline expands from the icon without delaying the new window.
  const to=frame.getBoundingClientRect(),box=document.createElement('div');
  box.className='zoomOutline';document.body.append(box);
@@ -223,7 +241,7 @@ function undoMove(){
  lastMove=null;
 }
 function activateSurface(e){
- if(dialog.open||e.target.closest('.system,#controlStrip,dialog'))return;
+ if($('dialog[open]')||e.target.closest('.system,#controlStrip,dialog,#powerScreen'))return;
  const b=e.target.closest(iconSelector);
  setFront(frame.contains(e.target));
  if(b)selectIcon(b);

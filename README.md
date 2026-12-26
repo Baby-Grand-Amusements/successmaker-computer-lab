@@ -8,18 +8,35 @@ A January morning in a 2004 elementary school computer lab. Double-click **Succe
 
 This is an unofficial tribute inspired by memories of SuccessMaker Enterprise, Accelerated Reader and Cool Math Games. It has no affiliation with the publishers or any school. All activities, demo profiles, classroom mail and awards are fictional. The login boxes are buttons. They cannot receive or transmit credentials.
 
-## Three apps on one Mac
+## [Computer Lab Day](https://dills122.github.io/successmaker-computer-lab/#day)
 
-The main link starts in Finder. The app links open just the requested program. The simulator uses one window at a time.
+[![Ms. Reed’s checklist, class rules and stickers pinned to the board](docs/day.png)](https://dills122.github.io/successmaker-computer-lab/#day)
+
+Double-click the yellow **Lab Day** notes. Ms. Reed left four optional jobs for Thursday, January 22. Finish a SuccessMaker lesson, take a Reader quiz, type three [Moon Mail messages](https://dills122.github.io/successmaker-computer-lab/#typing) and draw in Paint. Return to the notes for a sticker after each job and print an award when you have all four. Free time is always available.
+
+Only the four completion marks can survive a reload. They belong to the browser on this device and are shared by the fictional students. **Reset Day** clears them. If browser storage is unavailable they last until the page reloads. No profile, typing history, artwork or document is sent to a server or saved in browser storage.
+
+### Making things
+
+- [Computer Lab Paint](https://dills122.github.io/successmaker-computer-lab/#paint) has six tools, 20 colors and eight stamps. Hold Space and use the arrow keys on the paper to draw with a keyboard. Choose **Save PNG** to download your picture.
+- [SimpleText](https://dills122.github.io/successmaker-computer-lab/#writer) lets you type and format a story. **Save** puts a copy called *My Story* on the simulated desktop for this visit. **Export** downloads a plain text file. Keep personal details out of the story.
+- **Print** sends your work to PrintMonitor. Check the queue from the Apple menu or the Control Strip. When the last sheet runs out, choose **Add Paper**. Only **System Print** opens the browser’s print dialog.
+- Look inside **Macintosh HD → Shared** for a drawing and a book report left behind by the last class. One folder has a very specific instruction on it.
+
+## Using the Mac
+
+A brief, skippable startup leads to Finder. [Go straight to Finder](https://dills122.github.io/successmaker-computer-lab/#desktop) or use an app link to bypass startup. The simulator uses one foreground window at a time.
 
 - Click an icon once to select it. Double-click, double-tap or press Return to open it. Click the desktop to deselect.
 - Drag icons to arrange the desktop. Use **Edit → Undo Move** or **Special → Clean Up Desktop** to restore them.
 - Open **Macintosh HD → Classroom** and choose **View → as List** to see the contents in rows.
 - Drag the title bar to move a window. Double-click the title bar to roll it up or down. Zoom and restore with the square on the right.
 - The top-left close box returns to Finder. Reopening a student app resumes your work. The arcade reopens to the directory, where selecting a game resumes it. To switch directly, use the application menu by the clock.
-- Try the Control Strip at the bottom left to change desktop color, toggle sound, show the date or open Finder Help.
+- Try the Control Strip at the bottom left to change desktop color, toggle sound, show the date, check the printer or open Finder Help.
+- The Apple menu offers **Restart** and **Shut Down**. Powering the simulated Mac back on plays a short original sound if sound is enabled. Your work stays open in memory.
+- **Aquarium** starts the screen saver. It also appears after a minute on an idle desktop. Move the mouse, tap or press a key to wake the Mac. Reduced motion skips automatic startup animation and the idle screen saver.
 
-Each student application has its own fictional profile. Logging out or quitting clears that student session. Starting a new game clears that game's progress. Reloading clears all three sessions and restores the desktop.
+Each student application has its own fictional profile. Logging out or quitting clears that student session. Starting a new game clears that game's progress. Reloading clears the sessions, temporary documents, pictures and print queue. The four Lab Day marks are separate.
 
 ## Cool Math Games
 
@@ -71,7 +88,7 @@ In **Reader**, select a student and choose **Login**. Open **Reading Practice**,
 
 The circular tools in reading and math include a worked example and a current-session graph. Choose the owl and then **Practice** for a guided math example. A correct answer earns a yellow ribbon. The report counts first tries separately. Repeat uses a local English voice when available and always shows the text.
 
-Every completed lesson adds a sticker to the book. Earn all eight for a printable certificate. The speaker in the menu bar toggles sound effects. Use **F1** for help or **Escape** to leave an activity. Logging out or reloading clears your visit.
+Every completed lesson adds a sticker to the book. Earn all eight for a printable certificate. The speaker in the menu bar toggles sound effects. Use **F1** for help or **Escape** to leave an activity. Logging out or reloading clears the student’s lesson record.
 
 ## Build and play offline
 
@@ -97,11 +114,15 @@ node tests/reader.cjs chromium webkit firefox
 node tests/arcade.cjs chromium webkit firefox
 node tests/lemon.cjs chromium webkit firefox
 node tests/desktop.cjs chromium webkit firefox
+node tests/station.cjs chromium webkit firefox
+node tests/day.cjs chromium webkit firefox
+node tests/paint.cjs chromium webkit firefox
+node tests/writer.cjs chromium webkit firefox
 ```
 
 ## Publishing
 
-Pull requests to `main` run the build and browser tests for all three apps. Pushes to `main` and manual runs on that branch also deploy the checked `dist` folder through the GitHub Pages environment. Only the playable file goes to Pages.
+Pull requests to `main` run the build and browser tests for the desktop and all six apps. Pushes to `main` and manual runs on that branch also deploy the checked `dist` folder through the GitHub Pages environment. Only the playable file goes to Pages.
 
 ## Credits
 

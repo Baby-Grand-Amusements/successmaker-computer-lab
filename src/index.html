@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>Violet Computer Lab | SuccessMaker, Accelerated Reader &amp; Cool Math Games tribute</title>
-<meta name="description" content="A local, unofficial memory of the violet computer lab. Try eight activities, read a story or play seven arcade games. No real credentials are accepted.">
+<meta name="description" content="A local, unofficial memory of the violet computer lab. Open Lab Day, draw in Paint, try a lesson, read a story or play seven arcade games. No real credentials are accepted.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23462b94' width='32' height='32' rx='5'/%3E%3Cpath fill='%23ffcc26' d='M16 1L20 11 31 12 22 20 25 31 16 24 6 31 9 20 1 12 12 11Z'/%3E%3C/svg%3E">
 <style>/*STYLE*/</style>
 </head>
@@ -52,6 +52,10 @@
  <button type="button" data-do="open" id="shortcut"><svg><use href="#alias"/></svg><span>SuccessMaker<br>Enterprise</span></button>
  <button type="button" data-do="reader" id="arShortcut"><svg><use href="#readerBook"/></svg><span>Accelerated<br>Reader</span></button>
  <button type="button" data-do="arcade" id="arcShortcut"><svg><use href="#arcIcon"/></svg><span>Cool Math<br>Games</span></button>
+ <button type="button" data-do="paint" id="paintShortcut"><svg><use href="#paintBox"/></svg><span>Computer<br>Lab Paint</span></button>
+ <button type="button" data-do="writer" id="writerShortcut"><svg><use href="#writerIcon"/></svg><span>SimpleText</span></button>
+ <button type="button" data-do="day" id="dayShortcut"><svg><use href="#dayIcon"/></svg><span>Lab Day</span></button>
+ <button type="button" data-do="savedStory" id="savedReport" hidden><svg><use href="#paperIcon"/></svg><span>My Story</span></button>
  <button type="button" data-do="trash"><svg><use href="#trash"/></svg><span>Trash</span></button>
 </div>
 <aside id="controlStrip" aria-label="Control Strip">
@@ -59,6 +63,7 @@
  <button type="button" data-do="appearance" aria-label="Change desktop color" title="Change desktop color"><svg><use href="#monitor"/></svg></button>
  <button type="button" data-do="sound" aria-label="Sound" title="Turn sound off" aria-pressed="true"><svg><use href="#speaker"/></svg></button>
  <button type="button" data-do="calendar" aria-label="Show date or time" title="Show date or time"><svg><use href="#dayPage"/></svg></button>
+ <button type="button" data-do="printer" aria-label="Printer queue" title="Printer queue"><svg><use href="#printerIcon"/></svg></button>
  <button type="button" data-do="finderHelp" aria-label="Finder help" title="Finder help"><svg><use href="#help"/></svg></button>
 </aside>
 <main class="window" id="window" hidden>
@@ -74,7 +79,26 @@
 <div id="readingFoot" class="foot" hidden></div>
 <section id="arcadeApp" class="canvas" aria-label="Classroom arcade" tabindex="-1" hidden></section>
 <div id="arcadeFoot" class="foot" hidden></div>
+<section id="dayApp" aria-label="Lab Day" tabindex="-1" hidden></section>
+<section id="paintApp" aria-label="Computer Lab Paint" tabindex="-1" hidden></section>
+<section id="writerApp" aria-label="SimpleText" tabindex="-1" hidden></section>
 </main>
+<div id="powerScreen" hidden>
+ <div id="bootCard" hidden>
+  <div class="greeting"><svg aria-hidden="true"><use href="#schoolMac"/></svg>
+   <div><strong>Welcome</strong><br>Maple Grove Elementary</div>
+  </div>
+  <div class="bootMeter"><i></i></div>
+  <span role="status" id="bootStatus"></span>
+ </div>
+ <div id="extensions" aria-hidden="true" hidden></div>
+ <canvas id="fishTank" aria-hidden="true" hidden></canvas>
+ <div id="tankStatus" hidden>
+  <strong>Feed the Fish</strong><span role="status"></span>
+  <button type="button" class="classic">Drop Food</button>
+ </div>
+ <button id="powerKey" type="button"></button>
+</div>
 <dialog id="dialog" aria-labelledby="dialog-title">
  <div class="titlebar"><i></i><h2 id="dialog-title"></h2><i></i></div>
  <div class="message"></div><div class="actions"></div>

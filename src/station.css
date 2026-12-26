@@ -1,0 +1,27 @@
+/* Display and power controls are outside the simulated desktop. */
+#window.rolled>section{display:none}
+#menu{max-height:calc(100dvh - var(--bar) - 3px);overflow-y:auto}
+#menu button{height:auto}
+#powerScreen{position:fixed;inset:0;z-index:12;display:grid;place-items:center;background:#030407}
+#powerScreen[data-mode=boot]{background:#888 url("data:image/svg+xml,%3Csvg width='2' height='2' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23aaa' d='M0 0h1v1H0zm1 1h1v1H1z'/%3E%3C/svg%3E")}
+#bootCard{background:#e7e7e7;width:min(378px,90vw);border:1px solid #000;padding:22px 24px;text-align:center;box-shadow:inset 2px 2px white,inset -2px -2px #888,2px 2px #000;font:14px Geneva,Arial,sans-serif}
+.greeting{display:flex;justify-content:center;align-items:center;gap:19px;text-align:left;line-height:1.5;letter-spacing:-.1px}
+.greeting svg{width:70px;height:70px}
+.greeting strong{font:700 32px/1.2 var(--charcoal);letter-spacing:-1.4px}
+.bootMeter{height:15px;background:#fff;border:1px solid black;box-shadow:0 1px white,inset 1px 1px #888;margin:16px auto 11px;display:flex}
+.bootMeter i{background:repeating-linear-gradient(120deg,#332786 0 5px,#635ac7 5px 10px);box-shadow:inset 0 1px #988ff4,inset 0 -1px #21124b}
+#extensions{position:absolute;left:12px;bottom:12px;display:flex;gap:6px}
+#extensions svg{width:30px;height:30px}
+#powerKey{position:absolute;bottom:14px;right:14px;background:#e5e5e5;border:1px solid #222;box-shadow:inset 1px 1px white,inset -1px -1px #858585;padding:5px 10px;font:13px var(--charcoal);border-radius:4px}
+#powerKey:active{background:#252363;color:white}
+#powerScreen[data-mode=off] #powerKey{position:relative;inset:auto;background:transparent;border:none;box-shadow:none;color:#c1d2db;font-size:15px;letter-spacing:.2px}
+#powerScreen[data-mode=off] #powerKey:before{content:"⏻";display:grid;place-items:center;margin:0 auto 13px;width:74px;height:74px;border-radius:50%;border:1px solid #557086;background:radial-gradient(at 45% 30%,#233040,#070910);color:#8fcffd;text-shadow:0 0 9px #438aff;font:40px Arial,sans-serif}
+#powerScreen[data-mode=off] #powerKey:hover:before{color:white;box-shadow:0 0 14px #388eff77}
+#fishTank{position:absolute;width:100%;height:100%;image-rendering:pixelated}
+#powerScreen[data-mode=saver] #powerKey{inset:0;width:100%;height:100%;background:transparent;border:0;box-shadow:none;cursor:none;color:transparent;outline:none}
+#powerScreen[data-mode=feed] #fishTank{cursor:crosshair;touch-action:none}
+@media(max-width:430px){#extensions svg{width:24px;height:24px}.greeting{gap:12px}.greeting strong{font-size:26px}#bootCard{padding:18px 14px}}
+@media print{#powerScreen{display:none}}
+#tankStatus{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:max-content;max-width:96%;display:grid;align-items:center;grid-template-columns:auto auto;gap:1px 14px;font-size:14px;background:#eee;padding:6px 10px;box-shadow:inset 2px 2px white,inset -2px -2px #888,2px 2px black;border:1px solid}
+#tankStatus button{grid-area:1/2/3/3}
+@media(max-width:495px){#tankStatus{top:7px;font-size:12px;gap:2px 7px}#tankStatus button{font-size:13px;padding-inline:7px}}
