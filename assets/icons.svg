@@ -112,4 +112,11 @@
   <g transform="translate(25 145)"><path fill="url(#blueblock)" d="M5 4H18V51H5ZM46 9H59V58H46ZM22 0H32V41H22Z"/><path d="M0 0 36 -12 73 1 53 16 0 9Z" fill="#1584bd"/></g>
  </symbol>
 </defs>
+<symbol id="readerBook" viewBox="0 0 44 44">
+ <path d="M2 7L17 5L22 9L28 5L42 7V37L27 35L22 39L16 35L2 37Z" fill="#244796" stroke="#071127" stroke-width="2"/>
+ <path d="M5 4Q15 2 22 8Q29 2 39 4V32Q29 30 22 36Q15 30 5 32Z" fill="#fcf6d9" stroke="#191229" stroke-width="1.5"/>
+ <path d="M22 9V35M8 11L19 13M8 16L19 18M8 21L19 23M8 26L19 28M25 13L36 11M25 18L36 16M25 23L36 21" stroke="#848198" stroke-width="1.5"/>
+ <path d="M31 4V20L34 16L37 19V4Z" fill="#d7213a" stroke="#782537"/>
+ <path d="M2 28H15V41H2Z" fill="#fff" stroke="#191919"/><path d="M4 39L10 33H6V31H13V38H11V35L6 40Z" fill="#111"/>
+</symbol>
 </svg>

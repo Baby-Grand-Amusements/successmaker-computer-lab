@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
-<title>Violet Computer Lab | Unofficial SuccessMaker tribute</title>
-<meta name="description" content="A local, unofficial memory of the violet computer lab. Play eight original activities as a fictional student. No real credentials are accepted.">
+<title>Violet Computer Lab | SuccessMaker &amp; Accelerated Reader tribute</title>
+<meta name="description" content="A local, unofficial memory of the violet computer lab. Play eight classroom activities or read a story and take a quiz as a fictional student. No real credentials are accepted.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23462b94' width='32' height='32' rx='5'/%3E%3Cpath fill='%23ffcc26' d='M16 1L20 11 31 12 22 20 25 31 16 24 6 31 9 20 1 12 12 11Z'/%3E%3C/svg%3E">
 <style>/*STYLE*/</style>
 </head>
@@ -50,6 +50,7 @@
  <button type="button" data-do="drive"><svg><use href="#drive"/></svg><span>Macintosh HD</span></button>
  <button type="button" data-do="folder"><svg><use href="#folder"/></svg><span>Classroom</span></button>
  <button type="button" data-do="open" id="shortcut"><svg><use href="#alias"/></svg><span>SuccessMaker<br>Enterprise</span></button>
+ <button type="button" data-do="reader" id="arShortcut"><svg><use href="#readerBook"/></svg><span>Accelerated<br>Reader</span></button>
  <button type="button" data-do="trash"><svg><use href="#trash"/></svg><span>Trash</span></button>
 </div>
 <main class="window" id="window" aria-label="SuccessMaker Enterprise">
@@ -59,7 +60,10 @@
   <button type="button" data-do="zoom" title="Zoom" aria-label="Zoom" aria-pressed="false"></button>
   <button type="button" data-do="shade" title="Roll up window" aria-label="Roll up window" aria-expanded="true"></button>
  </div>
-<div id="scene" class="canvas" tabindex="-1"></div><div id="foot" class="foot"></div></main>
+<div id="scene" class="canvas" tabindex="-1"></div><div id="foot" class="foot"></div>
+<section id="readingApp" class="canvas" aria-label="Accelerated Reader student demo" tabindex="-1" hidden></section>
+<div id="readingFoot" class="foot" hidden></div>
+</main>
 <dialog id="dialog" aria-labelledby="dialog-title">
  <div class="titlebar"><i></i><h2 id="dialog-title"></h2><i></i></div>
  <div class="message"></div><div class="actions"></div>

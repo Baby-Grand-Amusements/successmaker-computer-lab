@@ -14,6 +14,7 @@ function blip(kind){
 }
 function toggleSound(){
  sound=!sound;
+ if(!sound)window.speechSynthesis?.cancel();
  $$('[data-do="sound"]').forEach(b=>{b.setAttribute('aria-pressed',String(sound));b.title=sound?'Turn sound off':'Turn sound on'});
 
  if(sound)blip('yes');else if(context)context.suspend().catch(()=>{});
