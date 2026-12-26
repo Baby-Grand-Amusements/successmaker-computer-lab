@@ -35,8 +35,12 @@ async function run(page,file,engine){
  await enter('doodle');await get('#paintApp:visible').waitFor();
  assert.match(await get('#bar h1').innerText(),/Untitled 3/);
  await menu('apple','saver');await mode('saver');
- await key('ArrowLeft');await out();
+ await page.mouse.move(515,390,{steps:5});
+ await key('ArrowLeft');await mode('saver');
+ await page.mouse.down();await mode('saver');
+ await page.mouse.up();await out();
  assert(await get('#paintApp').isVisible());
+ assert(await get('[data-art=Undo]').isDisabled());
  await menu('file','closeWindow');
  await alias('drive');await enter('shared');await enter('bookReport');
  assert.match(await get('textarea').inputValue(),/REMEMBER TO DELETE/);
@@ -67,7 +71,13 @@ async function run(page,file,engine){
  await page.goto(file+'?idle#desktop');
  await page.clock.fastForward(65000);
  await mode('saver');
- await page.mouse.move(12,115);await out();
+ const shortcut=await get('#shortcut').boundingBox();
+ const x=shortcut.x+15,y=shortcut.y+15;
+ await page.mouse.move(x,y,{steps:5});
+ await page.mouse.wheel(0,60);await mode('saver');
+ await page.mouse.click(x,y);await out();
+ assert.equal(await get('#shortcut').getAttribute('aria-pressed'),'false');
+ assert(await get('#window').isHidden());
  await page.goto(file+'#day');await page.clock.fastForward(65000);
  assert(await get('#powerScreen').isHidden());
  await page.emulateMedia({reducedMotion:'reduce'});
