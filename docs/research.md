@@ -45,4 +45,18 @@ The original screenshots show password prompts. This demo skips them. Its built-
 
 [![Arcade directory and three games from this project](arcade.png)](https://dills122.github.io/successmaker-computer-lab/#arcade)
 
-The lab’s six links lead to original browser games. We drew a new directory header, added a dice banner in place of advertising, and built local Back, Forward and Home controls. The portal, fictional intranet address and game art are new. No archived games or assets are bundled. **Links** points to the museum and to the official [Lemonade Stand](https://www.coolmathgames.com/0-lemonade-stand) and [Tower of Hanoi](https://www.coolmathgames.com/0-tower-of-hanoi) pages. Those sites may offer different versions today.
+The featured game and the six directory links lead to original browser games. We drew a new directory header, added a dice banner in place of advertising, and built local Back, Forward and Home controls. The portal, fictional intranet address and game art are new. No archived games or assets are bundled. **Links** points to the museum and to the official [Lemonade Stand](https://www.coolmathgames.com/0-lemonade-stand) and [Tower of Hanoi](https://www.coolmathgames.com/0-tower-of-hanoi) pages. Those sites may offer different versions today.
+
+## What else was in the lab?
+
+The [2004 directory](https://www.webdesignmuseum.org/gallery/cool-math-games-in-2004) featured **The Number Monster** above the grid. [Coolmath’s Classic Edition](https://www.coolmath.com/games/number-monster) still describes a choice of operation and difficulty, including negative numbers and decimals. Other entries in the screenshot include Crab Race, Shisen, Digital Flood and ArithmAttack. The listing establishes the titles, but does not tell us the version a particular classroom ran.
+
+[Math.com’s ArithmAttack page](https://www.math.com/students/practice/arithmattack.htm) credits Argonne National Laboratory and describes a one-minute math challenge. Its instructions name Internet Explorer and Netscape Navigator 3.0. Both this page and Number Monster are linked in the arcade under **Links**. The game directory runs offline. Visiting the references opens a separate online tab.
+
+## From classwork to Field Day Lemonade Stand
+
+[Coolmath’s Lemonade Stand](https://www.coolmathgames.com/0-lemonade-stand) lists a 1998 release and describes ingredients, recipes, pricing and the weather. The [Lemonade Stand Daily Guide, PDF page 72](https://www.sos.ms.gov/adminsearch/ACCode/00000482c.pdf#page=72) asks students to collect customer reactions and investigate supply costs, leftovers and selling out. This later classroom document helps explain how teachers used the simulation. It does not establish the appearance of the 2004 game.
+
+[![An original school fundraiser inside the classroom Mac](lemonade.png)](https://dills122.github.io/successmaker-computer-lab/#lemonade)
+
+Our schoolyard, visitors, fundraiser, sales model and change-making challenge are original. Four days of school events supply eight chances to adjust the mix. Customers comment as they pass, and the account book breaks down each session. No Flash player, embedded site, or publisher files are needed.

@@ -13,7 +13,7 @@ async function run(page,url,engine){
  await screen('home');
  assert.equal(await page.locator('.gameLinks button').count(),6);
  await act('links');
- assert.equal(await page.locator('dialog a[target=_blank]').count(),3);
+ assert.equal(await page.locator('dialog a[target=_blank]').count(),5);
  await click('dialog .primary');
  await game('stand');
  await act('more');await act('higher');
@@ -121,7 +121,7 @@ async function run(page,url,engine){
  assert.deepEqual(net,[]);
  await page.reload();
  assert.deepEqual(await page.evaluate(()=>Object.keys(arcade.saves)),[]);
- console.log(engine,'passed the arcade directory, all six games, navigation, session reset and phone layouts');
+ console.log(engine,'passed the arcade directory, the six directory games, navigation, session reset and phone layouts');
 }
 Promise.all(process.argv.slice(2).map(async engine=>{
  try{await test(engine,run)}catch(error){console.error(engine,error.stack);process.exitCode=1}

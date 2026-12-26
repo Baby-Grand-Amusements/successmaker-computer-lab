@@ -1,6 +1,6 @@
 # Violet Computer Lab
 
-**[Open SuccessMaker](https://dills122.github.io/successmaker-computer-lab/)** · **[Open Accelerated Reader](https://dills122.github.io/successmaker-computer-lab/#reader)** · **[Open Cool Math Games](https://dills122.github.io/successmaker-computer-lab/#arcade)** · [Deployment status](https://github.com/dills122/successmaker-computer-lab/actions/workflows/pages.yml) · [Historical references](docs/research.md)
+**[Open SuccessMaker](https://dills122.github.io/successmaker-computer-lab/)** · **[Open Accelerated Reader](https://dills122.github.io/successmaker-computer-lab/#reader)** · **[Open Cool Math Games](https://dills122.github.io/successmaker-computer-lab/#arcade)** · **[Play Field Day Lemonade Stand](https://dills122.github.io/successmaker-computer-lab/#lemonade)** · [Deployment status](https://github.com/dills122/successmaker-computer-lab/actions/workflows/pages.yml) · [Historical references](docs/research.md)
 
 A January morning in a 2004 elementary school computer lab. Press **Return** to let a fictional student sign in, choose **Classroom**, then click the teal laptop. **QuickStart → Assignments** gets you to the same lessons.
 
@@ -14,9 +14,19 @@ Use the desktop shortcuts or the application menu by the clock to switch between
 
 ## Cool Math Games
 
-[![Classroom directory, Snow Cone Stand, Moon Mail and Glow Grid](docs/arcade.png)](https://dills122.github.io/successmaker-computer-lab/#arcade)
+[![Classroom directory, Field Day Lemonade Stand, Moon Mail and Glow Grid](docs/arcade.png)](https://dills122.github.io/successmaker-computer-lab/#arcade)
 
-The simulated browser is a local school directory inspired by [a screenshot from 2004](https://www.webdesignmuseum.org/gallery/cool-math-games-in-2004). All six games, their illustrations and their levels are original. The address bar is scenery. **Links** opens a list of optional online references, including two games on Coolmath’s own website.
+The simulated browser is a local school directory inspired by [a screenshot from 2004](https://www.webdesignmuseum.org/gallery/cool-math-games-in-2004). All seven games, their illustrations and their levels are original. The address bar is scenery. **Links** opens a list of optional online references, including four games listed on the 2004 page.
+
+### [Field Day Lemonade Stand](https://dills122.github.io/successmaker-computer-lab/#lemonade)
+
+[![The lemonade stand during a sale on the classroom Mac](docs/lemonade.png)](https://dills122.github.io/successmaker-computer-lab/#lemonade)
+
+Choose the featured game. The class starts with $10 and has four school days to earn another $55 for a field trip. Set the number of pitchers, recipe and price. The shop automatically includes enough supplies for the batch. Buy extra packs when prices look good. Unused supplies carry over, but the ice melts after lunch and mixed lemonade goes to waste at each bell.
+
+Watch the line and change the price while the stand is open. **Finish now** serves the rest of the line at the current price. Making change correctly earns a 50¢ bonus. **Books** shows profit by recess. The game pauses when you leave the Mac window or change apps.
+
+### More games on the Mac
 
 | Game | How to play |
 | --- | --- |
@@ -74,6 +84,7 @@ You can also set `CHROME_BIN` to an existing Chrome executable. After installing
 node tests/browser.cjs chromium webkit firefox
 node tests/reader.cjs chromium webkit firefox
 node tests/arcade.cjs chromium webkit firefox
+node tests/lemon.cjs chromium webkit firefox
 ```
 
 ## Publishing

@@ -9,6 +9,7 @@ const series=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
 const pickInt=n=>rand(0,n-1);
 
 const arcadeGames={
+ lemon:['Field Day Lemonade Stand','Raise $55 for the class trip over eight recesses. Each pitcher serves six. The recipe counts lemons, scoops of sugar and scoops of ice. Try two of each for a classic mix. Tune the recipe to the crowd, set your price and open the stand. The shop orders supplies as needed. You can change the price during recess. Extra ice melts at the end of each day. Give the correct change for a 50¢ bonus. Books shows your account.',lemonade.create,lemonade.draw,lemonade.action],
  stand:['Snow Cone Stand','Buy ice, set a price and try to earn $30 in five days! Each scoop costs 25¢. The ice melts every evening. Lower prices bring in more customers. After a slow day the neighborhood club covers your first dollar of supplies.',newStand,drawStand,standAction],
  moon:['Moon Mail','Deliver the mail to the striped pad. Hold ↑ or Space to brake and use ← or → to steer. On a touch screen, hold the buttons. Keep both speed readings green at touchdown. Save fuel for the final approach. P pauses.',newFlight,drawFlight,flightAction],
  glow:['Glow Grid','Light every bulb. Turn a tile clockwise by clicking it. Wires carry current only when both ends line up. Start at the yellow power bolt. Hint fixes one tile for you.',newGrid,drawGrid,gridAction],
@@ -21,6 +22,10 @@ const arcade={page:'home',back:[],forward:[],saves:{}};
 function openArcade(){
  showApp('arcade');
  renderArcade();
+}
+function pauseArcade(){
+ pauseFlight();
+ lemonade.pause();
 }
 function arcadeMenu(key){
  return {
@@ -36,13 +41,15 @@ function arcadeHelp(){
 function arcadeLinks(){
  const sites=[
   ['The 2004 directory at Web Design Museum','https://www.webdesignmuseum.org/gallery/cool-math-games-in-2004'],
+  ['ArithmAttack • Argonne’s 60-second drill at Math.com','https://www.math.com/students/practice/arithmattack.htm'],
+  ['The Number Monster • Classic Edition','https://www.coolmath.com/games/number-monster'],
   ['Lemonade Stand at Coolmath Games','https://www.coolmathgames.com/0-lemonade-stand'],
   ['Tower of Hanoi at Coolmath Games','https://www.coolmathgames.com/0-tower-of-hanoi']
  ];
- popup('Cool Math Games • Links','<p>Look back at the 2004 page or visit Coolmath’s current pages for two games listed there. These websites open online in a new tab. Versions and browser support can change.</p><ul>'+sites.map(([title,url])=>'<li><a target="_blank" rel="noopener noreferrer" href="'+url+'">'+title+'</a></li>').join('')+'</ul>',[['Lab Sources…',sourcesPanel],['Done']]);
+ popup('Cool Math Games • Links','<p>The Number Monster was the featured game on the 2004 page. Other links included Crab Race, Shisen, Digital Flood and Lunar Lander. These links lead to the archive and four games from that list. These websites open online in a new tab. Versions and browser support can change.</p><ul>'+sites.map(([title,url])=>'<li><a target="_blank" rel="noopener noreferrer" href="'+url+'">'+title+'</a></li>').join('')+'</ul>',[['Lab Sources…',sourcesPanel],['Done']]);
 }
 function browseGame(page,direction){
- pauseFlight();
+ pauseArcade();
  if(direction){
   if(!arcade[direction].length)return;
   arcade[direction==='back'?'forward':'back'].push(arcade.page);
@@ -61,7 +68,7 @@ function renderArcade(){
  arcadeNode.dataset.page=id;
  arcadeNode.innerHTML='<div class="webTools">'+nav('back','◀','Back',!arcade.back.length)+nav('forward','▶','Forward',!arcade.forward.length)+nav('home','⌂','Home')+
   '<span>http://games.maplegrove.local/'+(game?id+'.html':'')+'</span>'+nav('help','?','Help')+icon('arcIcon')+'</div><div id="webPage"></div>';
- arcadeFoot.innerHTML=button('help','?','classic tiny','aria-label="Arcade help"')+'<span class="hint">Done • Classroom copy</span>'+
+ arcadeFoot.innerHTML=button('help','?','classic tiny','aria-label="Arcade help"')+'<span class="hint">'+(id==='lemon'?'Earn $55 for the class trip in four days.':'Done • Classroom copy')+'</span>'+
   (game?opener('New Game','arc_new')+opener('All Games','arc_home'):opener('Reader','reader')+opener('SuccessMaker','open'));
  if(game){
   arcade.saves[id]??=game[2]();
@@ -87,10 +94,10 @@ function arcadeAction(a){
  if(a==='random')return browseGame(arcadeKeys[pickInt(arcadeKeys.length)]);
  if(a==='help')return arcadeHelp();
  if(a==='links')return arcadeLinks();
- if(a==='about')return popup('About the Arcade','<p>Six original games on an imaginary school intranet. The directory takes its colors and layout from a 2004 Cool Math Games screenshot preserved by Web Design Museum.</p><p>This unofficial tribute runs entirely inside the computer lab.</p>',[['Sources…',sourcesPanel],['OK']]);
+ if(a==='about')return popup('About the Arcade','<p>Seven original games on an imaginary school intranet. The directory takes its colors and layout from a 2004 Cool Math Games screenshot preserved by Web Design Museum.</p><p>This unofficial tribute runs entirely inside the computer lab.</p>',[['Sources…',sourcesPanel],['OK']]);
  const id=arcade.page,game=arcadeGames[id];
  if(!game)return;
- const reset=()=>{pauseFlight();arcade.saves[id]=game[2]();renderArcade()};
+ const reset=()=>{pauseArcade();arcade.saves[id]=game[2]();renderArcade()};
  if(a==='new')return ask('New Game?','Start '+game[0]+' again? Your other games will keep their progress.','Start Over',reset);
  if(a==='replay')return reset();
  if(game[4](arcade.saves[id],a)!==false)drawArcade();
@@ -116,8 +123,8 @@ function gameDirectory(){
  return '<div class="webDirectory"><div class="webLinks">'+button('open','SuccessMaker')+' | '+button('reader','Accelerated Reader')+' | <b>&gt;&gt; MATH GAMES &lt;&lt;</b> | '+arcadeButton('help','Help')+'</div>'+
   '<div class="webLogo">'+logo+'<h2 aria-label="Cool Math Games"><svg viewBox="0 0 610 118" aria-hidden="true"><ellipse cx="291" cy="60" rx="236" ry="29" fill="none" stroke="#407de0" stroke-width="3.5" transform="rotate(-12 291 60)"/><text textLength="594" lengthAdjust="spacingAndGlyphs" x="7" y="83">Cool Math Games</text></svg></h2><i>✦</i></div>'+
   '<div class="webNews"><b>Teachers and kids!</b> &nbsp;Click a game to play. &nbsp;<strong>Have fun!</strong></div>'+
-  '<div class="webFeature"><strong>Featured Game:</strong> '+arcadeButton('stand','Snow Cone Stand!')+' <small>(new!)</small><p>How much money can you make selling snow cones at the beach?</p></div>'+
-  '<div class="gameLinks">'+arcadeKeys.map((id,i)=>arcadeButton(id,drawSvg('0 0 100 100',art[i])+'<span>'+arcadeGames[id][0]+'</span>')).join('')+'</div>'+
+  '<div class="webFeature"><strong>Featured Game:</strong> '+arcadeButton('lemon','Field Day Lemonade Stand')+' <small>(new!)</small><p>Mix it, price it, sell it! Can you pay for the class trip?</p></div>'+
+  '<div class="gameLinks">'+arcadeKeys.filter(id=>id!=='lemon').map((id,i)=>arcadeButton(id,drawSvg('0 0 100 100',art[i])+'<span>'+arcadeGames[id][0]+'</span>')).join('')+'</div>'+
   arcadeButton('random',dice+'<b>Can’t decide?</b><strong>PLAY A RANDOM GAME!</strong>'+dice,'webBanner')+
   '<div class="webBottom">'+arcadeButton('about','About this site')+' &nbsp; • &nbsp; Maple Grove Elementary &nbsp; • &nbsp; '+arcadeButton('links','Links')+'</div></div>';
 }
