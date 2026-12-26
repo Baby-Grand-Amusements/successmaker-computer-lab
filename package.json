@@ -5,7 +5,7 @@
   "description": "An unofficial classroom tribute with eight original activities",
   "scripts": {
     "build": "node scripts/build.cjs",
-    "test": "node tests/browser.cjs chromium",
+    "test": "node tests/browser.cjs chromium && node tests/reader.cjs chromium",
     "check": "npm run build && npm test"
   },
   "engines": { "node": ">=22" },
