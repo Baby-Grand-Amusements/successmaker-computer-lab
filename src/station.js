@@ -107,18 +107,16 @@ const station=(()=>{
   if(mode==='off'){blip('power');boot()}
   else wake();
  });
+ function activity(){lastInput=Date.now()}
  document.addEventListener('keydown',e=>{
-  lastInput=Date.now();
-  if(!mode)return;
+  activity();
+  // The aquarium wakes through the full-screen Wake button's click handler.
+  if(!mode||mode==='saver')return;
   if(mode==='off'&&[' ','Enter'].includes(e.key)&&!e.repeat)return;
   if(mode==='feed'&&e.key!=='Escape')return;
   e.preventDefault();e.stopImmediatePropagation();
   if(mode!=='off')wake();
  },true);
- function activity(e){
-  lastInput=Date.now();
-  if(mode==='saver'&&e.type==='pointermove')wake();
- }
  for(const type of ['pointerdown','pointermove','wheel','focusin','visibilitychange'])
   document.addEventListener(type,activity,{passive:true});
  // Leave active programs alone. Only a completely idle desktop goes to sleep.

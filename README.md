@@ -34,7 +34,7 @@ A brief, skippable startup leads to Finder. [Go straight to Finder](https://dill
 - The top-left close box returns to Finder. Reopening a student app resumes your work. The arcade reopens to the directory, where selecting a game resumes it. To switch directly, use the application menu by the clock.
 - Try the Control Strip at the bottom left to change desktop color, toggle sound, show the date, check the printer or open Finder Help.
 - The Apple menu offers **Restart** and **Shut Down**. Powering the simulated Mac back on plays a short original sound if sound is enabled. Your work stays open in memory.
-- **Aquarium** starts the screen saver. It also appears after a minute on an idle desktop. Move the mouse, tap or press a key to wake the Mac. Reduced motion skips automatic startup animation and the idle screen saver.
+- **Aquarium** starts the screen saver. It also appears after a minute on an idle desktop. Click or tap anywhere to wake the Mac. Moving the pointer leaves the aquarium running. Reduced motion skips automatic startup animation and the idle screen saver.
 
 Each student application has its own fictional profile. Logging out or quitting clears that student session. Starting a new game clears that game's progress. Reloading clears the sessions, temporary documents, pictures and print queue. The four Lab Day marks are separate.
 
