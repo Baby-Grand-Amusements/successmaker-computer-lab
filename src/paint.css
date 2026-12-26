@@ -1,0 +1,49 @@
+/* Paint's paper is always 768 by 480, including when the window is zoomed. */
+#window[data-app=paint]{width:min(808px,100vw - 18px);margin:0}
+#window[data-app=paint].zoom{width:min(1120px,100vw - 10px)}
+#window[data-app=paint].rolled #paintApp{display:none}
+#paintApp{--artH:calc(100dvh - var(--bar) - var(--top) - 20px);--artTray:156px;max-height:var(--artH);overflow:auto;outline:none;color:#171725;background:#ceced3;border:1px solid #444;margin-bottom:5px;font:12px Geneva,"Lucida Grande",Arial,sans-serif;container-type:inline-size}
+#paintApp button{background:linear-gradient(#f6f6f8,#cacace);box-shadow:inset 1px 1px #fff,inset -1px -1px #898995;border:1px solid #393944;display:grid;place-items:center;min-width:0;cursor:default}
+#paintApp button:hover{background:#fff}
+#paintApp button:is(:active,[aria-pressed=true]){background:#24277c;color:white;box-shadow:inset 2px 2px #161646,inset -1px -1px #acafed}
+#paintApp button:focus-visible{outline:2px solid #fc6600;outline-offset:0;z-index:1}
+#paintApp .artRack,#paintApp .artBottom{padding:5px;display:flex;align-items:center;gap:9px;justify-content:space-between;box-shadow:inset 1px 1px white,inset -1px -1px #888}
+#paintApp :is(.artTools,.artSizes,.artColors,.artStamps,.artJobs){display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:1px}
+#paintApp .artTools{flex:1.2}
+#paintApp .artTools button{height:46px;padding:2px 0;font-size:11px}
+#paintApp .artTools svg{width:25px;height:25px}
+#paintApp .artSizes{flex:.38}
+#paintApp .artSizes button{height:30px}
+#paintApp .artSizes i{display:block;background:currentColor;aspect-ratio:1;border-radius:100%}
+#paintApp .artColors{flex:1;grid-template-rows:repeat(2,23px);grid-template-columns:repeat(10,1fr);grid-auto-flow:row}
+#paintApp .artColors i{display:block;width:100%;height:100%;box-shadow:inset 1px 1px #fff8,inset -1px -1px #0004}
+#paintApp .artColors button[aria-pressed=true] i{border:2px solid white;outline:2px solid black;outline-offset:-4px}
+#paintApp .artBoard{display:grid;place-items:center;background:repeating-conic-gradient(#777980 0 25%,#9899a4 25% 50%) 0/4px 4px;border-block:1px solid #333;padding:8px}
+#paintApp .artBoard div{position:relative;box-shadow:0 0 0 1px #000,3px 3px 0 #0008;width:min(100%,max(188px,(var(--artH) - var(--artTray)) * 1.6))}
+#paintApp canvas{width:100%;display:block;cursor:crosshair;touch-action:none;-webkit-touch-callout:none}
+#paintApp .artBoard i{position:absolute;pointer-events:none;width:17px;height:17px;transform:translate(-50%,-50%);background:linear-gradient(black,black) center/100% 1px no-repeat,linear-gradient(black,black) center/1px 100% no-repeat;filter:drop-shadow(1px 1px white)}
+#paintApp .artStamps{flex:1}
+#paintApp .artStamps button{height:38px}
+#paintApp .artStamps img{max-width:100%;object-fit:contain}
+#paintApp .artJobs{flex:1;grid-auto-columns:auto;gap:4px}
+#paintApp .artJobs button{border-radius:5px;padding:6px 3px;white-space:nowrap}
+#paintApp .artStatus{display:flex;gap:9px;align-items:center;height:24px;box-shadow:inset 0 1px white;padding:0 6px;font-size:12px;background:#e2e2e2}
+#paintApp .artStatus b{color:#1c2269}
+#paintApp .artStatus span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#paintApp .artStatus small{margin-left:auto;white-space:nowrap;font:12px Monaco,monospace}
+@container (max-width:685px){
+ #paintApp .artRack,#paintApp .artBottom{display:grid;gap:5px;grid-template-columns:1fr}
+ #paintApp .artRack{grid-template-columns:3fr 1fr}
+ #paintApp .artRack .artColors{grid-column:1/-1}
+ #paintApp .artBoard{--artTray:242px}
+ #paintApp .artStatus small,#paintApp .artTools span{display:none}
+ #paintApp .artTools button{height:34px}
+}
+@media(max-height:485px) and (orientation:landscape){
+ #paintApp .artRack{display:flex;gap:2px}
+ #paintApp .artBoard{--artTray:137px;padding:4px}
+ #paintApp .artColors{grid-template-rows:repeat(2,17px)}
+ #paintApp .artBottom{display:flex;gap:2px}
+ #paintApp .artJobs{font-size:10px;gap:1px}
+ #paintApp .artStatus{display:none}
+}

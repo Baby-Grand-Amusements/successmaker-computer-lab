@@ -80,7 +80,6 @@ function exitReader(){
 }
 function readerMenu(key){
  return {
-  apple:[['About This Computer…','computer'],['About Accelerated Reader…','ar_about'],null,['Classroom','folder']],
   file:[['Switch to SuccessMaker','open'],['Log Out…','ar_logout',false,ar.page==='roster'],null,['Close Window','closeWindow'],['Quit Accelerated Reader…','quit']],
   edit:[['Student Record','ar_records',false,['roster','quiz'].includes(ar.page)],['Goals and Points','ar_goals',false,['roster','quiz'].includes(ar.page)]],
   help:[['Reader Help…','help',false,false,'F1'],['Historical References…','sources'],['About Accelerated Reader…','ar_about']]
@@ -174,7 +173,7 @@ function readerAction(cmd){
  if(cmd==='help')return readerHelp();
  if(cmd==='about')return popup('About Accelerated Reader','<div class="about">'+icon('readerBook')+'<strong>Accelerated Reader Student</strong></div><p>Unofficial classroom demo inspired by Mac screenshots of version 6.1. Stories, questions, authors, book levels and scoring are illustrative. No school account or real book data is used.</p>',[['Sources…',sourcesPanel],['OK']]);
  if(cmd==='quit')return exitReader();
- if(cmd==='print'&&ar.page==='result')return window.print();
+ if(cmd==='print'&&ar.page==='result')return printSchoolPage('TOPS Report','.takeHome');
  if(cmd==='logout')return ask('Log out of Reader?','Your reading record will be cleared. Your SuccessMaker session stays open.','Log Out',()=>{ar=newReader();renderReader()});
  if(cmd.startsWith('profile')||cmd.startsWith('pick')){
   const roster=cmd.startsWith('profile');
@@ -204,7 +203,7 @@ function readerAction(cmd){
    const score=ar.picks.filter(n=>n===1).length,prior=ar.record[ar.book];
    const when=schoolTime().toLocaleString('en-US',{dateStyle:'short',timeStyle:'short'});
    ar.record[ar.book]={last:score,when,best:Math.max(score,prior?.best||0),count:1+(prior?.count||0)};
-   ar.page='result';blip('yes');
+   ar.page='result';labEarn('reader');blip('yes');
   }
  }else if(cmd==='cancel')return ask('Stop this quiz?','This unfinished quiz will be left out of your record.','Stop',()=>arGo('list'));
  else if(cmd==='back')ar.page=({list:'menu',book:'list',review:'result',roster:'roster'}[ar.page]||'menu');

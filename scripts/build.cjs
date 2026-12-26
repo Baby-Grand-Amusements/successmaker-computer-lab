@@ -15,7 +15,9 @@ code = insert(code, '// READER', read('src/reader.js'));
 code = insert(code, '// CLASSIC', read('src/classic.js'));
 const arcadeFiles = ['lemon','arcade','stand','moon','puzzles'];
 code = insert(code, '// ARCADE', arcadeFiles.map(s => read('src/' + s + '.js')).join('\n'));
-let css = ['desktop', 'edition', 'games', 'classic', 'reader', ...arcadeFiles, 'finder'].map(s => read('src/' + s + '.css')).join('\n');
+const schoolFiles = ['progress','station','tank','day','paint','writer'];
+code = insert(code, '// SCHOOL APPS', schoolFiles.map(s => read('src/' + s + '.js')).join('\n'));
+let css = ['desktop', 'edition', 'games', 'classic', 'reader', ...arcadeFiles, 'finder', 'station', 'day', 'paint', 'writer'].map(s => read('src/' + s + '.css')).join('\n');
 let html = insert(read('src/index.html'), '<!--PICTURES-->', read('assets/icons.svg'));
 code = insert(code, 'ROOM_ASSET', read('assets/room.webp', 'base64'));
 for (const [token,name] of Object.entries({PORTRAIT_ASSET:'portrait',SCENE_SHEET:'locations',STICKER_SHEET:'sprites'})) {
@@ -23,7 +25,8 @@ for (const [token,name] of Object.entries({PORTRAIT_ASSET:'portrait',SCENE_SHEET
 }
 new Script(code, {filename:'computer-lab.js'});
 html = insert(insert(html, '/*STYLE*/', css), '/*SCRIPT*/', code);
-if (/<(form|input|textarea)\b|(?:src|href)="(?:file:|\/Users\/)|\blocalStorage\b|\bsessionStorage\b/.test(html)) {
+// Only the checklist module may use browser storage. Login screens stay inert.
+if (/<(form|input|textarea)\b|(?:src|href)="(?:file:|\/Users\/)|\b(localStorage|sessionStorage)\b/.test(html.replace(read('src/progress.js'), ''))) {
   throw Error('Unexpected data entry, local path or storage in the demo');
 }
 const dest = path.join(root, 'dist');

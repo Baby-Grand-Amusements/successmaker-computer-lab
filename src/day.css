@@ -1,0 +1,81 @@
+/* The bulletin board and Moon Mail keyboard share a single Macintosh window. */
+#window[data-app=day]{width:min(760px,100vw - 18px);margin:0;padding-bottom:5px}
+#window[data-app=day].zoom{width:min(940px,100vw - 12px)}
+#window[data-app=day].rolled{padding-bottom:0}
+.rolled #dayApp{display:none}
+#dayApp{container-type:inline-size;max-height:calc(100dvh - var(--bar) - var(--top) - 24px);overflow:auto;overscroll-behavior:contain;outline:none;border:1px solid #141414;box-shadow:inset 1px 1px #555,1px 1px white;color:#20204b;background:#ccc}
+#dayApp .classic{font-size:13px;color:#111;min-width:0;padding:3px 12px}
+#dayApp .classic:active{color:white}
+#dayApp .dayBoard{
+ display:grid;grid-template-columns:1.62fr 1fr;grid-template-rows:auto auto auto;align-content:center;
+ font:clamp(16px,2.45cqw,21px)/1.32 "Chalkboard SE","Comic Sans MS","Segoe Print","Trebuchet MS",sans-serif;
+ gap:2.35cqw;padding:3.1cqw;
+ background-color:#b98150;background-image:radial-gradient(#78432177 14%,transparent 26%),radial-gradient(#ffdc996e 10%,transparent 34%),radial-gradient(#90501f70 14%,transparent 28%),radial-gradient(#6c390f66 7%,transparent 19%),linear-gradient(125deg,#ffd68a88,#dc9e4d33);
+ background-size:7px 5px,4px 5px,9px 8px,5px 8px,cover;box-shadow:inset 0 0 9px #502804;
+}
+#dayApp .dayPaper{position:relative;padding:1.35em 1em .78em;box-shadow:1px 2px 0 #572b2055,2px 3px 4px #37170770;background-color:var(--paper);background-image:linear-gradient(165deg,#fff4,transparent 50%,#fff1 92%,#0002)}
+#dayApp .dayPaper::before{content:"";position:absolute;top:.29em;left:50%;width:.68em;height:.68em;border-radius:50%;background:radial-gradient(circle at 31% 25%,white,#ff7159 22%,#cd1923 51%,#7c1218 72%);border:1px solid #430909;box-shadow:1px 3px 1px #34190080}
+#dayApp .dayPaper::after{content:"";position:absolute;right:0;bottom:0;border-style:solid;border-width:11px 11px 0 0;border-color:#fff9 #a77956 transparent transparent;box-shadow:-2px -2px 2px #5b370e38}
+#dayApp .dayList{--paper:#fff795;transform:rotate(-.65deg);grid-row:1/4;padding:1.9em 1.25em 1em;font-size:1.07em;display:flex;flex-direction:column;justify-content:space-evenly;gap:.22em}
+#dayApp .dayList p:first-child{font-size:.84em}
+#dayApp .dayList h2{font-size:1.55em;line-height:1.2;color:#283580;margin:.08em 0;font-weight:700}
+#dayApp .dayTasks{display:grid;margin-block:.46em}
+#dayApp .dayTask{font:inherit;display:flex;align-items:center;gap:.54em;text-align:left;padding:.43em .1em;border-bottom:1px solid #949f9b75}
+#dayApp .dayTask i{position:relative;display:block;flex:none;width:1em;height:1em;border:2px solid #23235a;border-radius:2px;transform:rotate(2deg)}
+#dayApp .dayTask.checked i::before{content:"";position:absolute;bottom:.09em;left:.24em;transform:rotate(36deg);width:.37em;height:1em;border:solid #a92a5f;border-width:0 .17em .17em 0}
+#dayApp .dayTask:hover,#dayApp .dayLink:hover{background:#ffffff56;text-decoration:underline}
+#dayApp .dayLink{font:inherit;color:#293897;align-self:flex-start;text-decoration:underline;padding-block:.22em}
+#dayApp .daySignature{font-style:italic;text-align:right;color:#4c3281;padding:.25em .3em}
+#dayApp .dayRules,#dayApp .dayClue,#dayApp .dayPrizes{font-size:.9em}
+#dayApp .dayRules{--paper:#9de8fa;transform:rotate(.9deg)}
+#dayApp .dayPaper h3{font-size:1.14em;margin-bottom:.18em}
+#dayApp .dayClue{--paper:#ffbfd2;transform:rotate(-1.2deg)}
+#dayApp .dayClue svg{width:5em;height:auto;position:absolute;bottom:.42em;left:1.65em}
+#dayApp .dayPrizes{--paper:#b8f298;transform:rotate(.65deg);text-align:center}
+#dayApp .dayPrizes>div{display:flex;justify-content:space-between;margin:.34em 0 .5em;gap:.3em}
+#dayApp .dayPrizes span{min-width:0;max-width:3.45em;aspect-ratio:1;display:block}
+#dayApp .pending{border:2px dashed #558349;border-radius:50%;padding:3px}
+#dayApp .pending svg{filter:grayscale(1);opacity:.26}
+#dayApp .won svg{filter:drop-shadow(1px 2px 0 white) drop-shadow(-1px -1px 0 white) drop-shadow(0 1px 1px #37290d88)}
+#dayApp .dayPrizes small{font-size:.91em}
+#dayApp .dayStatus{border-top:1px solid #444;box-shadow:inset 0 1px #fff;background:#ddd;display:flex;align-items:center;justify-content:space-between;gap:8px;font:13px var(--charcoal);color:#181818;padding:5px 10px}
+#dayApp .dayStatus button{white-space:nowrap}
+#dayApp .dayTyping{text-align:center;background:#c3c3d1;font:clamp(15px,2.4cqw,22px)/1.3 var(--charcoal)}
+#dayApp .dayTyping header{background:#302481;color:white;display:flex;align-items:center;justify-content:space-between;padding:.42em}
+#dayApp .dayTyping h2{font:bold 1.35em Georgia,serif;color:#ffe15f}
+#dayApp .daySky{position:relative;padding-right:17%;height:clamp(78px,17cqw,155px);overflow:hidden;background:radial-gradient(ellipse at bottom,#4e4194 5%,#231669 50%,#101039 98%)}
+#dayApp .daySky::before{content:"";position:absolute;inset:0;background-image:radial-gradient(white 1px,transparent 1.4px),radial-gradient(#70bbff .8px,transparent 1.3px),radial-gradient(#fff19f 1px,transparent 1.45px);background-size:61px 43px,53px 28px,127px 69px}
+#dayApp .daySky>svg{position:absolute;right:1%;top:0;width:14%;height:100%}
+#dayApp .daySky span{position:relative;display:block;width:13%;height:100%;transition:left .16s linear}
+#dayApp .daySky .daySticker{transform:rotate(45deg)}
+#dayApp .daySignal{background:#fffcee;color:#17174a;padding:.85em .25em;border-block:1px solid #141427}
+#dayApp .dayMessage{font:bold clamp(26px,6.5cqw,58px)/1.25 Monaco,"Courier New",monospace;white-space:pre;padding:.3em 0;letter-spacing:.1em}
+#dayApp .dayMessage span{color:#08724c}
+#dayApp .dayMessage b{color:white;background:#382a8e}
+#dayApp .dayMiss b{background:#ba1639}
+#dayApp .dayCue{font-weight:bold}
+#dayApp .dayKeys{padding:3cqw .45em;box-shadow:inset 1px 1px #fff,inset -1px -1px #666}
+#dayApp .dayKeys>div{display:flex;justify-content:center;gap:.6cqw;margin-bottom:.6cqw}
+#dayApp .dayKeys [data-letter]{position:relative;width:8.5cqw;height:max(36px,6.8cqw);background:#e6e5e3;box-shadow:inset 2px 2px white,inset -2px -2px #82808b;border-radius:4px;border:1px solid #333;font:bold 1.12em Arial;color:#12111b;text-transform:uppercase}
+#dayApp .dayKeys :is([data-letter=f],[data-letter=j])::after{content:"";position:absolute;bottom:12%;left:33%;right:33%;height:2px;background:#666}
+#dayApp .dayKeys [data-letter=" "]{width:44cqw;font-size:.85em}
+#dayApp .dayKeys .dayNext{background:#ffe766;border:2px solid #7c3b00}
+#dayApp .dayKeys [data-letter]:active{box-shadow:inset 2px 2px #777;background:#c4c4cc}
+#dayApp .dayKeys svg{width:6em;height:6em;margin:auto}
+#dayApp .dayKeys .classic{margin:.8em .4em}
+@container (max-width:560px){
+ #dayApp .dayBoard{grid-template-columns:1fr;grid-template-rows:auto;gap:16px;padding:15px}
+ #dayApp .dayPaper{grid-row:auto;font-size:16px;padding:1.35em .9em .72em}
+ #dayApp .dayPrizes{grid-row:2}
+ #dayApp .dayList h2{font-size:1.36em}
+ #dayApp .dayPrizes>div{max-width:245px;margin-inline:auto}
+ #dayApp .dayClue svg{width:4em}
+ #dayApp .dayStatus{font-size:12px}
+ #dayApp .dayTyping h2{font-size:1.13em}
+ #dayApp .dayTyping .classic{padding-inline:7px}
+ #dayApp .dayKeys{padding:3cqw .1em}
+ #dayApp .dayKeys>div{gap:.5cqw;margin-bottom:1.2cqw}
+ #dayApp .dayKeys [data-letter]{width:9.15cqw}
+ #dayApp .dayKeys [data-letter=" "]{width:50cqw}
+}
+@media(prefers-reduced-motion:reduce){#dayApp .daySky span{transition:none}}

@@ -1,0 +1,82 @@
+const assert=require('node:assert/strict');
+const test=require('./drive.cjs');
+
+async function run(page,file,engine){
+ page.setDefaultTimeout(5000);
+ const get=s=>page.locator(s), click=s=>get(s).click();
+ const enter=a=>get('.listing [data-do='+a+']').dblclick();
+ const alias=a=>get('.desktop [data-do='+a+']').dblclick();
+ const menu=async(kind,action)=>{
+  await click('[data-menu='+kind+']');
+  await click('#menu [data-do='+action+']');
+ };
+ const key=k=>page.keyboard.press(k);
+ const mode=id=>get('#powerScreen[data-mode='+id+']:visible').waitFor();
+ const out=async()=>{
+  await get('#powerScreen').waitFor({state:'hidden'});
+  assert(!await get('.desktop').evaluate(el=>el.inert));
+ };
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await page.goto(file);
+ await mode('boot');
+ assert(await get('.desktop').evaluate(el=>el.inert));
+ await click('#powerKey');await out();
+ assert(await get('#window').isHidden());
+ await menu('apple','shutdown');
+ await key('Escape');await out();
+ await menu('special','shutdown');await click('#dialog .primary');await mode('off');
+ await key('Escape');await mode('off');
+ await click('#powerKey');await mode('boot');
+ await key('Enter');await out();
+ await menu('apple','restart');await click('#dialog .primary');await mode('boot');
+ await out();
+ await alias('drive');await enter('shared');
+ assert.equal(await get('.listing .item').count(),3);
+ await enter('doodle');await get('#paintApp:visible').waitFor();
+ assert.match(await get('#bar h1').innerText(),/Untitled 3/);
+ await menu('apple','saver');await mode('saver');
+ await key('ArrowLeft');await out();
+ assert(await get('#paintApp').isVisible());
+ await menu('file','closeWindow');
+ await alias('drive');await enter('shared');await enter('bookReport');
+ assert.match(await get('textarea').inputValue(),/REMEMBER TO DELETE/);
+ await click('#bar [data-do=closeWindow]');
+ await alias('drive');await enter('shared');await enter('secret');await enter('feedFish');
+ await mode('feed');
+ await click('#fishTank');
+ const progress=get('#tankStatus span');
+ await get('#tankStatus span').filter({hasText:'1 of 5'}).waitFor();
+ for(let n=2;n<=5;n++){
+  await click('#tankStatus button');
+  await progress.filter({hasText:n<5?n+' of 5':'Five happy fish'}).waitFor();
+ }
+ await click('#tankStatus button');assert.match(await progress.innerText(),/0 of 5/);
+ await key('Escape');await out();
+ await click('#bar [data-do=closeWindow]');
+ await click('#controlStrip [data-do=printer]');
+ await get('#labPrinter:visible').waitFor();
+ await key('Escape');
+ await get('#labPrinter').waitFor({state:'hidden'});
+ for(const app of ['paint','day','writer']){
+  await alias(app);await key('F1');await click('#dialog .primary');
+  await click('#bar [data-do=shade]');assert(!await get('#'+app+'App').isVisible());
+  await click('#bar [data-do=shade]');assert(await get('#'+app+'App').isVisible());
+  await menu('file','closeWindow');assert(await get('#window').isHidden());
+ }
+ await page.clock.install();
+ await page.goto(file+'?idle#desktop');
+ await page.clock.fastForward(65000);
+ await mode('saver');
+ await page.mouse.move(12,115);await out();
+ await page.goto(file+'#day');await page.clock.fastForward(65000);
+ assert(await get('#powerScreen').isHidden());
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto(file+'?skip');
+ await out();
+ await page.clock.fastForward(65000);
+ assert(await get('#powerScreen').isHidden());
+ console.log(engine,'passed startup, power, desktop aliases, Shared, feeding, screen saver and reduced motion');
+}
+Promise.all(process.argv.slice(2).map(async engine=>{
+ try{await test(engine,run)}catch(e){console.error(engine,e.stack);process.exitCode=1}
+}));
