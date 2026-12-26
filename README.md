@@ -1,16 +1,25 @@
 # Violet Computer Lab
 
-**[Open SuccessMaker](https://dills122.github.io/successmaker-computer-lab/)** · **[Open Accelerated Reader](https://dills122.github.io/successmaker-computer-lab/#reader)** · **[Open Cool Math Games](https://dills122.github.io/successmaker-computer-lab/#arcade)** · **[Play Field Day Lemonade Stand](https://dills122.github.io/successmaker-computer-lab/#lemonade)** · [Deployment status](https://github.com/dills122/successmaker-computer-lab/actions/workflows/pages.yml) · [Historical references](docs/research.md)
+**[Open the Mac desktop](https://dills122.github.io/successmaker-computer-lab/)** · **[Open SuccessMaker](https://dills122.github.io/successmaker-computer-lab/#successmaker)** · **[Open Accelerated Reader](https://dills122.github.io/successmaker-computer-lab/#reader)** · **[Open Cool Math Games](https://dills122.github.io/successmaker-computer-lab/#arcade)** · **[Play Field Day Lemonade Stand](https://dills122.github.io/successmaker-computer-lab/#lemonade)** · [Deployment status](https://github.com/dills122/successmaker-computer-lab/actions/workflows/pages.yml) · [Historical references](docs/research.md)
 
-A January morning in a 2004 elementary school computer lab. Press **Return** to let a fictional student sign in, choose **Classroom**, then click the teal laptop. **QuickStart → Assignments** gets you to the same lessons.
+A January morning in a 2004 elementary school computer lab. Double-click **SuccessMaker Enterprise** and press **Return** to let a fictional student sign in. Choose **Classroom**, then click the teal laptop. **QuickStart → Assignments** gets you to the same lessons.
 
-[![Five games and the completed sticker book](docs/gameplay.png)](https://dills122.github.io/successmaker-computer-lab/)
+[![The Classroom folder on the simulated Mac desktop](docs/finder.png)](https://dills122.github.io/successmaker-computer-lab/)
 
 This is an unofficial tribute inspired by memories of SuccessMaker Enterprise, Accelerated Reader and Cool Math Games. It has no affiliation with the publishers or any school. All activities, demo profiles, classroom mail and awards are fictional. The login boxes are buttons. They cannot receive or transmit credentials.
 
 ## Three apps on one Mac
 
-Use the desktop shortcuts or the application menu by the clock to switch between apps. You can come back to a half-finished sum or quiz. Each student application has its own fictional profile and clears its own session at logout. Arcade games keep their progress until you start that game over or reload the lab. Reloading clears all three sessions.
+The main link starts in Finder. The app links open just the requested program. The simulator uses one window at a time.
+
+- Click an icon once to select it. Double-click, double-tap or press Return to open it. Click the desktop to deselect.
+- Drag icons to arrange the desktop. Use **Edit → Undo Move** or **Special → Clean Up Desktop** to restore them.
+- Open **Macintosh HD → Classroom** and choose **View → as List** to see the contents in rows.
+- Drag the title bar to move a window. Double-click the title bar to roll it up or down. Zoom and restore with the square on the right.
+- The top-left close box returns to Finder. Reopening a student app resumes your work. The arcade reopens to the directory, where selecting a game resumes it. To switch directly, use the application menu by the clock.
+- Try the Control Strip at the bottom left to change desktop color, toggle sound, show the date or open Finder Help.
+
+Each student application has its own fictional profile. Logging out or quitting clears that student session. Starting a new game clears that game's progress. Reloading clears all three sessions and restores the desktop.
 
 ## Cool Math Games
 
@@ -46,6 +55,8 @@ Use **Home** or **Escape** to return to the directory. **Back** and **Forward** 
 In **Reader**, select a student and choose **Login**. Open **Reading Practice**, select a title and choose **Read** to turn its pages. The literacy and newspaper options have their own readings. Click **Take Quiz** for five questions. Choose A–D or 1–4 and press Return. Print a take-home report, review your answers and check the record or your three-point goal. A score of at least 3 out of 5 earns a proportion of the available points. Only the best result for each title counts. This is a demo scoring system.
 
 ## At your desk
+
+[![Five games and the completed sticker book](docs/gameplay.png)](https://dills122.github.io/successmaker-computer-lab/#successmaker)
 
 | Activity | How to play |
 | --- | --- |
@@ -85,6 +96,7 @@ node tests/browser.cjs chromium webkit firefox
 node tests/reader.cjs chromium webkit firefox
 node tests/arcade.cjs chromium webkit firefox
 node tests/lemon.cjs chromium webkit firefox
+node tests/desktop.cjs chromium webkit firefox
 ```
 
 ## Publishing

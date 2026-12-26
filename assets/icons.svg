@@ -128,4 +128,22 @@
  <path d="M6 30l4 7 2-7 3 6 3-8m1 0 3 7 2-7 3 6 2-8m1 0 3 7 3-8" fill="none" stroke="#c5000b" stroke-width="2"/>
  <path d="M1 31H13V43H1Z" fill="#fff" stroke="black"/><path d="m3 41 7-7m-5 0h5v5" stroke="black" stroke-width="2" fill="none"/>
 </symbol>
+<symbol id="finderFace" viewBox="0 0 32 32">
+ <path fill="#4e92f8" stroke="#101529" stroke-width="1.4" d="M1 1h30v30H1Z"/>
+ <path fill="#eff5ff" d="M16 2h14v28H18l-2-11h-5z"/>
+ <path stroke="#0c1427" d="M17 1Q12 9 11 19h5l2 12M7 21Q16 29 26 20" fill="none" stroke-width="1.6"/>
+ <path d="M7 7v6m15-6v6" stroke="#091128" stroke-width="2"/>
+</symbol>
+<symbol id="monitor" viewBox="0 0 32 32">
+ <path d="M9 23h14v5h4v2H5v-2h4z" fill="#aaa" stroke="#101010"/>
+ <rect x="1" y="2" width="30" height="23" fill="#eee" stroke="#111" stroke-width="1.5" rx="2"/>
+ <path d="M5 5h22v16H5Z" fill="#507adf" stroke="#15152d" stroke-width="2"/>
+ <path d="m6 19 7-9 5 6 4-3 4 6" fill="#65d442"/><circle cx="20" cy="10" r="3" fill="#ff5"/>
+ <path d="M25 23h3" stroke="#318129" stroke-width="2"/>
+</symbol>
+<symbol id="dayPage" viewBox="0 0 32 32">
+ <path fill="white" stroke="#222" stroke-width="2" d="M3 5h26v24H3z"/>
+ <path d="M4 6h24v7H4Z" fill="#ca2021"/><path d="M10 1v8M22 1v8" stroke="#191919" stroke-width="3"/>
+ <text x="16" y="26" text-anchor="middle" font-size="15" font-weight="bold">22</text>
+</symbol>
 </svg>

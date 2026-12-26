@@ -37,16 +37,16 @@
 <header class="system" aria-label="Menu bar">
  <nav aria-label="Application">
   <button type="button" data-menu="apple" aria-label="Apple menu"><svg class="apple"><use href="#apple"/></svg></button>
-  <button type="button" data-menu="file">File</button><button type="button" data-menu="edit">Edit</button><button type="button" data-menu="utility">Window</button><button type="button" data-menu="help">Help</button>
+  <button type="button" data-menu="file">File</button><button type="button" data-menu="edit">Edit</button><button type="button" data-menu="utility">View</button><button type="button" data-menu="special">Special</button><button type="button" data-menu="help">Help</button>
  </nav>
  <div class="sysright">
   <button type="button" data-do="sound" class="volume" title="Turn sound off" aria-label="Sound" aria-pressed="true"><svg><use href="#speaker"/></svg></button>
   <button type="button" data-menu="clock" id="clock" aria-label="Classroom clock">9:41 AM</button>
-  <button type="button" data-menu="apps" id="appmenu" aria-label="Application menu"><svg><use href="#app"/></svg><span>SuccessMaker</span></button>
+  <button type="button" data-menu="apps" id="appmenu" aria-label="Application menu"><svg><use href="#finderFace"/></svg><span>Finder</span></button>
  </div>
  <div id="menu" hidden></div>
 </header>
-<div class="desktop" role="group" aria-label="Desktop">
+<div class="desktop" role="group" aria-label="Desktop" tabindex="-1">
  <button type="button" data-do="drive"><svg><use href="#drive"/></svg><span>Macintosh HD</span></button>
  <button type="button" data-do="folder"><svg><use href="#folder"/></svg><span>Classroom</span></button>
  <button type="button" data-do="open" id="shortcut"><svg><use href="#alias"/></svg><span>SuccessMaker<br>Enterprise</span></button>
@@ -54,14 +54,22 @@
  <button type="button" data-do="arcade" id="arcShortcut"><svg><use href="#arcIcon"/></svg><span>Cool Math<br>Games</span></button>
  <button type="button" data-do="trash"><svg><use href="#trash"/></svg><span>Trash</span></button>
 </div>
-<main class="window" id="window" aria-label="SuccessMaker Enterprise">
+<aside id="controlStrip" aria-label="Control Strip">
+ <button type="button" data-do="foldStrip" aria-label="Collapse Control Strip" aria-expanded="true" title="Collapse Control Strip"></button>
+ <button type="button" data-do="appearance" aria-label="Change desktop color" title="Change desktop color"><svg><use href="#monitor"/></svg></button>
+ <button type="button" data-do="sound" aria-label="Sound" title="Turn sound off" aria-pressed="true"><svg><use href="#speaker"/></svg></button>
+ <button type="button" data-do="calendar" aria-label="Show date or time" title="Show date or time"><svg><use href="#dayPage"/></svg></button>
+ <button type="button" data-do="finderHelp" aria-label="Finder help" title="Finder help"><svg><use href="#help"/></svg></button>
+</aside>
+<main class="window" id="window" hidden>
  <div id="bar" class="titlebar">
-  <button type="button" data-do="quit" title="Close" aria-label="Close"></button><i></i>
+  <button type="button" data-do="closeWindow" title="Close" aria-label="Close"></button><i></i>
   <h1>SuccessMaker • Unofficial Demo</h1><i></i>
   <button type="button" data-do="zoom" title="Zoom" aria-label="Zoom" aria-pressed="false"></button>
   <button type="button" data-do="shade" title="Roll up window" aria-label="Roll up window" aria-expanded="true"></button>
  </div>
-<div id="scene" class="canvas" tabindex="-1"></div><div id="foot" class="foot"></div>
+<section id="finderWindow" aria-label="Finder" tabindex="-1" hidden></section>
+<div id="scene" class="canvas" tabindex="-1" hidden></div><div id="foot" class="foot" hidden></div>
 <section id="readingApp" class="canvas" aria-label="Accelerated Reader student demo" tabindex="-1" hidden></section>
 <div id="readingFoot" class="foot" hidden></div>
 <section id="arcadeApp" class="canvas" aria-label="Classroom arcade" tabindex="-1" hidden></section>

@@ -74,14 +74,14 @@ function openReader(){
  showApp('reader');renderReader();
 }
 function exitReader(){
- const quit=()=>{ar=newReader();readerNode.replaceChildren();openApp()};
+ const quit=()=>{ar=newReader();readerNode.replaceChildren();closeWindow()};
  if(ar.page==='roster')quit();
  else ask('Quit Accelerated Reader?','This will clear the reading record for this visit. Use the SuccessMaker button to switch apps and keep your place.','Quit',quit);
 }
 function readerMenu(key){
  return {
   apple:[['About This Computer…','computer'],['About Accelerated Reader…','ar_about'],null,['Classroom','folder']],
-  file:[['Switch to SuccessMaker','open'],['Log Out…','ar_logout',false,ar.page==='roster'],null,['Quit Accelerated Reader…','quit']],
+  file:[['Switch to SuccessMaker','open'],['Log Out…','ar_logout',false,ar.page==='roster'],null,['Close Window','closeWindow'],['Quit Accelerated Reader…','quit']],
   edit:[['Student Record','ar_records',false,['roster','quiz'].includes(ar.page)],['Goals and Points','ar_goals',false,['roster','quiz'].includes(ar.page)]],
   help:[['Reader Help…','help',false,false,'F1'],['Historical References…','sources'],['About Accelerated Reader…','ar_about']]
  }[key];
@@ -220,7 +220,7 @@ function readerKey(e){
  if(k==='Escape'){
   e.preventDefault();
   if(ar.page==='quiz')readerAction('cancel');
-  else if(ar.page==='roster')openApp();
+  else if(ar.page==='roster')closeWindow();
   else readerAction('back');
   return;
  }

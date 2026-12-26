@@ -50,7 +50,7 @@ function popup(title,html,buttons=[['OK']]){
  row.lastElementChild.focus({preventScroll:true});
 }
 function ask(title,content,label,accept){popup(title,content,[['Cancel'],[label,accept]])}
-let offsetX=0,offsetY=0,drag=null;
+let offsetX=0,offsetY=0,drag=null,normalPosition=[0,0];
 function place(x=0,y=0){
  const b=frame.getBoundingClientRect();
  const top=$('.system').getBoundingClientRect().bottom;
@@ -73,9 +73,15 @@ function shade(){
 }
 function zoom(){
  if(frame.classList.contains('rolled'))shade();
- const on=frame.classList.toggle('zoom');
- $('#bar [data-do=zoom]').setAttribute('aria-pressed',String(on));
- place();
+ const on=!frame.classList.contains('zoom');
+ if(on)normalPosition=[offsetX,offsetY];
+ setZoom(on);place(...(on?[0,0]:normalPosition));
+}
+function setZoom(on){
+ frame.classList.toggle('zoom',on);
+ const b=$('#bar [data-do=zoom]');
+ b.setAttribute('aria-pressed',String(on));b.title=on?'Restore':'Zoom';
+ b.setAttribute('aria-label',b.title);
 }
 const bar=$('#bar');
 bar.addEventListener('pointerdown',e=>{
@@ -87,7 +93,8 @@ bar.addEventListener('lostpointercapture',()=>drag=null);
 bar.addEventListener('dblclick',e=>{if(!e.target.closest('button'))shade()});
 function layout(){
  document.body.classList.toggle('compact',innerWidth<=690&&innerHeight>=innerWidth);
- place();closeMenu();
+ place(offsetX,offsetY);closeMenu();
+ if(lastMove||desktop.querySelector('[style]'))cleanDesktop();
 }
 window.addEventListener('resize',layout);
 let menuSource=null;
@@ -112,10 +119,32 @@ function openMenu(source,keyboard=false){
  menu.style.left=Math.max(0,Math.min(source.getBoundingClientRect().left,innerWidth-menu.offsetWidth-1))+'px';
  if(keyboard)menu.querySelector('button:enabled')?.focus();
 }
+// A mouse can pull down a menu, slide over a command and release in one gesture.
 const sources=$$('[data-menu]');
+let menuPress=null;
+document.addEventListener('pointerup',e=>{
+ if(!menuPress||menuPress.id!==e.pointerId)return;
+ const source=menuPress.source;
+ menuPress=null;
+ if(!menuSource||e.target.closest('[data-menu]')===source)return;
+ const command=e.target.closest('#menu button:enabled');
+ if(command)command.click();
+ else if(!e.target.closest('[data-menu]'))closeMenu();
+});
+document.addEventListener('pointercancel',()=>{menuPress=null;closeMenu()});
 sources.forEach(b=>{
  b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','menu');
- b.addEventListener('click',e=>{if(b!==menuSource)openMenu(b,e.detail===0);else closeMenu()});
+ let mouseDown=false;
+ b.addEventListener('pointerdown',e=>{
+  mouseDown=e.pointerType==='mouse'&&e.button===0;
+  if(!mouseDown)return;
+  menuPress={source:b,id:e.pointerId};
+  if(b===menuSource)closeMenu();else openMenu(b);
+ });
+ b.addEventListener('click',e=>{
+  if(e.detail&&mouseDown){mouseDown=false;return}
+  if(b===menuSource)closeMenu();else openMenu(b,e.detail===0);
+ });
  b.addEventListener('pointerenter',e=>{if(menuSource&&e.pointerType==='mouse'&&b!==menuSource)openMenu(b)});
 });
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-menu],#menu'))closeMenu()});
