@@ -1,0 +1,115 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="shineGold" x1=".2" x2=".65" y2="1"><stop stop-color="#fffac1"/><stop offset=".25" stop-color="#ffef55"/><stop offset=".63" stop-color="#ffbb00"/><stop offset="1" stop-color="#b34b00"/></linearGradient>
+  <linearGradient id="topGold" x2=".35" y2=".98"><stop stop-color="#fff8a0"/><stop offset="1" stop-color="#fff29a" stop-opacity=".1"/></linearGradient>
+  <radialGradient id="flash"><stop stop-color="white"/><stop offset=".2" stop-color="#e0e9ff" stop-opacity=".85"/><stop offset="1" stop-color="#e3e4ff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="metal" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".42" stop-color="#d8d8d8"/><stop offset="1" stop-color="#858585"/></linearGradient>
+  <linearGradient id="face" x2="0" y2="1"><stop stop-color="#e7e7e7"/><stop offset="1" stop-color="#999"/></linearGradient>
+  <linearGradient id="bluefolder" x2=".7" y2="1"><stop stop-color="#96dcff"/><stop offset=".5" stop-color="#75b5ea"/><stop offset="1" stop-color="#6592ce"/></linearGradient>
+  <linearGradient id="badge" x2=".7" y2="1"><stop stop-color="#b29afa"/><stop offset=".44" stop-color="#634cc9"/><stop offset="1" stop-color="#2c0058"/></linearGradient>
+  <linearGradient id="applecolors" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#62ad32"/><stop offset=".22" stop-color="#62ad32"/><stop offset=".22" stop-color="#ffdf03"/><stop offset=".42" stop-color="#ffdf03"/><stop offset=".42" stop-color="#ff8100"/><stop offset=".56" stop-color="#ff8100"/><stop offset=".56" stop-color="#e62332"/><stop offset=".71" stop-color="#e62332"/><stop offset=".71" stop-color="#af357e"/><stop offset=".86" stop-color="#af357e"/><stop offset=".86" stop-color="#0188d1"/></linearGradient>
+  <symbol id="apple" viewBox="0 0 24 25">
+    <path d="M12 6C12 3 14.5 1 17 .8C17 3.5 15 6 12 6Z" fill="#6eaa37" stroke="#111" stroke-width=".9"/>
+    <path d="M12 7C16 5 19 5.6 21 8C17 10 17 16 22 17C20.5 21 18 25 15 23.5Q12 22.3 10 23.5C7.4 25 3 20 2 14C.7 7 6 3.8 12 7Z" fill="url(#applecolors)" stroke="#17172c" stroke-width="1.1"/>
+  </symbol>
+  <symbol viewBox="0 0 100 100" id="sunstar">
+   <path d="M50 3 64 33 97 37 72 60 79 93 50 77 20 93 27 60 3 37 36 33Z" stroke="#a74c06" stroke-linejoin="round" stroke-width="4" fill="url(#shineGold)"/>
+   <path d="M50 3 64 33 97 37 72 60 79 93 50 77 20 93 27 60 3 37 36 33Z" stroke="#ffe485" stroke-linejoin="round" stroke-width="2" fill="none"/>
+   <path d="M50 5 50 51 36 34ZM5 38 50 51 27 59ZM20 92 50 51 50 76ZM78 92 50 51 71 59ZM96 38 50 51 64 34Z" fill="url(#topGold)"/>
+   <path d="M50 5 64 34 50 51ZM5 38 36 34 50 51ZM21 92 28 60 50 51ZM78 92 50 76 50 51ZM96 38 71 60 50 51Z" fill="#fd8a00" opacity=".36"/>
+   <path d="M50 5 50 51 6 38 M22 90 50 51 96 38 M78 91 50 51" fill="none" stroke="#fff6b4" stroke-width="1.6"/>
+  </symbol>
+  <symbol id="shine" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="url(#flash)"/><path d="M20 0 21.8 18 40 20 21.8 22 20 40 18.2 22 0 20 18.2 18Z" fill="white"/><path d="m12 12 8 6 8-6-6 8 6 8-8-6-8 6 6-8Z" fill="white"/></symbol>
+  <symbol id="app" viewBox="0 0 36 36"><use href="#launchIcon" width="36" height="36"/></symbol>
+  <symbol id="alias" viewBox="0 0 36 36"><use href="#app"/><path fill="white" stroke="#111" d="M1.5 25.5H11.5V35.5H1.5Z"/><path d="M3 33Q4 29 7 29V27L10 30 7 33V31Q5 31 3 33Z"/></symbol>
+  <symbol id="drive" viewBox="0 0 36 36">
+   <g shape-rendering="crispEdges" stroke="#161621" stroke-linejoin="round">
+    <path fill="url(#metal)" d="M1.5 22.5L6.5 5.5H29.5L34.5 22.5V30.5H1.5Z"/>
+    <path d="M3 22 7.5 6.5H29" stroke="#fff" fill="none"/>
+    <path fill="url(#face)" d="M1.5 22.5H34.5V30.5H1.5Z"/>
+    <path d="M3 29V24H33" stroke="#fff" fill="none"/>
+    <path stroke="#797979" d="M4 29.5H33.5V24"/>
+    <path stroke="#323232" d="M7 26.5H26"/>
+    <path stroke="#fff" d="M7 27.5H26"/>
+    <path fill="#6fdf17" stroke="#35402a" d="M29.5 25.5H31.5V27.5H29.5Z"/>
+   </g><use href="#apple" x="5.5" y="13.5" width="6" height="6"/>
+  </symbol>
+  <symbol id="folder" viewBox="0 0 36 36">
+   <g stroke-linejoin="round" shape-rendering="crispEdges">
+    <path d="M1.5 5.5H14.5L17.5 8.5H33.5V30.5H1.5Z" fill="#72aad3" stroke="#0c1931"/>
+    <path d="M2.5 28V6.5H14L17.5 9.5H32" fill="none" stroke="#cbeeff"/>
+    <path d="M1.5 12.5H14.5L17.5 10.5H34.5V31.5H1.5Z" stroke="#0e182c" fill="url(#bluefolder)"/>
+    <path d="M2.5 30V13.5H15L18 11.5H33" stroke="#c5edff" fill="none"/><path d="M3 30.5H33.5V12" stroke="#3c699e" fill="none"/>
+   </g>
+  </symbol>
+  <symbol id="trash" viewBox="0 0 36 36">
+   <path d="M6 9H30L27 32Q18 36 9 32Z" stroke="#101020" stroke-width="1.3" fill="url(#metal)"/>
+   <path d="M9 11 11 31M13 12 14 32M17 12V32M21 12 20 32M25 11 23 31M28 10 26 30" stroke="white" stroke-width="1.6"/>
+   <path d="M10 11 12 31M14 12 15 32M18 12V32M22 12 21 32M26 11 24 31M29 10 27 30" stroke="#565656"/>
+   <path d="M5 6Q17 0 31 6L32 10Q18 16 4 10Z" stroke="#131323" stroke-width="1.2" fill="url(#face)"/>
+   <ellipse cx="18" cy="6.5" rx="13" ry="3.4" fill="#e3e3e3" stroke="#222"/>
+   <path d="M14 7V3Q18 1 22 3V7" stroke="#111" stroke-width="2" fill="none"/>
+  </symbol>
+  <symbol id="speaker" viewBox="0 0 32 32">
+   <path d="M2 11.5H8L17 4V28L8 20.5H2Z" stroke="var(--edge,#111)" stroke-linejoin="round" stroke-width="1.6" fill="var(--fill,#f9f9f9)"/>
+   <path d="M8 12V20" stroke="var(--edge,#111)"/>
+   <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+    <path stroke="var(--waves,currentColor)" d="M20.5 12Q24 16 20.5 20M24 8Q31 16 24 24M27 4Q36 16 27 28"/>
+    <path stroke="var(--mute,none)" d="M21 12L30 21M30 12L21 21"/>
+   </g>
+  </symbol>
+  <symbol id="help" viewBox="0 0 32 32"><path d="M7.5 10C7 0 25.5-1 24.5 9C24.5 14 16 15 16 20" fill="none" stroke="var(--fill)" stroke-width="5.4" stroke-linecap="round"/><circle cx="16" cy="27.4" r="3.1" fill="var(--fill)"/></symbol>
+  <symbol id="door" viewBox="0 0 32 32"><path d="M3 29V3H21V29Z" fill="#391663" stroke="#fff5c6" stroke-width="2"/><path d="M3 3 14 6V30L3 29Z" stroke="#562013" fill="url(#shineGold)"/><circle cx="11" cy="18" r="1.4" fill="#502112"/><path d="M15 13H23V8L32 16 23 24V19H15Z" fill="#ffdd33" stroke="#682e00" stroke-width="1.3"/></symbol>
+  <symbol id="forward" viewBox="0 0 24 24"><path d="M4 2 21 12 4 22Z" stroke-linejoin="round" fill="currentColor" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="reading" viewBox="0 0 54 48">
+    <path d="M2 8Q17 4 27 11Q38 4 52 8V42Q39 40 27 46Q17 40 2 42Z" stroke="#521733" stroke-width="2" fill="#cf2229"/>
+    <path d="M5 4Q17 1 27 8Q38 1 49 4V37Q38 34 27 42Q17 34 5 37Z" fill="#fff7cb" stroke="#885127" stroke-width="1.5"/>
+    <path d="M27 9V41" stroke="#b78e53" stroke-width="2"/><path d="M9 12Q15 10 23 15M9 18Q15 16 23 21M9 24Q15 22 23 27M9 30Q15 28 23 33M31 15Q38 10 45 12M31 21Q38 16 45 18M31 27Q38 22 45 24M31 33Q38 28 45 30" fill="none" stroke="#8d6258" stroke-width="1.5"/>
+  </symbol>
+  <symbol id="math" viewBox="0 0 54 48">
+   <g transform="rotate(8 27 24)"><rect x="9" y="2" width="36" height="44" rx="4" fill="#337dde" stroke="#182772" stroke-width="2"/><rect x="14" y="6" width="26" height="10" fill="#bfe68b" stroke="#202351"/><text x="37" y="14" text-anchor="end" font-family="monospace" fill="#182248" font-size="9" font-weight="bold">123</text><path stroke="#f0f7ff" stroke-width="5" stroke-dasharray="6 4" d="M14 22h26M14 30h26M14 38h16"/><path d="M37 28v13" stroke="#ffad14" stroke-width="6"/></g>
+  </symbol>
+ </defs>
+<defs>
+ <symbol id="orbit" viewBox="0 0 800 600">
+  <g stroke="none">
+   <path d="M384 171 Q383 164 390 161 Q410 151 430 161 Q437 164 436 171 L428 415 Q428 427 419 427 L401 427 Q392 427 392 415Z" fill="var(--red,#f03533)"/>
+   <circle cx="410" cy="468" r="19.5" fill="var(--red,#f03533)"/>
+   <path fill="var(--yellow,#ffc343)" fill-rule="evenodd" d="M230 218C227 178 312 135 397 116 C482 97 567 98 584 141 C604 192 495 241 392 259 C305 274 232 261 230 218Z M247 205 C246 231 311 243 394 227 C488 210 575 171 564 136 C555 108 484 100 399 121 C316 141 248 178 247 205Z"/>
+   <g fill="var(--dots,#ffdf12)">
+    <circle cx="380" cy="80" r="5"/><circle cx="425" cy="74" r="4.7"/><circle cx="444" cy="118" r="4.7"/><circle cx="414" cy="141" r="4.7"/><circle cx="378" cy="130" r="4.7"/>
+   </g>
+   <path d="M402 65 415 93 447 88 424 110 438 138 409 123 388 144 393 114 367 101 398 97Z" fill="var(--red,#f03533)"/>
+  </g>
+ </symbol>
+ <symbol id="word" viewBox="0 0 800 600">
+   <use href="#orbit" width="800" height="600"/>
+   <g fill="#fff" font-family="'Trebuchet MS',Calibri,Arial,sans-serif">
+    <text x="258" y="319" font-size="46" font-weight="bold" textLength="296" lengthAdjust="spacingAndGlyphs" letter-spacing="-1.5">SuccessMaker</text>
+    <text x="555" y="301" font-family="Arial,sans-serif" font-size="17">®</text>
+    <text x="583" y="132" font-size="19" fill="#ffc343">™</text>
+    <text x="258" y="349" fill="#e4d3f1" font-family="Arial Narrow,Arial,sans-serif" font-size="18" textLength="296" lengthAdjust="spacing">ENTERPRISE</text>
+   </g>
+ </symbol>
+ <symbol id="launchIcon" viewBox="0 0 36 36">
+   <path fill="#380052" stroke="#111" d="M2 1.5H34.5V34H2Z"/><path d="M3 33V2H34" fill="none" stroke="#c9a5de"/>
+   <use href="#orbit" x="-30" y="-5" width="82" height="61.5" style="--red:white;--yellow:white;--dots:white"/>
+ </symbol>
+ <symbol id="blocks" viewBox="0 0 250 240">
+  <linearGradient id="roomShade" x2="0" y2="1"><stop stop-color="#6f573f"/><stop offset="1" stop-color="#fae5cc"/></linearGradient>
+  <linearGradient id="blueblock"><stop stop-color="#075f9b"/><stop offset=".42" stop-color="#298bc3"/><stop offset="1" stop-color="#063671"/></linearGradient>
+  <linearGradient id="cone"><stop stop-color="#530253"/><stop offset=".32" stop-color="#de3bc3"/><stop offset="1" stop-color="#5a005a"/></linearGradient>
+  <radialGradient id="ball" cx=".32" cy=".27" r=".75"><stop stop-color="#ff8b66"/><stop offset=".3" stop-color="#e51612"/><stop offset="1" stop-color="#730000"/></radialGradient>
+  <path fill="url(#roomShade)" d="M0 0h250v240H0z"/>
+  <path fill="#453047" opacity=".34" d="M7 115 110 99 133 127 197 110 248 134 200 160 114 171 31 150Z"/>
+  <g fill="url(#blueblock)"><path d="M22 56H41V123H22Z"/><path d="M56 63H74V138H56Z"/><path d="M84 50H102V110H84Z"/></g>
+  <path d="M6 115 76 99 117 116 68 141 6 128Z" fill="#1766ab"/><path d="M6 115 55 95 117 116 69 131Z" fill="#208cce"/>
+  <path d="M10 40 56 11 119 45 113 59 74 74 10 55Z" fill="#0264a6"/><path d="M10 40 56 11 119 45 73 59Z" fill="#288ccc"/><path d="M73 59 119 45 113 59 73 74" fill="#014580"/>
+  <path d="M164 98 181 46 197 50 178 111Z" fill="#eec50d"/><path d="M181 46 194 40 206 45 197 50Z" fill="#fff659"/>
+  <circle cx="139" cy="103" r="31" fill="url(#ball)"/>
+  <path d="M175 150 217 75Q221 69 225 76L245 160Q223 186 175 150" fill="url(#cone)"/>
+  <path d="M106 161 150 137 190 151 151 181Z" fill="#1b9825"/><path d="M106 161 151 181 151 225 106 208Z" fill="#148117"/><path d="M151 181 190 151 190 197 151 225Z" fill="#075317"/>
+  <g transform="translate(25 145)"><path fill="url(#blueblock)" d="M5 4H18V51H5ZM46 9H59V58H46ZM22 0H32V41H22Z"/><path d="M0 0 36 -12 73 1 53 16 0 9Z" fill="#1584bd"/></g>
+ </symbol>
+</defs>
+</svg>

@@ -1,0 +1,13 @@
+{
+  "name": "successmaker-computer-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An unofficial classroom tribute with eight original activities",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node tests/browser.cjs chromium",
+    "check": "npm run build && npm test"
+  },
+  "engines": { "node": ">=22" },
+  "devDependencies": { "playwright-core": "1.65.1" }
+}

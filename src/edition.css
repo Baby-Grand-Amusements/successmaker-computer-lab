@@ -1,0 +1,185 @@
+
+:root{--rail:112px;--plum:#33005f;--lilac:#ccccff;--chrome:38px}
+body{font-family:"Lucida Grande",Arial,sans-serif}
+.window{width:min(1024px,calc(100vw - var(--rail) * 2 - 20px),calc((100dvh - var(--bar) - var(--top) - var(--chrome) - 73px) * 1.3333));padding-bottom:0}
+.window.zoom{width:min(100vw - 12px,calc((100dvh - var(--bar) - var(--top) - var(--chrome) - 5px) * 1.3333))}
+.rolled .foot{display:none}
+.foot{display:flex;gap:10px;align-items:center;height:var(--chrome);font:14px var(--charcoal);position:relative;color:#151515;padding:4px 4px}
+.foot .classic{font-size:14px;min-height:23px;white-space:nowrap;padding:2px 11px}
+.foot .classic.primary{margin-right:3px}
+.foot select{appearance:auto;border:1px solid #333;background:#e7e7e7;box-shadow:inset 1px 1px #fff,inset -1px -1px #888,1px 1px #000;font:inherit;border-radius:0;padding:1px 5px}
+.foot .hint{flex:1;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#303037}
+.foot .tiny{font-weight:700;border-radius:50%;min-width:23px;padding:1px;height:23px;font-size:16px}
+#appmenu{font-size:14px}
+.canvas{position:relative;container-type:inline-size;aspect-ratio:4/3;width:100%;overflow:hidden;background:var(--plum);box-shadow:0 0 0 1px #211535,1px 1px 0 1px #fff,-1px -1px 0 1px #777;outline:none;color:white}
+.canvas *{font-family:Arial,sans-serif}
+.canvas button:focus-visible,.canvas select:focus-visible{outline:3px solid #ffc835;outline-offset:-3px;z-index:3}
+.topline{position:relative;display:flex;align-items:center;justify-content:space-between;height:7.23%;color:#290848;background:white;padding:0 .8% 0 2.7%;z-index:1}
+.topline:after{position:absolute;width:100%;left:0;top:99.8%;height:97%;content:"";background:var(--lilac);clip-path:polygon(0 0,100% 0,100% 69%,95% 59%,90% 52%,85% 47%,80% 42%,75% 39%,65% 34%,52% 32%,43% 32%,36% 34%,26% 40%,18% 48%,11% 60%,6% 70%,0 87%)}
+.topline h2,.topline b{font:400 3cqw/1 "Trebuchet MS",Arial,sans-serif;letter-spacing:-.1cqw}
+.topline b{font-weight:bold}
+.site{display:grid;grid-template-columns:auto auto;align-content:center;gap:.11cqw .73cqw;font-size:1.65cqw;line-height:1.13}
+.site strong{text-align:right}
+.mark{position:absolute;inset:0;pointer-events:none}
+.mock{display:grid;grid-template-columns:35.7% 48.3%;position:absolute;left:0;bottom:.42%;width:100%;height:12.44%;grid-template-rows:1fr 1fr;font-weight:bold;font-size:3.49cqw}
+.mock span{align-self:center;text-align:right;padding-right:.42cqw}
+.mock button{background:white;box-shadow:inset .17cqw .22cqw #6c6c6c,inset .35cqw .35cqw #dedede;border:.1cqw solid #bbb;text-align:left;padding:0 .8cqw;color:#171223;font-weight:400;position:relative;cursor:pointer}
+.mock button:hover,.mock button:focus-visible{background:#fffee6}
+.mock button.typing:after{content:"";display:inline-block;width:2px;height:3.4cqw;vertical-align:text-bottom;background:#111}
+#scene[data-view=picker]{background:#fff;display:grid;place-items:center}
+.picker{position:relative;width:87%;overflow:hidden;background:#fff;border:2px outset #ddd;color:#37144e;box-shadow:1px 2px 4px #14003088}
+.picker h2{text-align:center;font:bold 4.5cqw/1.32 "Trebuchet MS",Arial,sans-serif}
+.band{background:var(--plum);color:white;text-align:center;font-size:2.45cqw;padding:.35cqw 0 2.2cqw;clip-path:polygon(0 0,100% 0,100% 100%,75% 75%,50% 66%,25% 75%,0 100%)}
+.picker .water{--yellow:#e5e3ea;--red:#e5e3ea;--dots:#e5e3ea;position:absolute;width:212%;height:auto;left:-58%;top:-13%;z-index:0}
+.picker .paths{position:relative;display:flex;gap:16cqw;justify-content:center;padding:1.45cqw 0 2.2cqw}
+.path{display:grid;gap:2cqw;justify-items:center;width:19.8cqw;font-size:2.65cqw}
+.path strong{background:var(--plum);color:#fff;display:block;width:100%;padding:.45cqw 0;font-weight:400}
+.path:hover strong,.path:focus-visible strong{background:#573193;color:#fff77a}
+.mini{position:relative;display:block;width:100%;aspect-ratio:4/3;overflow:hidden;border:.17cqw solid #311450;box-shadow:1px 1px 2px #0005;background:var(--plum)}
+.mini img,.room>img{width:100%;height:100%;display:block;pointer-events:none}
+.mini.quick:before{content:"";position:absolute;top:0;left:0;width:100%;height:7%;background:#fff;border-bottom:.45cqw solid #ccf}
+.mini.quick:after{position:absolute;content:"";width:20%;height:30%;right:6%;top:32%;background:repeating-linear-gradient(#fff 0 .65cqw,#888 .66cqw .81cqw);border:.44cqw ridge #ddd}
+.quickmark{--red:#693691;--dots:#693691;--yellow:#693691;width:103%;height:auto;position:absolute;left:-20%;top:10%}
+.quickbox,.raised{background:#d4d2d0;border:.34cqw outset #eee;box-shadow:0 0 0 1px #555,inset .1cqw .1cqw white}
+.quickbox{width:24.4%;position:absolute;right:3.5%;top:32.7%;display:grid;padding:1.1cqw}
+.quickbox button{background:white;color:#28054b;font-size:1.91cqw;font-weight:bold;min-height:3.66cqw;border:.22cqw outset #d3d3d3;line-height:1}
+.quickbox button:hover,.quickbox button:focus-visible{background:#eff0ff;color:#230282}
+.quickbox button:active{border-style:inset}
+.quicknote{position:absolute;bottom:2.6%;right:3.5%;color:#d6bfe0;font-size:1.59cqw}
+.canvas>.room{position:absolute;inset:0}
+.hot{display:block;position:absolute;left:var(--left);top:var(--top);width:var(--width);height:var(--height);border-radius:5%}
+.hot:hover,.hot:focus-visible{box-shadow:0 0 0 .19cqw #ffffc3,inset 0 0 1.25cqw #ffea7288;outline:none!important}
+.monitor{position:absolute;left:42.35%;width:15.45%;top:55.9%;height:12.2%;display:grid;justify-items:center;align-content:center;gap:.21cqw;pointer-events:none;font:bold 1.75cqw "Trebuchet MS",Arial,sans-serif}
+.monitor svg{width:5.5cqw;height:5.5cqw}
+.board{position:absolute;top:22%;left:32%;width:38%;height:19%;text-align:center;color:#443391;pointer-events:none;font:bold 2.16cqw "Trebuchet MS",Arial,sans-serif}
+.board .mail{position:absolute;right:2%;bottom:1%;color:#302957;font-size:1.43cqw;text-align:center}
+.mail svg{width:5.1cqw;height:auto}
+#scene[data-view=chooser],#scene[data-view=paint],#scene[data-view=exercise],#scene[data-view=done]{display:grid;place-items:center}
+.lesson{width:84%;color:black;position:relative}
+.blue{color:white;font:bold 2.2cqw/1.48 Arial,sans-serif;background:linear-gradient(90deg,#000077,#1873ad);padding:0 .45cqw;display:flex;gap:.8cqw;align-items:center}
+.blue svg{width:2.45cqw;height:2.45cqw}
+.blue button{margin-left:auto;background:#ddd;color:black;border:.2cqw outset white;line-height:1.03;width:2.7cqw;font-weight:bold}
+.columns{display:grid;grid-template-columns:51% 1fr;gap:1.5cqw;padding:1.35cqw 1.17cqw 0}
+.list{background:#fff;border:.34cqw inset #fff;height:46cqw}
+.list button{width:100%;display:block;text-align:left;padding:.7cqw;font-size:2.18cqw;line-height:1.06;font-weight:bold}
+.list button:hover{background:#ecebff}
+.list button[aria-pressed=true]{color:white;background:#000074}
+.list button.passed:after{content:"✓";float:right}
+.preview{width:100%;height:38cqw;border:1.7cqw solid #d4d18e;background:#fcf8da;box-shadow:0 0 0 1px #888,inset 1px 1px 1px #542c0a;display:grid;place-items:center}
+.preview svg{max-width:100%;max-height:100%;width:100%;height:100%}
+.preview .reading{width:73%;height:73%;filter:drop-shadow(0 1cqw .9cqw #56441880)}
+.traffic{display:flex;justify-content:space-between;align-items:center;padding:.9cqw 1.2cqw}
+.traffic button,.metal{border:.35cqw outset #e7e7e7;background:#d4d2d0;padding:.38cqw 2.1cqw;font-size:2.12cqw;color:#171717}
+.traffic button:hover,.metal:hover{filter:brightness(1.08)}
+.metal:active,.traffic button:active{border-style:inset}
+.traffic b{font-weight:400;display:grid;width:5.6cqw;height:5.6cqw;border-radius:50%;color:white;place-items:center;box-shadow:inset .3cqw .25cqw .44cqw #fff8,inset -.3cqw -.24cqw .45cqw #0009,.12cqw .18cqw .2cqw #555;text-shadow:0 .1cqw #111}
+.stop b{background:#b1160c}
+.go b{background:#05793d}
+
+
+.study{position:absolute;inset:0;background:#6386a2;display:grid;align-items:center;justify-items:center}
+.ribbon,.feedback{display:flex;align-items:center;justify-content:space-between;width:100%;position:absolute;top:0;padding:0 4%;height:10%;color:white;background:#12365d;font:bold 2.65cqw Arial}
+.feedback{top:auto;bottom:0;height:13%;justify-content:center;gap:4cqw;font-size:2.47cqw}
+.sums{background:linear-gradient(#81c5f3,#3176af)}
+.chalk{position:absolute;top:14%;left:5%;width:54%;height:69%;border:2cqw ridge #d69654;box-shadow:0 .4cqw 1cqw #1e3147;background:linear-gradient(120deg,#e8f7a0,#cae477);display:grid;place-items:center;color:#151e2e}
+.sum{font:bold 8cqw/1.25 "Comic Sans MS",Arial;display:grid;text-align:right;min-width:24cqw}
+.sum output{border-top:.6cqw solid #284338}
+.eraser{background:#efbdb2;box-shadow:0 .5cqw #5e4544;font-size:2.35cqw;position:absolute;right:1.6cqw;bottom:1.5cqw;padding:.7cqw 1.1cqw;font-weight:bold}
+.keypad{border-radius:1.55cqw;padding:1.6cqw;position:absolute;display:grid;right:5%;grid-template-columns:repeat(3,1fr);gap:.9cqw;background:#10377a;box-shadow:inset .39cqw .4cqw .38cqw #6298d2,.5cqw .6cqw .4cqw #10315c}
+.key{display:grid;place-items:center;background:#2569b5;border:.57cqw outset #448ade;min-width:8.5cqw;height:8.75cqw;font-size:3.75cqw;font-weight:bold}
+.key:last-child{background:#006434;border-color:#3b9c58;font-size:2.85cqw}
+.key:active{border-style:inset}
+.read{background:linear-gradient(115deg,#13746a,#74b087)}
+.reader{width:86%;background:#fff9df;padding:3.4cqw;box-shadow:.65cqw .65cqw #7b4927,0 0 0 .55cqw #cf894e;color:#291936;font-size:2.85cqw;text-align:center}
+.reader h2{font:bold 4.6cqw Georgia;color:#61364b}
+.reader p{font:3.26cqw/1.32 Georgia,serif;margin:2.55cqw 0;text-align:left}
+.reader div{display:flex;justify-content:center;gap:1cqw;margin-top:3cqw}
+.metal{min-height:4.7cqw;font-size:2.39cqw;font-weight:bold}
+.reader .right{background:#beec8e;color:#093a15}
+.reader [disabled]:not(.right){text-decoration:line-through}
+.result{display:grid;justify-items:center;gap:2.1cqw;padding:3.5cqw 5cqw;color:#271740;font-size:2.7cqw}
+.result svg{width:12cqw;height:auto}
+.studio{width:92%;text-align:center;color:#161442}
+.tools{display:flex;gap:.9cqw;padding:1.2cqw;justify-content:center}
+.tools svg{height:4.3cqw}
+.tools .metal{flex:1;font-size:2.12cqw}
+.tools .metal[aria-pressed=true]{background:#173b77;color:white;border-style:inset}
+.skybox{background:linear-gradient(#7bc3f2,#e5f6ff 66%,#8aca6a 66.2%,#4eae49);width:93%;aspect-ratio:2.15;position:relative;display:block;margin:auto;border:.3cqw inset white;overflow:hidden;cursor:crosshair}
+.skybox span{position:absolute;width:12%;transform:translate(-50%,-50%);pointer-events:none}
+.studio select{font:2.6cqw "Comic Sans MS",Arial,sans-serif;color:#160a34;border:.27cqw inset #eee;width:93%;margin-top:1.2cqw;background:#fff;border-radius:0;text-align:center}
+.littlepaint{display:grid;place-items:center;width:100%;height:100%;background:linear-gradient(#81c9ff,#cfe9ff 62%,#64b452 62%)}
+.littlepaint svg{width:50%}
+.message a{color:#18038d;text-decoration:underline}
+.message li{margin-bottom:4px}
+@media(max-width:980px){
+ :root{--rail:94px}
+ .desktop{right:3px;gap:14px}
+ .desktop span{font-size:12px}
+ .window:not(.zoom){width:min(calc(100vw - var(--rail) - 22px),calc((100dvh - var(--bar) - var(--top) - var(--chrome) - 44px) * 1.3333));margin-right:clamp(0px,calc(2 * var(--rail) + 17px - 100vw + (100dvh - var(--bar) - var(--top) - var(--chrome) - 44px) * 1.3333),var(--rail))}
+ .foot{font-size:12px}
+}
+@media(max-height:560px),(max-width:740px){
+ :root{--bar:25px;--top:25px;--rail:90px;--chrome:34px}
+ .window:not(.zoom){width:min(calc(100vw - 18px),calc((100dvh - var(--bar) - var(--top) - var(--chrome) - 18px) * 1.3333));margin:0}
+ .desktop{gap:9px;top:31px;bottom:7px}
+ .desktop button{font-size:11px}
+ .desktop svg{width:31px;height:31px}
+ .system{font-size:13px;padding:0 4px}
+ .system button{padding:0 6px}
+ #appmenu span{display:none}
+ #clock{font-size:12px;padding:0 6px}
+ .foot{gap:5px;font-size:12px;padding:0 1px}
+ .foot .classic{font-size:12px;padding:2px 6px;min-width:0}
+ .foot .tiny{min-width:23px}
+ .titlebar h1{font-size:13px}
+ body:has(.window:not([hidden]):not(.rolled)) .desktop{display:none}
+ .foot #profiles+.hint{font-size:0}
+}
+@media(max-width:690px) and (orientation:portrait){
+ :root{--chrome:48px;--bar:31px;--top:31px}
+ .window,.window:not(.zoom){width:calc(100vw - 18px);transform:none;align-self:center}
+ .window.rolled{align-self:start;margin-top:16px}
+ .foot{gap:7px;flex-wrap:nowrap}
+ .foot .classic,.foot #profiles{font-size:13px;min-height:30px;padding:3px 6px}
+ .foot .tiny{min-width:28px}
+ .titlebar button{width:20px;height:20px}
+ .foot .hint{white-space:normal;line-height:1.14}
+ .mock button{min-height:0}
+ .desktop{top:44px;gap:22px;bottom:16px}
+ .desktop svg{width:42px;height:42px}
+ .listing{gap:9px}
+ .list button{font-size:2.49cqw;min-height:7cqw}
+ .quickbox{width:34%;top:25%;padding:1.8cqw}
+ .quickbox button{min-height:6.4cqw;font-size:2.55cqw}
+ .site{font-size:1.96cqw}
+ .metal,.tools .metal{font-size:2.58cqw}
+ .foot .hint{max-height:40px}
+}
+@media(max-width:380px){.sysright .volume{display:none}.system button{padding:0 5px}.foot .classic{font-size:11px}.foot .hint{font-size:10px}}
+
+
+.canvas>.quickmark{width:102%;height:102%;left:-22%;top:9%}
+.picker .water{width:235%;height:auto;aspect-ratio:4/3;top:-3.2cqw;left:-72%;pointer-events:none}
+.picker h2{position:relative;background:#fff}
+.mini.quick .quickmark{height:103%}
+.preview .reading,.littlepaint svg{height:auto;aspect-ratio:1}
+.mini img{position:absolute;inset:0}
+.result>svg{aspect-ratio:1}
+
+
+/* A second, photographed Enterprise login. Both designs open the student path. */
+[data-view=login][data-screen=blue]{background:radial-gradient(ellipse 59% 76% at 48% 50%,#3a9aff 0%,#326ed2 67%,#294dab 100%)}
+[data-screen=blue][data-view=login] .topline{background:none;color:#fff;height:6.8%;padding-right:2%}
+[data-screen=blue][data-view=login] .topline:after{display:none}
+[data-screen=blue] .site{font-size:1.77cqw}
+.publisher{position:absolute;top:2%;left:1.5%;font:1.95cqw/1.5 "Trebuchet MS",Arial,sans-serif;letter-spacing:.18cqw;color:#f4f6ff;background:#202b74;box-shadow:.18cqw .26cqw .43cqw #10206499;width:13.2%;overflow:hidden;text-align:center}
+.publisher span{display:block;margin:0 -1.2cqw;letter-spacing:0;border-top:.18cqw solid #edd166;border-radius:50% 50% 0 0/18% 18% 0 0;font:2cqw/1.1 Georgia,serif;padding:.65cqw 0;background:#0085bd}
+.portrait{position:absolute;width:45%;aspect-ratio:1;top:30%;left:-16%;opacity:.59;background:url(data:image/webp;base64,PORTRAIT_ASSET) center/cover;border-radius:50%;box-shadow:0 0 0 8cqw #0d3ea026,0 0 0 18cqw #274ab51c}
+.schoolmark{--red:#1431a0;--yellow:#279fe9;--dots:#2aaafa;position:absolute;width:70%;height:70%;left:36.6%;top:.4%;filter:drop-shadow(.2cqw .31cqw .27cqw #11339299)}
+.schoolname{position:absolute;top:58.5%;left:49.5%;width:45%;text-align:center;text-shadow:.2cqw .24cqw .3cqw #122863a6;font:500 4.58cqw/1.13 "Trebuchet MS",Arial,sans-serif;color:#f3f0f9}
+.schoolname small,.schoolname b{display:block;font:normal 3.34cqw/1.12 "Arial Narrow",Arial,sans-serif;letter-spacing:1.38cqw;padding-left:1.13cqw}
+.schoolname b{font-size:3.26cqw;letter-spacing:0;margin-top:.83cqw;padding:0}
+[data-screen=blue] .mock{bottom:7%;grid-template-columns:52.4% 39%;text-shadow:.1cqw .14cqw #19339999}
+[data-screen=blue] .mock button{font-weight:bold}
+@media(max-width:435px){#foot:has(#profiles){gap:5px}#foot:has(#profiles) .classic{font-size:12px;padding:3px 5px}.foot #profiles{font-size:12px;padding:3px 1px}}
+@media(max-width:344px){#foot:has(#profiles) .tiny{display:none}}
