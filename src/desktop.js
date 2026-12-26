@@ -45,7 +45,7 @@ function popup(title,html,buttons=[['OK']]){
   b.onclick=()=>{dialog.close();callback?.()};
   row.append(b);
  });
- pauseFlight();
+ pauseArcade();
  dialog.showModal();
  row.lastElementChild.focus({preventScroll:true});
 }
@@ -65,7 +65,7 @@ function place(x=0,y=0){
 function shade(){
  const y=frame.getBoundingClientRect().top;
  const rolled=frame.classList.toggle('rolled');
- if(rolled)pauseFlight();
+ if(rolled)pauseArcade();
  const b=$('#bar [data-do=shade]');
  b.setAttribute('aria-expanded',String(!rolled));
  b.title=rolled?'Roll down window':'Roll up window';b.setAttribute('aria-label',b.title);
@@ -98,7 +98,7 @@ function closeMenu(focus=false){
  menu.hidden=true;menuSource=null;
 }
 function openMenu(source,keyboard=false){
- pauseFlight();closeMenu();menuSource=source;source.setAttribute('aria-expanded','true');
+ pauseArcade();closeMenu();menuSource=source;source.setAttribute('aria-expanded','true');
  menu.replaceChildren();
  menuItems(source.dataset.menu).forEach(item=>{
   if(!item){menu.append(document.createElement('hr'));return}

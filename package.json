@@ -2,10 +2,10 @@
   "name": "successmaker-computer-lab",
   "version": "1.0.0",
   "private": true,
-  "description": "An unofficial classroom tribute with eight lessons, a reading library and six arcade games",
+  "description": "An unofficial classroom tribute with eight lessons, a reading library and seven arcade games",
   "scripts": {
     "build": "node scripts/build.cjs",
-    "test": "node tests/browser.cjs chromium && node tests/reader.cjs chromium && node tests/arcade.cjs chromium",
+    "test": "node tests/browser.cjs chromium && node tests/reader.cjs chromium && node tests/arcade.cjs chromium && node tests/lemon.cjs chromium",
     "check": "npm run build && npm test"
   },
   "engines": { "node": ">=22" },

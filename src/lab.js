@@ -250,7 +250,7 @@ function directory(which){
 }
 function showApp(key){
  if(playing&&key!=='lab')login();
- if(arcadeActive())pauseFlight();
+ if(arcadeActive())pauseArcade();
  window.speechSynthesis?.cancel();
  const apps={
   lab:[scene,foot,'SuccessMaker','app'],
@@ -374,7 +374,10 @@ document.addEventListener('keydown',e=>{
 layout();login();
 function route(){
  if(location.hash==='#reader')openReader();
- else if(location.hash==='#arcade')openArcade();
+ else if(location.hash==='#arcade'||location.hash==='#lemonade'){
+  showApp('arcade');
+  browseGame(location.hash==='#lemonade'?'lemon':'home');
+ }
  else openApp();
 }
 route();
