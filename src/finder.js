@@ -71,7 +71,7 @@ function closeWindow(){
  desktop.focus({preventScroll:true});
  if(wasOpen){
   if(location.hash)history.replaceState(null,'','#desktop');
-  blip('drop');live('Finder desktop');
+  sample('tap',{rate:.68,volume:.32});live('Finder desktop');
  }
 }
 function windowCommands(){
@@ -149,9 +149,10 @@ function openIcon(b=selectedIcon){
  const from=b.getBoundingClientRect();
  const action=b.dataset.do;
  selectIcon(null);
- blip('click');
  actions[action]?.();
- if($('dialog[open]')||!$('#powerScreen').hidden||frame.hidden||reduced())return;
+ if($('dialog[open]')||!$('#powerScreen').hidden||frame.hidden)return;
+ sample('tap',{rate:1.12,volume:.34});
+ if(reduced())return;
  // A short outline expands from the icon without delaying the new window.
  const to=frame.getBoundingClientRect(),box=document.createElement('div');
  box.className='zoomOutline';document.body.append(box);

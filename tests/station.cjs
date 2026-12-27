@@ -35,6 +35,12 @@ async function run(page,file,engine){
  await click('#powerKey');await out();
  assert(await get('.desktop').isVisible());
  assert(await get('#window').isHidden());
+ // Count power cues separately from the rest of the desktop sounds.
+ await page.evaluate(()=>{
+  window.chimes=[];
+  const play=powerChime;
+  powerChime=on=>{chimes.push(on);play(on)};
+ });
  await menu('apple','shutdown');
  await key('Escape');await out();
  await menu('special','shutdown');await click('#dialog .primary');await mode('off');
@@ -43,6 +49,12 @@ async function run(page,file,engine){
  await key('Enter');await out();
  await menu('apple','restart');await click('#dialog .primary');await mode('boot');
  await out();
+ assert.deepEqual(await page.evaluate(()=>chimes),[false,true,true]);
+ await click('.volume');
+ await menu('apple','restart');await click('#dialog .primary');await mode('boot');
+ await out();
+ assert.deepEqual(await page.evaluate(()=>chimes),[false,true,true]);
+ await click('.volume');
  await alias('drive');await enter('shared');
  assert.equal(await get('.listing .item').count(),3);
  await enter('doodle');await get('#paintApp:visible').waitFor();
@@ -80,6 +92,31 @@ async function run(page,file,engine){
   await click('#bar [data-do=shade]');assert(await get('#'+app+'App').isVisible());
   await menu('file','closeWindow');assert(await get('#window').isHidden());
  }
+ // Model a browser waiting for a user gesture. The next navigation discards
+ // this stand-in and leaves the remaining page tests on native Web Audio.
+ await page.evaluate(()=>{
+  context=Object.assign(new EventTarget(),{state:'suspended',resume:async()=>{}});
+  powerChime=on=>chimes.push(on);
+  window.unlock=()=>{context.state='running';context.dispatchEvent(new Event('statechange'))};
+  chimes.length=0;
+  station.boot();
+ });
+ await get('#startupSound:visible').waitFor();
+ await click('#powerKey');await out();
+ await page.evaluate(()=>unlock());
+ assert.deepEqual(await page.evaluate(()=>chimes),[]);
+ await page.evaluate(()=>{
+  context.state='suspended';
+  context.resume=async()=>{if(document.activeElement.id==='startupSound')unlock()};
+  station.boot();
+ });
+ await get('#startupSound:visible').waitFor();
+ await get('#startupSound').focus();await key('Enter');
+ assert(await get('#startupSound').isHidden());
+ await mode('boot');
+ await page.evaluate(()=>unlock());
+ assert.deepEqual(await page.evaluate(()=>chimes),[true]);
+ await click('#powerKey');await out();
  await page.clock.install();
  await page.goto(file+'?idle#desktop');
  await page.clock.fastForward(65000);

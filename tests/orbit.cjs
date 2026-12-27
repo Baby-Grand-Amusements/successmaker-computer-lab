@@ -17,12 +17,13 @@ async function run(page,file,engine){
  const played=()=>page.evaluate(()=>window.played);
  await page.goto(file+'#desktop');
  await click('#popShortcut');
+ assert.deepEqual(await played(),[]);
  assert(await get('#window').isHidden());
  await page.keyboard.press('Enter');
  await get('#orbitApp:visible').waitFor();
  await page.keyboard.press('Space');
  await page.waitForFunction(()=>Number(document.querySelector('.opScore').textContent)>0);
- assert.deepEqual(await played(),['launch','match']);
+ assert.deepEqual(await played(),['tap','launch','match']);
  const points=await get('.opScore').textContent();
  await click('.opGuide');assert.equal(await get('.opGuide').getAttribute('aria-pressed'),'false');
  await click('#bar [data-do=closeWindow]');
@@ -32,6 +33,8 @@ async function run(page,file,engine){
  await click('.opReset');await click('#dialog .primary');
  assert.equal(await get('.opScore').textContent(),'000000');
  assert.equal(await get('.opBest').textContent(),points);
+ const beforeMute=await played();
+ assert.deepEqual(beforeMute,['tap','launch','match','tap','tap']);
  await page.setViewportSize({width:360,height:640});
  await click('.volume');
  assert.equal(await get('.volume').getAttribute('aria-pressed'),'false');
@@ -41,7 +44,7 @@ async function run(page,file,engine){
  await page.waitForFunction(()=>document.querySelector('.opCount').innerText==='33');
  assert((await get('#window').boundingBox()).height<=610);
  await page.waitForFunction(()=>document.querySelector('.opNote').textContent!=='Aim and fire. Match three of the same kind.');
- assert.deepEqual(await played(),['launch','match']);
+ assert.deepEqual(await played(),beforeMute);
  await click('.volume');
  assert.equal(await get('#controlStrip [data-do=sound]').getAttribute('aria-pressed'),'true');
  await page.goto(file+'?bank#orbit');

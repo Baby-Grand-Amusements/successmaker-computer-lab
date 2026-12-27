@@ -306,7 +306,7 @@ document.addEventListener('click',e=>{
   handleIconClick(b,e);
   return;
  }
- if(a!=='sound')blip('click');
+ if(a!=='sound'&&a!=='closeWindow'&&!b.closest('#menu'))blip('click');
  const n=Number(a.match(/\d+$/)?.[0]);
  if(a.startsWith('arc_')){arcadeAction(a.slice(4));return}
  if(a.startsWith('ar_')){readerAction(a.slice(3));return}
