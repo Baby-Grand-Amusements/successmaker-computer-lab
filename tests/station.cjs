@@ -1,5 +1,6 @@
 const assert=require('node:assert/strict');
 const test=require('./drive.cjs');
+const {readFileSync}=require('node:fs');
 
 async function run(page,file,engine){
  page.setDefaultTimeout(5000);
@@ -17,10 +18,22 @@ async function run(page,file,engine){
   assert(!await get('.desktop').evaluate(el=>el.inert));
  };
  await page.emulateMedia({reducedMotion:'no-preference'});
+ // Simulate a stalled download after Finder's markup, before startup can run.
+ const html=readFileSync(new URL(file),'utf8');
+ const script=html.lastIndexOf('<script>');
+ assert(script>html.indexOf('id="powerScreen"'));
+ await page.setContent(html.slice(0,script));
+ for(const part of ['.wallpaper','.system','.desktop','#controlStrip']){
+  assert(await get(part).count());
+  assert(await get(part).isHidden(),part+' flashed before startup');
+ }
  await page.goto(file);
  await mode('boot');
+ assert(await get('#bootCard').isVisible());
+ assert(await get('#powerKey').evaluate(el=>document.activeElement===el));
  assert(await get('.desktop').evaluate(el=>el.inert));
  await click('#powerKey');await out();
+ assert(await get('.desktop').isVisible());
  assert(await get('#window').isHidden());
  await menu('apple','shutdown');
  await key('Escape');await out();
