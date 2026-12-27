@@ -22,16 +22,18 @@ for (const file of fs.readdirSync(path.join(root,'assets/sounds')).filter(f => f
 }
 const audio = insert(read('src/audio.js'), 'SOUND_SAMPLES', JSON.stringify(clips));
 let code = insert(read('src/lab.js'), '// SHARED', audio + '\n' + read('src/desktop.js'));
+code = insert(code, '// PROGRESS', read('src/progress.js'));
 code = insert(code, '// FINDER', read('src/finder.js'));
 code = insert(code, '// GAMES', read('src/games.js'));
 code = insert(code, '// READER', read('src/shelf.js') + '\n' + read('src/reader.js'));
 code = insert(code, '// CLASSIC', read('src/classic.js'));
 const arcadeFiles = ['lemon','arcade','stand','moon','puzzles'];
 code = insert(code, '// ARCADE', arcadeFiles.map(s => read('src/' + s + '.js')).join('\n'));
-const schoolFiles = ['progress','results','practice','orbit','station','tank','day','paint','writer'];
+const schoolFiles = ['results','practice','orbit','station','tank','day','paint','writer'];
 code = insert(code, '// SCHOOL APPS', schoolFiles.map(s => read('src/' + s + '.js')).join('\n'));
 let css = ['desktop', 'edition', 'games', 'classic', 'reader', ...arcadeFiles, 'finder', 'station', 'day', 'paint', 'writer', 'results', 'orbit'].map(s => read('src/' + s + '.css')).join('\n');
 let html = insert(read('src/index.html'), '<!--PICTURES-->', read('assets/icons.svg'));
+html = insert(html, '<!--DESKTOP-PICTURES-->', read('assets/desktop-pictures.svg'));
 html = insert(html, '<!--MAC-->', read('assets/lab-mac.svg'));
 code = insert(code, 'ROOM_ASSET', read('assets/room.webp', 'base64'));
 for (const [token,name] of Object.entries({PORTRAIT_ASSET:'portrait',SCENE_SHEET:'locations',STICKER_SHEET:'sprites'})) {

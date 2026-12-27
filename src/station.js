@@ -51,23 +51,23 @@ function schoolMenu(app,key){
 
 const station=(()=>{
  const screen=$('#powerScreen'),key=$('#powerKey'),card=$('#bootCard'),row=$('#extensions'),tank=$('#fishTank');
- const mac=$('#macShell'),display=$('#macDisplay');
+ const mac=$('#macShell'),display=$('#macDisplay'),wall=$('.wallpaper');
  const shell=mac.querySelector('svg'),swatches=$('#caseSwatches');
- // First release, translucent plastic, deep edge, underside, optional print.
+ // First release, translucent plastic, deep edge, underside, desktop picture, optional print.
  const finishes=[
-  ['Bondi Blue',1998,'#29b8bd','#08777e','#054557'],
-  ['Blueberry',1999,'#389fff','#1957c1','#0b3270'],
-  ['Grape',1999,'#8067d1','#43317e','#2b1a4f'],
-  ['Strawberry',1999,'#ff748c','#cf2454','#761432'],
-  ['Tangerine',1999,'#ffac32','#ef6207','#913503'],
-  ['Lime',1999,'#b4e632','#67a610','#336005'],
-  ['Graphite',1999,'#838d96','#434d58','#262a30'],
-  ['Indigo',2000,'#4569bf','#1c328d','#0f1a52'],
-  ['Ruby',2000,'#ee334c','#ab0922','#5d061b'],
-  ['Sage',2000,'#9fb99e','#567a65','#354f42'],
-  ['Snow',2000,'#ffffff','#c9d2dd','#818e9c'],
-  ['Blue Dalmatian',2001,'#3c9ee8','#1777cf','#0c4484','macSpots'],
-  ['Flower Power',2001,'#ff81af','#ea4289','#88316e','macFlowers']
+  ['Bondi Blue',1998,'#29b8bd','#08777e','#054557','Surf'],
+  ['Blueberry',1999,'#389fff','#1957c1','#0b3270','Oxygen'],
+  ['Grape',1999,'#8067d1','#43317e','#2b1a4f','Orbit'],
+  ['Strawberry',1999,'#ff748c','#cf2454','#761432','Globes'],
+  ['Tangerine',1999,'#ffac32','#ef6207','#913503','Molecules'],
+  ['Lime',1999,'#b4e632','#67a610','#336005','Fireflies'],
+  ['Graphite',1999,'#838d96','#434d58','#262a30','Glass'],
+  ['Indigo',2000,'#4569bf','#1c328d','#0f1a52','Glass'],
+  ['Ruby',2000,'#ee334c','#ab0922','#5d061b','Glass'],
+  ['Sage',2000,'#9fb99e','#567a65','#354f42','Glass'],
+  ['Snow',2000,'#ffffff','#c9d2dd','#818e9c','Glass'],
+  ['Blue Dalmatian',2001,'#3c9ee8','#1777cf','#0c4484','Spots','macSpots'],
+  ['Flower Power',2001,'#ff81af','#ea4289','#88316e','Flowers','macFlowers']
  ];
  let selected;
  const surfaces=[$('.system'),desktop,frame,$('#controlStrip')];
@@ -87,11 +87,20 @@ const station=(()=>{
  function chooseCase(index){
   if(index===selected)return;
   selected=index;
-  const [name,year,resin,deep,shade,print]=finishes[index];
+  const [name,year,resin,deep,shade,art,print]=finishes[index];
   // Put the colors on the SVG itself so its serialized zoom image matches.
-  shell.style.setProperty('--resin',resin);
-  shell.style.setProperty('--deep',deep);
-  shell.style.setProperty('--shade',shade);
+  for(const surface of [shell,wall]){
+   surface.style.setProperty('--resin',resin);
+   surface.style.setProperty('--deep',deep);
+   surface.style.setProperty('--shade',shade);
+  }
+  // A new case starts with its own picture. Reloads keep a manual choice.
+  wall.dataset.finish=name;
+  $('#casePicture').setAttribute('href','#paper'+art);
+  if(mode==='off'&&picture!=='Match'){
+   picture='Match';saveDesktop();
+  }
+  syncPicture();
   for(const part of shell.querySelectorAll('[data-print]'))part.setAttribute('fill',print?'url(#'+print+')':'none');
   const bondi=name==='Bondi Blue';
   $('#macTray').setAttribute('display',bondi?'inline':'none');
@@ -109,7 +118,7 @@ const station=(()=>{
    if(!reduced())prepareCase();
   }
  }
- finishes.forEach(([name,year,resin,deep,,print],i)=>{
+ finishes.forEach(([name,year,resin,deep,,,print],i)=>{
   const button=document.createElement('button');
   button.type='button';
   button.setAttribute('role','radio');

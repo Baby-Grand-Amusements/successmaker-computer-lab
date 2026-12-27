@@ -118,6 +118,63 @@ async function run(page,file,engine){
  await get('#controlStrip [data-do=appearance]').click();
  assert.equal(await get('body').getAttribute('data-color'),'Lagoon');
 
+ // Reload through the actual power screen. A desktop choice must never
+ // reopen an app or play a sound the user previously switched off.
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto(file);
+ const boot=async()=>{
+  await get('#powerKey').click();
+  await get('#powerScreen').waitFor({state:'hidden'});
+  await finder();
+ };
+ const pick=name=>page.getByRole('radio',{name,exact:true}).click();
+ const strip=action=>get('#controlStrip [data-do='+action+']').click();
+ await pick('Blue Dalmatian');await boot();
+ assert.equal(await get('#casePicture').getAttribute('href'),'#paperSpots');
+ assert(await get('.casePaper').isVisible());
+ await icon('folder').dblclick();await menu('utility','asList');await close();
+ await strip('appearance');await strip('calendar');await strip('sound');await strip('foldStrip');
+ await page.reload();
+ assert.equal(await get('#caseLabel strong').textContent(),'Blue Dalmatian');
+ assert.equal(await get('#powerKey').innerText(),'Power On');
+ await boot();
+ assert(await page.evaluate(()=>!context));
+ assert.equal(await get('body').getAttribute('data-color'),'Lagoon');
+ assert(await get('.silkPaper').isVisible());
+ assert.equal(await get('.volume').getAttribute('aria-pressed'),'false');
+ assert.equal(await get('#controlStrip [data-do=sound]').getAttribute('aria-pressed'),'false');
+ assert.equal(await get('[data-do=foldStrip]').getAttribute('aria-expanded'),'false');
+ assert.match(await get('#clock').innerText(),/2004/);
+ await icon('folder').dblclick();
+ assert(await get('.listing small').first().isVisible());
+ await menu('utility','asIcons');await close();
+ await menu('clock','time');await strip('foldStrip');
+ await menu('special','matchCase');
+ assert(await get('.casePaper').isVisible());
+ for(const color of ['Lagoon','Graphite','Violet','Match','Lagoon']){
+  await strip('appearance');
+  assert.equal(await get('body').getAttribute('data-color'),color);
+ }
+ await menu('apple','shutdown');await get('#dialog .primary').click();
+ await pick('Grape');await boot();
+ assert(await get('.casePaper').isVisible());
+ assert.equal(await get('#casePicture').getAttribute('href'),'#paperOrbit');
+ assert.equal(await get('.volume').getAttribute('aria-pressed'),'false');
+ await get('.volume').click();
+ assert.equal(await page.evaluate(()=>localStorage.getItem('maplegrove.desktop.v1')),null);
+
+ // Invalid values are ignored, and all the controls still work without storage.
+ await page.evaluate(()=>localStorage.setItem('maplegrove.desktop.v1','{"picture":"unknown","sound":0,"folded":"true"}'));
+ await page.reload();await boot();
+ assert(await get('.casePaper').isVisible());
+ assert.equal(await get('.volume').getAttribute('aria-pressed'),'true');
+ await page.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('blocked')}}));
+ await page.reload();await pick('Ruby');await boot();
+ assert.equal(await get('.wallpaper').getAttribute('data-finish'),'Ruby');
+ await strip('appearance');await strip('sound');
+ assert.equal(await get('body').getAttribute('data-color'),'Lagoon');
+ assert.equal(await get('.volume').getAttribute('aria-pressed'),'false');
+
  const phone=await page.context().browser().newPage({hasTouch:true,viewport:{width:375,height:812}});
  try{
   phone.setDefaultTimeout(3500);
@@ -131,7 +188,7 @@ async function run(page,file,engine){
   await phone.locator('#bar [data-do=closeWindow]').tap();
   assert(await phone.locator('#window').isHidden());
  }finally{await phone.close()}
- console.log(engine,'passed Finder launch, touch, folder, drag, roll, zoom, direct links and close behavior');
+ console.log(engine,'passed Finder launch, touch, folder, drag, roll, zoom, wallpapers, preferences, blocked storage and direct links');
 }
 Promise.all(process.argv.slice(2).map(async engine=>{
  try{await test(engine,run)}catch(err){console.error(engine,err.stack);process.exitCode=1}
