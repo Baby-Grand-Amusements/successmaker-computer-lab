@@ -39,35 +39,59 @@
  box-shadow:inset 0 2px 3px white,inset 0 -2px 3px #a14c12,0 1px 2px #170922,0 0 1.7cqw #ffad48ac;
 }
 #powerScreen[data-mode=off] #powerKey:is(:hover,:focus-visible)::before{filter:brightness(1.16);outline:2px solid #fff9d8;outline-offset:2px}
-#powerScreen[data-mode=off] #powerKey:active::before{transform:translate(-50%,-48%) scale(.95);filter:brightness(.95)}
-/* The glass is centered at (400,275), 75 units above the center of the case.
-   The same easing keeps Welcome on the tube as the shell passes the viewer. */
+#powerScreen[data-mode=off] #powerKey:active::before{
+ transform:translate(-50%,-48%) scale(.95);filter:hue-rotate(150deg) brightness(1.2);
+}
+/* Keep the case artwork still inside one moving layer. The tube and the
+   outlines move independently so they never invalidate the detailed SVG. */
+#macShell{
+ position:relative;width:var(--case-width);aspect-ratio:8/7;
+ transform-origin:50% 39.285714%;
+}
+#macShell canvas,#crtLight,#crtBeam,#zoomRects{display:none}
+.entering #macShell canvas{display:block;width:100%;height:100%}
+/* Keep the glass definitions available to <use> in the light layer. */
+.entering #macShell canvas+svg{position:absolute;width:0;height:0}
+/* The glass center is at (400,275), 75 units above the center of the case. */
 #powerScreen.entering{
- --move:920ms cubic-bezier(.55,.06,.22,1) 320ms both;
+ --move:1010ms cubic-bezier(.45,0,.31,1) 265ms both;
  --offset:calc(var(--case-width) * .09375);
 }
 .entering #exterior{
- display:grid;place-items:center;position:absolute;inset:0;pointer-events:none;background:var(--surround);
- animation:leaveCase 220ms linear 1080ms both;
+ display:grid;place-items:center;position:absolute;inset:0;pointer-events:none;
+}
+.entering #exterior::before{
+ content:"";position:absolute;inset:0;background:var(--surround);
+ /* By now the glass covers the viewport. Discard the room behind it. */
+ animation:hideSurround 0s 900ms forwards;
 }
 .entering #macShell{
- width:var(--case-width);height:auto;transform-origin:50% 39.285714%;
- animation:approachGlass var(--move);
+ animation:approachGlass var(--move),leaveCase 285ms ease-in-out 1015ms both;
 }
 .entering #bootCard{
  position:relative;z-index:1;
- animation:enterWelcome var(--move),fadeIn 140ms ease-out 215ms both;
+ animation:enterWelcome var(--move),fadeIn 190ms ease-out 185ms both;
 }
 .entering #powerKey,.entering #extensions{z-index:2;animation:fadeIn 160ms linear 1030ms both}
 .entering #powerKey{animation-delay:300ms}
 .entering #powerArrow{display:none}
 .entering #litSwitch{display:inline}
-.entering #crtLight,.entering #crtBeam,.entering #zoomRects rect{display:inline;transform-origin:400px 275px}
-.entering #crtBeam{animation:beam 310ms ease-out both}
-.entering #crtLight{animation:lightTube 215ms ease-out 95ms both}
-.entering #zoomRects rect{animation:zoomRect 560ms steps(13,end) 345ms both}
-.entering #zoomRects rect:nth-child(2){animation-delay:430ms}
-.entering #zoomRects rect:nth-child(3){animation-delay:515ms}
+.entering #crtLight{
+ display:block;position:absolute;inset:0;transform-origin:inherit;
+ animation:lightTube 220ms ease-out 65ms backwards;
+}
+.entering #crtBeam{
+ display:block;position:absolute;left:18%;width:64%;top:39%;height:.57%;
+ border-radius:50%;background:#eefaff;box-shadow:0 0 9px 3px #c0e4ff;
+ animation:beam 280ms ease-out both;
+}
+.entering #zoomRects{
+ display:block;position:absolute;left:23%;width:54%;top:19.285714%;height:40%;
+ animation:zoomRect 465ms cubic-bezier(.37,0,.36,1) 205ms both;
+}
+#zoomRects i{position:absolute;inset:0;border:1px solid #33295180}
+#zoomRects i:nth-child(2){inset:5%;border-color:#332951b3}
+#zoomRects i:nth-child(3){inset:10%;border-color:#332951}
 @keyframes beam{
  0%{opacity:0;transform:scale(.04,.25)}
  32%{opacity:.97;transform:scale(1,.7)}
@@ -78,10 +102,9 @@
  to{transform:scaleY(1);opacity:1}
 }
 @keyframes zoomRect{
- 0%{transform:scale(.36,.24);opacity:0}
- 20%{opacity:.9}
- 76%{opacity:.66}
- 100%{transform:scale(1.08);opacity:0}
+ 0%{transform:scale(.7,.55);opacity:0}
+ 49%{opacity:.96}
+ 100%{transform:scale(1);opacity:0}
 }
 @keyframes approachGlass{
  from{transform:translateY(0) scale(1)}
@@ -92,6 +115,7 @@
  to{transform:translateY(0) scale(1)}
 }
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes hideSurround{to{visibility:hidden}}
 @keyframes leaveCase{from{opacity:1}to{opacity:0}}
 #fishTank{position:absolute;width:100%;height:100%;image-rendering:pixelated}
 #powerScreen[data-mode=saver] #powerKey{inset:0;width:100%;height:100%;background:transparent;border:0;box-shadow:none;cursor:none;color:transparent;outline:none}
