@@ -94,7 +94,7 @@ REMEMBER TO DELETE THIS PART BEFORE I PRINT IT`;
  function save(){
   const store=()=>{
    doc.title='My Story';saved={...doc};dirty=false;
-   $('#savedReport').hidden=false;
+   $('#savedReport').hidden=false;restoreIcons();
    status('Saved for this visit');blip('yes');
   };
   if(saved&&doc.title!=='My Story')ask('Replace My Story?','This replaces your desktop copy for this visit.','Replace',store);
