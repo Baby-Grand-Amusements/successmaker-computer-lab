@@ -35,7 +35,7 @@ async function run(page,file,engine){
  assert(await get('.desktop').evaluate(el=>el.inert));
  assert(await page.evaluate(()=>!context));
  await key('Escape');await mode('off');
- // Choosing a finish only changes the hardware. The active swatch is the
+ // Choosing a finish pairs the case and desktop. The active swatch is the
  // single tab stop in the group, even when switching quickly by keyboard.
  const choice=page.getByRole('radio',{checked:true});
  const color=()=>choice.getAttribute('aria-label');
@@ -51,6 +51,7 @@ async function run(page,file,engine){
  await key('Escape');assert(await get('#powerKey').evaluate(el=>document.activeElement===el));
  await page.reload();await mode('off');
  assert.equal(await color(),'Flower Power');
+ assert.equal(await get('#casePicture').getAttribute('href'),'#paperFlowers');
  await page.getByRole('radio',{name:'Tangerine'}).click();
  assert.equal(await color(),'Tangerine');
  assert(await page.evaluate(()=>!context));
@@ -101,6 +102,8 @@ async function run(page,file,engine){
  assert.equal(await bitmap.count(),0);
  assert(!await get('#powerScreen').evaluate(el=>el.classList.contains('entering')));
  assert(await get('.desktop').isVisible());
+ assert(await get('.casePaper').isVisible());
+ assert.equal(await get('#casePicture').getAttribute('href'),'#paperMolecules');
  assert(await get('#window').isHidden());
  await menu('apple','shutdown');
  await key('Escape');await out();

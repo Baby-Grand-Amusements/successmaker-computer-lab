@@ -10,7 +10,7 @@ const apps={
  orbit:{node:$('#orbitApp'),label:'Orbit Pop',art:'popIcon',action:'orbitPop'},
  finder:{node:finderWindow,label:'Finder',art:'finderFace'}
 };
-let selectedIcon=null,folderName='folder',listView=false;
+let selectedIcon=null,folderName='folder';
 const inFinder=()=>frame.hidden||frame.dataset.app==='finder'||frame.classList.contains('inactive');
 function setFront(active){
  const app=apps[frame.dataset.app];
@@ -114,7 +114,7 @@ function directory(which){
  showApp('finder');live(folderTitle()+', '+contents.length+' items');
 }
 function finderHelp(){
- popup('Finder Help','<div class="about">'+icon('finderFace')+'<strong>Maple Grove Computer Lab</strong></div><p>Click once to select an icon. Double-click or double-tap to open it. You can also use the arrow keys and Return.</p><p>Drag icons to arrange the desktop. Choose Special → Clean Up Desktop to put them back.</p><p>Drag the title bar to move a window or double-click it to roll it up. The box on the left closes the window. Reopen a lesson or game to continue.</p><p>Open Lab Day for Ms. Reed’s notes. Lab Day marks and fictional student scores stay in this browser when storage is available. Reset them separately in Lab Day, SuccessMaker’s Report or Reader’s Student Record. Reloading clears your other work.</p><p>Try the Apple menu for the aquarium and power controls. Look in Macintosh HD → Shared to see what the last class left behind.</p>');
+ popup('Finder Help','<div class="about">'+icon('finderFace')+'<strong>Maple Grove Computer Lab</strong></div><p>Click once to select an icon. Double-click or double-tap to open it. You can also use the arrow keys and Return.</p><p>Drag icons to arrange the desktop. Choose Special → Clean Up Desktop to put them back.</p><p>Drag the title bar to move a window or double-click it to roll it up. The box on the left closes the window. Reopen a lesson or game to continue.</p><p>Use the little monitor on the Control Strip to change the picture. Special → Match iMac Color restores the matching design. This browser remembers the case, picture, sound, clock, Control Strip and folder view.</p><p>Open Lab Day for Ms. Reed’s notes. Lab Day marks and fictional student scores stay in this browser when storage is available. Reset them separately in Lab Day, SuccessMaker’s Report or Reader’s Student Record. Reloading clears your other work.</p><p>Try the Apple menu for the aquarium and power controls. Look in Macintosh HD → Shared to see what the last class left behind.</p>');
 }
 function finderMenu(key){
  const selected=!!selectedIcon;
@@ -123,7 +123,7 @@ function finderMenu(key){
   edit:[['Undo Move','undoIcon',false,!lastMove],['Deselect','deselect',false,!selected,'Esc']],
   utility:[...(!finderWindow.hidden?[['as Icons','asIcons',!listView],['as List','asList',listView],null]:[]),
    ...(frame.hidden?[['Open Classroom','folder'],['Clean Up Desktop','tidy']]:windowCommands())],
-  special:[['Clean Up Desktop','tidy'],['Change Desktop Color','appearance'],null,['Sound','sound',sound],['Control Strip','foldStrip',!$('#controlStrip').classList.contains('folded')],null,...powerCommands()],
+  special:[['Clean Up Desktop','tidy'],['Change Desktop Color','appearance'],['Match iMac Color','matchCase',picture==='Match'],null,['Sound','sound',sound],['Control Strip','foldStrip',!folded],null,...powerCommands()],
   help:[['Finder Help…','finderHelp',false,false,'F1'],['Historical References…','sources']]
  }[key];
 }
@@ -160,24 +160,40 @@ function openIcon(b=selectedIcon){
  box.animate([rect(from),rect(to)],{duration:150,easing:'steps(6,end)'}).onfinish=()=>box.remove();
 }
 function folderView(list){
- listView=list;
+ listView=list;saveDesktop();
  finderWindow.classList.toggle('asList',list);
+}
+function syncStrip(){
+ const b=$('#controlStrip [data-do=foldStrip]');
+ $('#controlStrip').classList.toggle('folded',folded);
+ b.setAttribute('aria-expanded',String(!folded));
+ b.title=(folded?'Expand':'Collapse')+' Control Strip';b.setAttribute('aria-label',b.title);
+}
+syncStrip();
+function nextPicture(){
+ return pictures[(pictures.indexOf(picture)+1)%pictures.length];
+}
+function syncPicture(){
+ document.body.dataset.color=picture;
+ const monitor=$('#controlStrip [data-do=appearance]');
+ const finish=$('.wallpaper').dataset.finish,next=nextPicture();
+ const label=picture==='Match'?finish+' (matches iMac)':picture;
+ monitor.title=label+' • Click for '+(next==='Match'?finish:next);
+ monitor.setAttribute('aria-label','Change desktop color, '+monitor.title);
+ return label;
+}
+function setPicture(choice){
+ picture=choice;
+ live(syncPicture()+' desktop');
+ saveDesktop();
 }
 const finderActions={
  finder:closeWindow,finderHelp,openIcon,iconInfo,deselect:()=>selectIcon(null),
  asList:()=>folderView(true),asIcons:()=>folderView(false),
  tidy:cleanDesktop,undoIcon:undoMove,
- appearance:()=>{
-  const colors=['Violet','Lagoon','Graphite'];
-  const name=colors[(colors.indexOf(document.body.dataset.color||'Violet')+1)%colors.length];
-  document.body.dataset.color=name;live(name+' desktop');
- },
- calendar:()=>{showDate=!showDate;time()},
- foldStrip:()=>{
-  const folded=$('#controlStrip').classList.toggle('folded'),b=$('[data-do=foldStrip]');
-  b.setAttribute('aria-expanded',String(!folded));
-  b.title=(folded?'Expand':'Collapse')+' Control Strip';b.setAttribute('aria-label',b.title);
- }
+ appearance:()=>setPicture(nextPicture()),matchCase:()=>setPicture('Match'),
+ calendar:()=>setClock(!showDate),
+ foldStrip:()=>{folded=!folded;syncStrip();saveDesktop()}
 };
 
 const iconSelector='.desktop button,.listing button';

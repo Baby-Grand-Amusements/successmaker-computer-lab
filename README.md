@@ -14,7 +14,7 @@ This is an unofficial tribute inspired by memories of SuccessMaker Enterprise, A
 
 Double-click the yellow **Lab Day** notes. Ms. Reed left four optional jobs for Thursday, January 22. Finish a SuccessMaker lesson, take a Reader quiz, type three [Moon Mail messages](https://dills122.github.io/successmaker-computer-lab/#typing) and draw in Paint. Return to the notes for a sticker after each job and print an award when you have all four. Free time is always available.
 
-The four Lab Day check marks are shared by the fictional students. **Reset Day** clears the board. SuccessMaker and Reader keep their own score records for Jamie, Maya and Sam. The browser stores those four marks, numeric scores tied to preset IDs and your choice of iMac color. No names, passwords, typed documents, drawings or individual answers are stored. If browser storage is unavailable, the records last until reload.
+The four Lab Day check marks are shared by the fictional students. **Reset Day** clears the board. SuccessMaker and Reader keep their own score records for Jamie, Maya and Sam. The browser stores those four marks, numeric scores tied to preset IDs and [your Mac preferences](#using-the-mac). No names, passwords, typed documents, drawings or individual answers are stored. If browser storage is unavailable, records and preferences last until reload.
 
 ### Making things
 
@@ -25,7 +25,9 @@ The four Lab Day check marks are shared by the fictional students. **Reset Day**
 
 ## Using the Mac
 
-The lab opens with the Mac powered off. Choose a swatch below the Mac to try one of [13 original iMac G3 finishes](docs/research.md#imac-colors). The year under the swatches is when Apple introduced that finish. Grape is the default. The choice stays with this browser when storage is available.
+The lab opens with the Mac powered off. Choose a swatch below the Mac to try one of [13 original iMac G3 finishes](docs/research.md#imac-colors). The year under the swatches is when Apple introduced that finish. Grape is the default. Each finish comes with a [matching desktop picture](docs/research.md#desktop-pictures). Try Grape for floating pearls or Flower Power for a full screen of daisies.
+
+The lab remembers the case, desktop picture, sound, date or time display, Control Strip and Finder folder view in this browser. Muting the speaker also silences the next startup. Reloading clears open windows and unsaved work.
 
 Press Tab from the power button and use the arrow keys to change colors. Escape returns focus to the power button. Click or tap the gold **Power On** button, or press Return or Space, to hear the startup chime and boot into Finder. The Welcome panel lights up inside the glass and expands to fill your screen. **Skip Startup** takes you straight to the desktop. [Go straight to Finder](https://dills122.github.io/successmaker-computer-lab/#desktop) or use an app link to bypass startup. The simulator uses one foreground window at a time.
 
@@ -34,7 +36,8 @@ Press Tab from the power button and use the arrow keys to change colors. Escape 
 - Open **Macintosh HD → Classroom** and choose **View → as List** to see the contents in rows.
 - Drag the title bar to move a window. Double-click the title bar to roll it up or down. Zoom and restore with the square on the right.
 - The top-left close box returns to Finder. Reopening a student app resumes your work. The arcade reopens to the directory, where selecting a game resumes it. To switch directly, use the application menu by the clock.
-- Try the Control Strip at the bottom left to change desktop color, toggle sound, show the date, check the printer or open Finder Help.
+- Click the monitor on the Control Strip to cycle through Lagoon, Graphite, Violet and the matching picture. The picture stays selected on reload. Pick a different case or use **Special → Match iMac Color** in Finder to restore automatic matching.
+- The rest of the Control Strip lets you toggle sound, show the date, check the printer or open Finder Help.
 - The speaker beside the clock mutes the whole lab, including the power sounds and the quiet clicks when you open and close windows.
 - Choose **Shut Down** from the Apple or Special menu to pull back from Finder and watch the picture shrink to a glowing line, then a dot. **Restart** stays inside the Mac. Your work stays in memory.
 - **Aquarium** starts the screen saver. It also appears after a minute on an idle desktop. Click or tap anywhere to wake the Mac. Moving the pointer leaves the aquarium running. Reduced motion skips the [power-on zoom](docs/research.md#entering-the-mac) and the shutdown animation, shortens startup and disables the idle screen saver.
