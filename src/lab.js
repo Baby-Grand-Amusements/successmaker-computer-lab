@@ -365,7 +365,6 @@ document.addEventListener('keydown',e=>{
   if(view==='login')start();else if(view==='chooser')go();else if(view==='room'||view==='quick')choose();
  }
 });
-layout();
 function route(){
  station.wake();
  closeMenu();
@@ -383,6 +382,10 @@ function route(){
   openApp();
  }else closeWindow();
 }
-route();
+// Keep Finder offscreen while the inline script downloads. Reveal and focus
+// the initial screen in one synchronous pass, before the browser can paint.
+document.body.hidden=false;
+layout();
 if(!location.hash&&!reduced())station.boot();
+else route();
 window.addEventListener('hashchange',route);
