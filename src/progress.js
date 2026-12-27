@@ -1,4 +1,4 @@
-// Only these four marks can persist. No names, scores, keystrokes or artwork.
+// Four classroom-wide check marks, independent of the three fictional score books.
 const markKey='maplegrove.labday.v1';
 const labMarks=['lesson','reader','typing','paint'];
 function readLabProgress(){
@@ -16,3 +16,46 @@ function writeLabProgress(keys){
  }catch{return false}
 }
 function labEarn(key){labDay.earn(key)}
+
+// Only fixed lesson/quiz IDs and aggregate integers cross the storage boundary.
+// A blocked or full store leaves the same profile controls working in memory.
+const scoreBooks=(()=>{
+ const cache=new Map(),temporary=new Set();
+ const keyFor=(app,id)=>'maplegrove.'+app+'.v1.'+id;
+ const columns={reader:['count','last','best'],lessons:['count','last','outOf','best','total','possible']};
+ function get(app,id){
+  const key=keyFor(app,id);
+  if(cache.has(key))return cache.get(key);
+  const result={},fields=columns[app];
+  try{
+   const data=JSON.parse(localStorage.getItem(key)||'{}');
+   const ids=app==='reader'?library.map(b=>b.id):labels.map((_,i)=>i);
+   ids.forEach((code,i)=>{
+    const row=data?.[code];
+    if(!Array.isArray(row)||row.length!==fields.length||!row.every(v=>Number.isSafeInteger(v)&&v>=0)||!row[0])return;
+    const r=Object.fromEntries(fields.map((field,j)=>[field,row[j]]));
+    if(app==='reader'?(r.last>r.best||r.best>5):(!r.outOf||r.last>r.outOf||r.best>100||!r.possible||r.total>r.possible))return;
+    result[i]=r;
+   });
+  }catch{temporary.add(key)}
+  cache.set(key,result);
+  return result;
+ }
+ function save(app,id,record){
+  const key=keyFor(app,id),data={};
+  cache.set(key,record);
+  for(const [index,r] of Object.entries(record)){
+   const code=app==='reader'?library[index].id:index;
+   data[code]=columns[app].map(field=>r[field]);
+  }
+  try{
+   if(Object.keys(data).length)localStorage.setItem(key,JSON.stringify(data));
+   else localStorage.removeItem(key);
+   temporary.delete(key);
+  }catch{temporary.add(key)}
+ }
+ function status(app,id){
+  return temporary.has(keyFor(app,id))?'Changes last for this visit only.':'Scores saved in this browser.';
+ }
+ return {get,save,status};
+})();

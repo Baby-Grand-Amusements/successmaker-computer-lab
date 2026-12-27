@@ -27,7 +27,7 @@ async function play(p,old,engine){
  const start=async n=>{await act('course'+n);await click('.traffic .go')};
  await p.locator('#shortcut').dblclick();
  await key('Enter');await act('room');await click('.hot[data-do=choose]');await assertScene('chooser');
- assert.equal(await p.locator('.list button').count(),8);
+ assert.equal(await p.locator('.list button').count(),10);
  await key('ArrowUp');assert.equal(await p.evaluate(()=>selection),2);
  await key('ArrowDown');await key('Enter');await assertScene('game');
  await act('help');await ok();
@@ -85,19 +85,32 @@ async function play(p,old,engine){
  await act('stop');await ok();await start(2);
  for(const v of ['25','36','42']){for(const n of v)await key(n);await key('Enter');await act('next')}
  await act('again');assert.notEqual(await p.evaluate(()=>math===firstMath),true);await key('Escape');await ok();
+ await start(8);
+ for(let round=0;round<5;round++){
+  await wait();
+  await g('match'+await p.evaluate(()=>game.answer));
+ }
+ await win(8);await start(9);
+ for(let round=0;round<4;round++){
+  await wait();
+  let due=await p.evaluate(()=>game.target);
+  for(const [i,v] of [25,10,5,1].entries())while(due>=v){await g('coin'+i);due-=v}
+  await g('check');
+ }
+ await win(9);
  await start(1);
  await act('landscape');await act('stamp12');await click('.skybox');await act('stamp11');await click('.skybox');await act('undo');
  assert.equal(await p.evaluate(()=>painting[0][0]),12);
- await act('complete');await click('.result [data-do=album]');assert.equal(await p.locator('.full').count(),8);
+ await act('complete');await click('.result [data-do=album]');assert.equal(await p.locator('.full').count(),10);
  await act('certificate');await assertScene('certificate');
  await act('printAward');
  assert.match(await p.locator('#labPrinter .labSheet').innerText(),/Certificate of Achievement/);
  await click('#labPrinter .primary');
 
- await act('fromCertificate');await act('report');assert.equal(await p.locator('tbody tr').count(),8);await ok();
+ await act('fromCertificate');await act('report');assert.equal(await p.locator('tbody tr').count(),10);await ok();
  await act('medal7');await click('.traffic .go');await key('Escape');await ok();await click('.traffic .stop');
  await click('.hot[data-do=logout]');await ok();await assertScene('login');
- assert.deepEqual(await p.evaluate(()=>[Object.keys(log).length,painting.length,{...localStorage},sessionStorage.length]),[0,0,{'maplegrove.labday.v1':'lesson'},0]);
+ assert.deepEqual(await p.evaluate(()=>[Object.keys(log).length,painting.length,Object.keys(localStorage).sort(),sessionStorage.length]),[0,0,['maplegrove.labday.v1','maplegrove.lessons.v1.0'],0]);
  await p.setViewportSize({width:375,height:812});await act('switchScreen');await key('Enter');await act('quick');await act('choose');
  for(let i=3;i<=7;i++){
   await start(i);

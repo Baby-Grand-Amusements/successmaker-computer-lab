@@ -6,7 +6,7 @@ A [December 2004 elementary school report, page 2](https://www.cmu.edu/tcinc/rep
 
 The **1.6 Login** option changes the entrance artwork. A [2009 staff walkthrough, step 2](https://ahaxhiu-605.blogspot.com/2009/09/step-1-turn-your-computer-on-and-double.html) shows the blue variant. Both entrances lead to the same student activities here.
 
-The first three lesson titles come from the 2004 selector. The activities inside them, the five extra games and the sticker book were made for this tribute. No historical courseware is distributed here.
+The first three lesson titles come from the 2004 selector. The activities inside them, the seven extra games and the sticker book were made for this tribute. No historical courseware is distributed here.
 
 ## What a school could buy
 
@@ -29,7 +29,7 @@ The [Pearson school proposal, page 4](https://agenda.brevardschools.org/publishi
 
 [Macintosh Repository’s Accelerated Reader 6.1 gallery](https://www.macintoshrepository.org/47521-accelerated-reader-6-1-windows-mac-) catalogs the release as 2001 for Windows and Mac. Its screenshots were taken under emulation. The roster, black heading strip, blue student menu, pencil symbols, quiz table and yellow multiple-choice screen informed this version.
 
-The original screenshots show password prompts. This demo skips them. Its built-in story reader, books, student names, quiz IDs, difficulty levels, points and feedback were created for this project. No publisher software, downloaded course content or original quiz questions are included.
+The original screenshots show password prompts. This demo skips them. The original five readings and local retellings use illustrative quiz IDs, levels and points. The print-book shelf uses historical catalog data as described below. All quiz questions were written for this project. No publisher software or courseware is included.
 
 [![The project's two student applications](classroom.png)](https://dills122.github.io/successmaker-computer-lab/#reader)
 
@@ -60,3 +60,30 @@ The [2004 directory](https://www.webdesignmuseum.org/gallery/cool-math-games-in-
 [![An original school fundraiser inside the classroom Mac](lemonade.png)](https://dills122.github.io/successmaker-computer-lab/#lemonade)
 
 Our schoolyard, visitors, fundraiser, sales model and change-making challenge are original. Four days of school events supply eight chances to adjust the mix. Customers comment as they pass, and the account book breaks down each session. No Flash player, embedded site, or publisher files are needed.
+
+## Student records and review
+
+[The 2004 Nevada catalog, SuccessMaker entry](https://www.leg.state.nv.us/Division/Fiscal/LeBeape/2004report/3d-MULTI-SUBJECT.html) describes ongoing assessment, identifying difficult skills and using Results Manager to follow individual students. The [January 2004 Cherokee County training deck](https://www.slideserve.com/dafydd/successmaker-enterprise) covers vocabulary and word meaning on slides 10 and 15–16, individualized review on slide 26, and last-session, cumulative and course reports on slide 33.
+
+The lab interprets those concepts with three fictional students and a local printable report. Last counts each completed activity as one run. Reading and math use first-try answers. Games divide successes by total turns, including retries. Overall combines the successful and attempted items from every completed run in that course. Story Painter records a finished picture. Suggested review prioritizes the lowest recent percentage below 80%. Word Tide and Market Math switch sets at 80%. These games, sample thresholds, report design and formulas are original choices. The demo makes no estimate of a child's grade level.
+
+## Which books were on the shelf?
+
+[Heritage Elementary’s Reading Practice Quiz List Report](https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/2407/Hvs/51e95e68-f4d9-4af2-b825-adf6fa03e171/Heritage_AR_list_by_author.pdf?disposition=inline) is dated May 4, 2004. It identifies the quiz numbers, levels and points shown for the ten print titles. This list represents one school's holdings. It postdates the simulated January desktop by a few months.
+
+[Renaissance Learning’s first national What Kids Are Reading report](https://gl.bonita.k12.ca.us/documents/Reading%20Materials/ReadingHabits2007.pdf) uses 2007 reading records. Its third-grade overall list covers 449,857 students. These are ten selections from the top twenty that were also in the earlier school catalog. A national 2004 popularity order could not be verified. Where levels differ between the two records the screen follows the 2004 listing.
+
+| 2007 grade 3 rank | Title | 2004 quiz ID | Book level | Points |
+| ---: | --- | ---: | ---: | ---: |
+| 1 | Charlotte's Web | 19 | 4.5 | 5.0 |
+| 2 | Cloudy With a Chance of Meatballs | 5463 | 3.6 | 0.5 |
+| 3 | Officer Buckle and Gloria | 928 | 3.4 | 0.5 |
+| 5 | Dogzilla | 11645 | 4.2 | 0.5 |
+| 6 | Where the Wild Things Are | 5499 | 2.9 | 0.5 |
+| 7 | Miss Nelson Is Missing! | 5234 | 2.6 | 0.5 |
+| 10 | The Polar Express | 5240 | 3.1 | 0.5 |
+| 13 | Stone Fox | 293 | 3.5 | 1.0 |
+| 16 | Because of Winn-Dixie | 1325 | 6.0 | 5.0 |
+| 20 | Freckle Juice | 262 | 2.0 | 0.5 |
+
+The print shelf has reading prompts and five original questions per book. No text or artwork from the print books appears in the app. The on-screen fables retell two stories found in [The Æsop for Children](https://www.gutenberg.org/files/19994/19994-h/19994-h.htm). The five-question length, replays and best-score rule are demo choices.

@@ -11,12 +11,13 @@
 .desktop #paintShortcut{grid-area:4/1}
 .desktop #writerShortcut{grid-area:5/1}
 .desktop #dayShortcut{grid-area:3/3}
-.desktop #savedReport{grid-area:4/3}
+.desktop #popShortcut{grid-area:4/3}
+.desktop #savedReport{grid-area:1/2;justify-self:end}
 .desktop [data-do=trash]{grid-area:5/3;align-self:end}
 .desktop svg,.listing svg{width:43px;height:43px;filter:drop-shadow(1px 1px 0 #13103855)}
 .desktop span,.listing .item span{padding:1px 4px 2px;border-radius:2px}
 .desktop span{background:#e8e8eb}
-.desktop :is(#shortcut,#arShortcut,#arcShortcut,#paintShortcut,#writerShortcut,#dayShortcut) span{font-style:italic}
+.desktop :is(#shortcut,#arShortcut,#arcShortcut,#paintShortcut,#writerShortcut,#dayShortcut,#popShortcut) span{font-style:italic}
 :is(.desktop,.listing) button[aria-pressed=true] span{background:#20196a;color:white}
 :is(.desktop,.listing) button[aria-pressed=true] svg{filter:brightness(.58) saturate(1.35) drop-shadow(1px 1px #18132c)}
 :is(.desktop,.listing) button:focus-visible span{outline:1px dotted #070532;outline-offset:1px}
@@ -39,6 +40,7 @@ body[data-color=Graphite] .wallpaper{filter:grayscale(1) brightness(.88)}
 .upFolder{font-size:12px;background:#dedede;border:1px solid #444;box-shadow:inset 1px 1px #fff,inset -1px -1px #999;padding:1px 6px}
 .upFolder:active{background:#281f7b;color:white}
 .listing{height:min(218px,100dvh - 140px);background:white;overflow:auto;display:grid;padding:18px 4px;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));align-content:start;justify-items:center;row-gap:21px;box-shadow:inset 1px 1px #777,1px 1px #fff;border:1px solid #0a0a0a}
+.window:not(.zoom) #finderWindow:not(.asList) .listing:has(.item:nth-child(9)){height:min(312px,100dvh - 140px)}
 .zoom .listing{height:min(515px,100dvh - 120px)}
 .listing .item{width:116px}
 .listing .item small{display:none}
@@ -75,8 +77,8 @@ body:has(#window:not([hidden]):not([data-app=finder]):not(.rolled)) #controlStri
  .system button[data-menu=special]{display:none}
 }
 @media(max-height:510px){
- .desktop{grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,1fr);align-items:center;bottom:42px}
- .desktop #shortcut,.desktop #arShortcut,.desktop #arcShortcut,.desktop #paintShortcut,.desktop #writerShortcut,.desktop #dayShortcut,.desktop #savedReport,.desktop [data-do]{grid-area:auto;align-self:center}
+ .desktop{grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(2,1fr);align-items:center;bottom:42px}
+ .desktop #shortcut,.desktop #arShortcut,.desktop #arcShortcut,.desktop #paintShortcut,.desktop #writerShortcut,.desktop #dayShortcut,.desktop #savedReport,.desktop #popShortcut,.desktop [data-do]{grid-area:auto;place-self:center}
 }
 @media(max-height:425px){
  #bar h1{font-size:11px}
@@ -88,7 +90,7 @@ body:has(#window:not([hidden]):not([data-app=finder]):not(.rolled)) #controlStri
 @media(max-width:740px) and (min-height:calc(75vw + 305px)){
  body:has(#window:not([hidden]):not(.rolled)) .desktop{display:flex;justify-content:space-evenly;inset:calc(var(--bar) + 8px) 0 auto}
  body:has(#window:not([hidden]):not(.rolled)) .desktop button:not(:is(#shortcut,#arShortcut,#arcShortcut)){display:none}
- body:has(#window:is([data-app=paint],[data-app=writer],[data-app=day]):not(.rolled)) .desktop{display:none}
+ body:has(#window:is([data-app=paint],[data-app=writer],[data-app=day],[data-app=orbit]):not(.rolled)) .desktop{display:none}
 }
 @media(max-width:460px) and (max-height:510px){
  .desktop{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);bottom:4px}

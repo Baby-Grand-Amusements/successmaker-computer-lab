@@ -2,10 +2,10 @@
   "name": "successmaker-computer-lab",
   "version": "1.0.0",
   "private": true,
-  "description": "A simulated 2004 Mac classroom with Lab Day, Paint, SimpleText, reading, math and seven arcade games",
+  "description": "A simulated 2004 Mac classroom with Lab Day, Paint, SimpleText, reading, math seven arcade games and Orbit Pop",
   "scripts": {
     "build": "node scripts/build.cjs",
-    "test": "node tests/browser.cjs chromium && node tests/reader.cjs chromium && node tests/arcade.cjs chromium && node tests/lemon.cjs chromium && node tests/desktop.cjs chromium && node tests/station.cjs chromium && node tests/day.cjs chromium && node tests/paint.cjs chromium && node tests/writer.cjs chromium",
+    "test": "node tests/browser.cjs chromium && node tests/reader.cjs chromium && node tests/arcade.cjs chromium && node tests/lemon.cjs chromium && node tests/desktop.cjs chromium && node tests/station.cjs chromium && node tests/day.cjs chromium && node tests/paint.cjs chromium && node tests/writer.cjs chromium && node tests/records.cjs chromium && node tests/orbit.cjs chromium",
     "check": "npm run build && npm test"
   },
   "engines": { "node": ">=22" },
