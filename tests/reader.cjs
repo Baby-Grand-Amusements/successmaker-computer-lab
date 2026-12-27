@@ -153,6 +153,15 @@ async function run(page, file, engine) {
   await ar('kind2');
   await ar('read');
   await screen('book');
+  // Reader has the widest menu labels. Keep Sound and the app menu in reach.
+  await page.setViewportSize({width:320,height:640});
+  for(const item of ['date','time']){
+    await click('#clock');
+    await click('#menu [data-do='+item+']');
+    assert(await page.locator('.volume').isVisible());
+    assert(await page.locator('#clock').evaluate(el=>el.scrollWidth<=el.clientWidth));
+    assert(await page.locator('#appmenu').evaluate(el=>el.getBoundingClientRect().right<=320));
+  }
   assert.deepEqual(network,[]);
   assert.equal(await page.locator('input,form,textarea').count(),0);
   console.log(engine,'passed all five quizzes, repeat scoring, app switching, tools, drawing, session isolation and mobile navigation');

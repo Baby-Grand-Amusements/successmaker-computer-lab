@@ -99,9 +99,14 @@ body:has(#window:not([hidden]):not([data-app=finder]):not(.rolled)) #controlStri
  #controlStrip{display:none}
 }
 @media(max-width:380px){
+ .system,.sysright{min-width:0}
  #appmenu{padding-inline:4px}
  .system button{padding-inline:4px}
  #clock{max-width:80px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:345px){
+ .system{font-size:12px}
+ .system nav button{padding-inline:3px}
 }
 @media(max-height:610px) and (min-height:511px){
  .desktop{grid-template-rows:repeat(4,17.5%) 1fr}
