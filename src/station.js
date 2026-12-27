@@ -167,7 +167,7 @@ const station=(()=>{
   }
  }
  function restoreDisplay(){
-  if(display.parentNode===mac)frame.before(display);
+  if(display.parentNode===mac){frame.before(display);restoreIcons()}
  }
  function off(){
   restoreDisplay();

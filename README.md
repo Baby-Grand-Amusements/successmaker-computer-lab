@@ -27,12 +27,13 @@ The four Lab Day check marks are shared by the fictional students. **Reset Day**
 
 The lab opens with the Mac powered off. Choose a swatch below the Mac to try one of [13 original iMac G3 finishes](docs/research.md#imac-colors). The year under the swatches is when Apple introduced that finish. Grape is the default. Each finish comes with a [matching desktop picture](docs/research.md#desktop-pictures). Try Grape for floating pearls or Flower Power for a full screen of daisies.
 
-The lab remembers the case, desktop picture, sound, date or time display, Control Strip and Finder folder view in this browser. Muting the speaker also silences the next startup. Reloading clears open windows and unsaved work.
+The lab remembers the case, desktop picture, icon positions, sound, date or time display, Control Strip and Finder folder view in this browser. Muting the speaker also silences the next startup. Reloading clears open windows and unsaved work.
 
 Press Tab from the power button and use the arrow keys to change colors. Escape returns focus to the power button. Click or tap the gold **Power On** button, or press Return or Space, to hear the startup chime and boot into Finder. The Welcome panel lights up inside the glass and expands to fill your screen. **Skip Startup** takes you straight to the desktop. [Go straight to Finder](https://dills122.github.io/successmaker-computer-lab/#desktop) or use an app link to bypass startup. The simulator uses one foreground window at a time.
 
 - Click an icon once to select it. Double-click, double-tap or press Return to open it. Click the desktop to deselect.
-- Drag icons to arrange the desktop. Use **Edit → Undo Move** or **Special → Clean Up Desktop** to restore them.
+- Drag an icon to an empty spot. Finder remembers its position the next time you boot up in this browser. Small screens use a compact grid and keep your saved layout for when you return to a larger screen.
+- **Edit → Undo Move** reverses your last drag. **Special → Clean Up Desktop** resets the saved positions and leaves other preferences alone.
 - Open **Macintosh HD → Classroom** and choose **View → as List** to see the contents in rows.
 - Drag the title bar to move a window. Double-click the title bar to roll it up or down. Zoom and restore with the square on the right.
 - The top-left close box returns to Finder. Reopening a student app resumes your work. The arcade reopens to the directory, where selecting a game resumes it. To switch directly, use the application menu by the clock.

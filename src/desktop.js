@@ -76,7 +76,7 @@ function layout(){
  if(showDate)time();
  document.body.classList.toggle('compact',innerWidth<=690&&innerHeight>=innerWidth);
  place(offsetX,offsetY);closeMenu();
- if(lastMove||desktop.querySelector('[style]'))cleanDesktop();
+ restoreIcons();
 }
 window.addEventListener('resize',layout);
 let menuSource=null;
