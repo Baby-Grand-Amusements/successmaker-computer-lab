@@ -10,6 +10,26 @@ function saveCaseColor(name){
  }catch{} // The selected case still lasts for this visit.
 }
 
+// Only fixed desktop choices are remembered. The Mac always starts powered off.
+const desktopKey='maplegrove.desktop.v1';
+const pictures=['Match','Lagoon','Graphite','Violet'];
+function readDesktop(){
+ let saved;
+ try{saved=JSON.parse(localStorage.getItem(desktopKey))}catch{}
+ return {
+  picture:pictures.includes(saved?.picture)?saved.picture:'Match',
+  sound:saved?.sound!==false,showDate:saved?.showDate===true,
+  folded:saved?.folded===true,listView:saved?.listView===true
+ };
+}
+let {picture,sound,showDate,folded,listView}=readDesktop();
+function saveDesktop(){
+ try{
+  if(picture==='Match'&&sound&&!showDate&&!folded&&!listView)localStorage.removeItem(desktopKey);
+  else localStorage.setItem(desktopKey,JSON.stringify({picture,sound,showDate,folded,listView}));
+ }catch{} // Keep using the current choices if storage is blocked or full.
+}
+
 // Four classroom-wide check marks, independent of the three fictional score books.
 const markKey='maplegrove.labday.v1';
 const labMarks=['lesson','reader','typing','paint'];

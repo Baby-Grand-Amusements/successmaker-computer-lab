@@ -1,0 +1,260 @@
+<svg class="casePaper" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 768" preserveAspectRatio="xMidYMid slice">
+ <defs>
+  <!-- Original desktop pictures, composed for a 4:3 CRT. The outer edges can crop. -->
+  <path id="paperScreen" d="M0 0h1024v768H0z"/>
+  <radialGradient id="paperBloom">
+   <stop stop-color="white" stop-opacity=".84"/><stop offset=".43" stop-color="white" stop-opacity=".32"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="paperMist">
+   <stop stop-color="var(--resin)" stop-opacity=".94"/><stop offset="1" stop-color="var(--resin)" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="paperMetal" cx=".48" cy=".18" r=".77">
+   <stop stop-color="var(--deep)"/><stop offset=".46" stop-color="var(--resin)"/><stop offset=".83" stop-color="var(--deep)"/><stop offset="1" stop-color="var(--shade)"/>
+  </radialGradient>
+  <radialGradient id="paperFlash" cx=".69" cy=".75" r=".85">
+   <stop stop-color="white" stop-opacity=".9"/><stop offset=".46" stop-color="white" stop-opacity=".12"/><stop offset="1" stop-color="white" stop-opacity=".32"/>
+  </radialGradient>
+  <g id="paperPearl">
+   <circle r="30" fill="url(#paperMist)" opacity=".73"/>
+   <circle r="13" fill="url(#paperMetal)"/>
+   <circle r="13" fill="url(#paperFlash)" opacity=".49"/>
+   <ellipse rx="6" ry="3.2" cy="-7" fill="white" opacity=".76" transform="rotate(-32)"/>
+   <circle cx="11" cy="2" r="7" fill="url(#paperBloom)"/>
+   <circle cx="-11" cy="1" r="5" fill="url(#paperBloom)"/>
+   <circle cx="10" cy="3" r="1.6" fill="white"/>
+  </g>
+  <g id="paperSpray">
+   <use href="#paperPearl" transform="translate(-98 52) scale(.38)"/>
+   <use href="#paperPearl" transform="translate(-52 22) scale(.24)"/>
+   <use href="#paperPearl" transform="translate(-28 11) scale(.62)"/>
+   <use href="#paperPearl" transform="translate(-13 -16) scale(.18)"/>
+   <use href="#paperPearl" transform="translate(36 -33) scale(.33)"/>
+   <use href="#paperPearl" transform="translate(57 -70) scale(.49)"/>
+   <use href="#paperPearl" transform="translate(122 -126) scale(.19)"/>
+   <use href="#paperPearl" transform="translate(153 -140) scale(.28)"/>
+  </g>
+
+  <!-- Blueberry and Bondi Blue -->
+  <radialGradient id="paperSea" cx=".66" cy=".23" r=".85">
+   <stop stop-color="#91e6e2"/><stop offset=".38" stop-color="#28aebe"/><stop offset=".78" stop-color="#085483"/><stop offset="1" stop-color="#07427a"/>
+  </radialGradient>
+  <g id="paperOxygen">
+   <use href="#paperScreen" fill="url(#paperSea)"/>
+   <ellipse cx="42" cy="646" rx="545" ry="364" fill="url(#paperMist)"/>
+   <ellipse cx="78" cy="240" rx="580" ry="270" fill="url(#paperBloom)" opacity=".45"/>
+   <ellipse cx="845" cy="480" rx="85" ry="89" fill="url(#paperBloom)" opacity=".34"/>
+   <use href="#paperSpray" transform="translate(138 376) rotate(61) scale(1.55)"/>
+   <use href="#paperSpray" transform="translate(426 373) rotate(-17) scale(1.15)"/>
+   <use href="#paperSpray" transform="translate(625 290) rotate(66) scale(1.4)"/>
+   <use href="#paperSpray" transform="translate(699 508) rotate(90) scale(1.28)"/>
+   <use href="#paperSpray" transform="translate(529 518) rotate(-9) scale(.75)"/>
+   <use href="#paperSpray" transform="translate(934 318) rotate(136) scale(.84)"/>
+   <use href="#paperPearl" transform="translate(372 448) scale(1.02)"/>
+   <use href="#paperPearl" transform="translate(581 213) scale(.71)"/>
+   <use href="#paperPearl" transform="translate(622 518) scale(.9)"/>
+  </g>
+  <linearGradient id="paperEdge" x2=".22" y2="1">
+   <stop stop-color="white" stop-opacity=".8"/><stop offset=".15" stop-color="white" stop-opacity=".3"/><stop offset=".45" stop-color="var(--resin)" stop-opacity=".23"/>
+   <stop offset=".8" stop-color="var(--deep)" stop-opacity=".55"/><stop offset="1" stop-color="var(--shade)" stop-opacity=".49"/>
+  </linearGradient>
+  <g id="paperSurf">
+   <use href="#paperScreen" fill="url(#paperSea)"/>
+   <use href="#paperScreen" fill="var(--deep)" opacity=".6"/>
+   <ellipse cx="124" cy="278" rx="854" ry="536" fill="url(#paperMist)"/>
+   <path d="M-5 153Q140 421 581 265T1030 52V379C561 279 392 728-5 288Z" fill="url(#paperEdge)" opacity=".59"/>
+   <path d="M-5 189C320 795 687 -4 1029 352V795H-5Z" fill="url(#paperEdge)"/>
+   <path d="M-5 276C380 765 621 126 1030 456V562C706 285 214 993-5 276" fill="url(#paperEdge)" opacity=".76"/>
+   <use href="#paperSpray" transform="translate(452 390) scale(1.74)"/>
+   <use href="#paperSpray" transform="translate(637 305) scale(1.06)"/>
+  </g>
+
+  <!-- Grape and Lime -->
+  <radialGradient id="paperVine" cx=".4" cy=".58" r=".72">
+   <stop stop-color="#d585fa"/><stop offset=".35" stop-color="#9d4fd9"/><stop offset=".72" stop-color="#6e22a8"/><stop offset="1" stop-color="#46147d"/>
+  </radialGradient>
+  <g id="paperOrbit">
+   <use href="#paperScreen" fill="url(#paperVine)"/>
+   <ellipse fill="url(#paperMist)" cx="172" cy="40" rx="496" ry="525"/>
+   <ellipse fill="url(#paperMist)" cx="923" cy="792" rx="534" ry="480"/>
+   <ellipse fill="url(#paperBloom)" cx="346" cy="581" rx="289" ry="243" opacity=".45"/>
+   <use href="#paperPearl" transform="translate(174 566) scale(.43)"/>
+   <use href="#paperPearl" transform="translate(265 520) scale(.64)"/>
+   <use href="#paperPearl" transform="translate(360 462) scale(.83)"/>
+   <use href="#paperPearl" transform="translate(455 384) scale(1.48)"/>
+   <use href="#paperPearl" transform="translate(523 318) scale(.87)"/>
+   <use href="#paperPearl" transform="translate(564 249) scale(.55)"/>
+   <use href="#paperPearl" transform="translate(582 188) scale(.33)"/>
+   <use href="#paperPearl" transform="translate(316 192) scale(.49)"/>
+   <use href="#paperPearl" transform="translate(417 217) scale(.61)"/>
+   <use href="#paperPearl" transform="translate(644 300) scale(1.08)"/>
+   <use href="#paperPearl" transform="translate(750 367) scale(.66)"/>
+   <use href="#paperPearl" transform="translate(842 451) scale(.42)"/>
+   <use href="#paperPearl" transform="translate(899 542) scale(.24)"/>
+  </g>
+  <radialGradient id="paperMint" cx=".46" cy=".47" r=".71">
+   <stop stop-color="#a0ffc4"/><stop offset=".49" stop-color="#7ce838"/><stop offset="1" stop-color="#46a20c"/>
+  </radialGradient>
+  <g id="paperFireflies">
+   <use href="#paperScreen" fill="url(#paperMint)"/>
+   <ellipse fill="url(#paperMist)" cx="907" cy="516" rx="448" ry="241"/>
+   <use href="#paperPearl" transform="translate(215 154) scale(.43)"/>
+   <use href="#paperPearl" transform="translate(395 302) scale(.62)"/>
+   <use href="#paperPearl" transform="translate(487 434) scale(1.04)"/>
+   <use href="#paperPearl" transform="translate(555 496) scale(.75)"/>
+   <use href="#paperPearl" transform="translate(609 485) scale(.51)"/>
+   <use href="#paperPearl" transform="translate(658 393) scale(.74)"/>
+   <use href="#paperPearl" transform="translate(703 183) scale(.38)"/>
+   <use href="#paperPearl" transform="translate(427 528) scale(.39)"/>
+   <use href="#paperPearl" transform="translate(301 625) scale(.22)"/>
+  </g>
+
+  <!-- Strawberry and Tangerine -->
+  <radialGradient id="paperPunch" cx=".47" cy=".46" r=".73">
+   <stop stop-color="#ffe2fc"/><stop offset=".47" stop-color="#ff78a4"/><stop offset="1" stop-color="#b31254"/>
+  </radialGradient>
+  <radialGradient id="paperBubble" cx=".62" cy=".4" r=".58">
+   <stop stop-color="white" stop-opacity=".45"/><stop offset=".51" stop-color="#ff1943" stop-opacity=".38"/>
+   <stop offset=".75" stop-color="#c51059" stop-opacity=".62"/><stop offset=".87" stop-color="#e11c66" stop-opacity=".28"/><stop offset="1" stop-color="#ffb1e0" stop-opacity="0"/>
+  </radialGradient>
+  <g id="paperGlobe">
+   <circle r="123" fill="url(#paperBubble)"/>
+   <use href="#paperSpray" transform="scale(.31)"/>
+   <use href="#paperSpray" transform="rotate(114) scale(.37)"/>
+   <use href="#paperSpray" transform="rotate(212) scale(.24)"/>
+   <ellipse fill="url(#paperBloom)" cx="-38" cy="-60" rx="35" ry="14" transform="rotate(-21)" opacity=".58"/>
+  </g>
+  <g id="paperGlobes">
+   <use href="#paperScreen" fill="url(#paperPunch)"/>
+   <use href="#paperGlobe" transform="translate(188 346) scale(1.91)"/>
+   <use href="#paperGlobe" transform="translate(573 241) scale(1.26)"/>
+   <use href="#paperGlobe" transform="translate(834 486) scale(1.54)"/>
+   <use href="#paperGlobe" transform="translate(404 630) scale(.89)"/>
+   <use href="#paperGlobe" transform="translate(757 59) scale(.74)"/>
+   <use href="#paperSpray" transform="translate(362 498) rotate(-7) scale(1.14)"/>
+   <use href="#paperSpray" transform="translate(523 504) rotate(106) scale(1.37)"/>
+   <use href="#paperSpray" transform="translate(695 392) rotate(89) scale(.88)"/>
+  </g>
+  <radialGradient id="paperAmber" cx=".36" cy=".46" r=".75">
+   <stop stop-color="#ffcb5d"/><stop offset=".55" stop-color="#f49319"/><stop offset="1" stop-color="#c94f04"/>
+  </radialGradient>
+  <g id="paperCapsules">
+   <ellipse rx="46" ry="20" fill="url(#paperMetal)"/>
+   <ellipse rx="22" ry="6" cx="-9" cy="-11" fill="url(#paperBloom)"/>
+   <use href="#paperPearl" transform="translate(21 0) scale(1.52)"/>
+   <use href="#paperPearl" transform="translate(-24 0) scale(1.53)"/>
+  </g>
+  <g id="paperBundle">
+   <use href="#paperCapsules" transform="translate(0 -100) scale(.95 .6)"/>
+   <use href="#paperCapsules" transform="translate(-41 -73) rotate(21) scale(1.18 .82)"/>
+   <use href="#paperCapsules" transform="translate(47 -74) rotate(-24) scale(1.1 .86)"/>
+   <use href="#paperCapsules" transform="translate(0 -39) rotate(-8) scale(1.72 .92)"/>
+   <use href="#paperCapsules" transform="translate(-57 0) rotate(8) scale(1.3 1.09)"/>
+   <use href="#paperCapsules" transform="translate(60 0) rotate(-7) scale(1.23 1.12)"/>
+   <use href="#paperCapsules" transform="translate(0 41) rotate(11) scale(1.75 .97)"/>
+   <use href="#paperCapsules" transform="translate(-40 76) rotate(-18) scale(1.12 .81)"/>
+   <use href="#paperCapsules" transform="translate(46 74) rotate(24) scale(1.05 .8)"/>
+   <use href="#paperCapsules" transform="translate(0 104) scale(.87 .57)"/>
+  </g>
+  <g id="paperMolecules">
+   <use href="#paperScreen" fill="url(#paperAmber)"/>
+   <g opacity=".67">
+    <use href="#paperBundle" transform="translate(413 434) rotate(-8) scale(1.41)"/>
+    <use href="#paperBundle" transform="translate(723 296) rotate(13) scale(.76)"/>
+    <use href="#paperBundle" transform="translate(207 135) rotate(9) scale(.85)"/>
+    <use href="#paperBundle" transform="translate(167 566) scale(.4)"/>
+    <use href="#paperBundle" transform="translate(778 686) rotate(-7) scale(1.58)"/>
+   </g>
+  </g>
+
+  <!-- Transparent folds for the later, quieter finishes -->
+  <radialGradient id="paperCrystal" cx=".51" cy=".64" r=".72">
+   <stop stop-color="white"/><stop offset=".32" stop-color="var(--resin)"/><stop offset=".8" stop-color="var(--deep)"/><stop offset="1" stop-color="var(--shade)"/>
+  </radialGradient>
+  <g id="paperGlass">
+   <use href="#paperScreen" fill="url(#paperCrystal)"/>
+   <ellipse fill="url(#paperBloom)" cx="102" cy="347" rx="512" ry="856" opacity=".64"/>
+   <path d="M260 -12C77 679 507 368 913 784H1034V-12Z" fill="url(#paperEdge)" opacity=".69"/>
+   <path d="M761 777C-215 387 717 139 1034 96V777Z" fill="url(#paperEdge)" opacity=".72"/>
+   <path d="M330 378C622 976 828 520 1034 709V778H94C101 547 160 219 330 378Z" fill="url(#paperEdge)"/>
+   <path d="M141 774C118 408 247 258 353 395S587 657 796 627C497 656 472 297 298 320Q90 326 108 774Z" fill="url(#paperEdge)" opacity=".84"/>
+   <path d="M589 -1Q633 217 997 779H1034V-1Z" fill="url(#paperEdge)"/>
+   <path d="M341 416Q459 604 626 623M640 167Q729 367 881 599" fill="none" stroke="white" stroke-width="1.4" opacity=".4"/>
+   <ellipse cx="392" cy="465" rx="120" ry="33" transform="rotate(36 392 465)" fill="url(#paperBloom)" opacity=".68"/>
+  </g>
+
+  <!-- The 2001 prints use soft highlights behind the desktop icons. -->
+  <radialGradient id="paperPool" cx=".52" cy=".47" r=".67">
+   <stop stop-color="#0a9dce"/><stop offset=".48" stop-color="#60cce5"/><stop offset="1" stop-color="#a8cfe1"/>
+  </radialGradient>
+  <radialGradient id="paperSpot">
+   <stop stop-color="white"/><stop offset=".61" stop-color="#f8fcff"/><stop offset=".83" stop-color="#e8ffff" stop-opacity=".78"/><stop offset="1" stop-color="#c8ffff" stop-opacity="0"/>
+  </radialGradient>
+  <g id="paperDots" fill="url(#paperSpot)">
+   <ellipse cx="0" rx="86" ry="54"/>
+   <ellipse cx="162" rx="77" ry="52"/>
+   <ellipse cx="337" rx="83" ry="54"/>
+   <ellipse cx="514" rx="75" ry="55"/>
+   <ellipse cx="695" rx="91" ry="56"/>
+   <ellipse cx="873" rx="85" ry="54"/>
+   <ellipse cx="1040" rx="78" ry="54"/>
+  </g>
+  <g id="paperSpots">
+   <use href="#paperScreen" fill="url(#paperPool)"/>
+   <g transform="rotate(-10 512 384) skewX(12) translate(-80 0)">
+    <use href="#paperDots" transform="translate(44 17) scale(1 .66)"/>
+    <use href="#paperDots" transform="translate(-42 96) scale(1 .77)"/>
+    <use href="#paperDots" transform="translate(46 188) scale(1 .91)"/>
+    <use href="#paperDots" transform="translate(-56 298) scale(1.04 1.1)"/>
+    <use href="#paperDots" transform="translate(-206 427) scale(1.14 1.24)"/>
+    <use href="#paperDots" transform="translate(-175 578) scale(1.32 1.53)"/>
+    <use href="#paperDots" transform="translate(-146 772) scale(1.54 1.87)"/>
+   </g>
+   <ellipse cx="321" cy="384" rx="498" ry="716" fill="url(#paperBloom)" opacity=".34"/>
+  </g>
+
+  <radialGradient id="paperSun" cx=".37" cy=".25" r=".9">
+   <stop stop-color="#ffddc0"/><stop offset=".37" stop-color="#efa3b9"/><stop offset=".68" stop-color="#a6dce4"/><stop offset="1" stop-color="#ffe8b0"/>
+  </radialGradient>
+  <path id="paperPetal" d="M0 1C-44-65-7-147 9-98Q24-54 0 1"/>
+  <g id="paperStar">
+   <use href="#paperPetal"/><use href="#paperPetal" transform="rotate(20)"/><use href="#paperPetal" transform="rotate(40)"/>
+   <use href="#paperPetal" transform="rotate(60)"/><use href="#paperPetal" transform="rotate(80)"/><use href="#paperPetal" transform="rotate(100)"/>
+  </g>
+  <g id="paperDaisy">
+   <use href="#paperStar"/><use href="#paperStar" transform="rotate(120)"/><use href="#paperStar" transform="rotate(240)"/>
+   <circle fill="#fffdf5" r="39"/><circle r="22" fill="currentColor"/>
+  </g>
+  <g id="paperFlowers">
+   <use href="#paperScreen" fill="url(#paperSun)"/>
+   <g opacity=".64" color="#de7a91">
+    <use href="#paperDaisy" transform="translate(138 203) scale(2.54)" fill="#328bc7"/>
+    <use href="#paperDaisy" transform="translate(142 656) scale(2.18)" fill="#ff9676"/>
+    <use href="#paperDaisy" transform="translate(446 54) scale(1.96)" fill="#fff7cd"/>
+    <use href="#paperDaisy" transform="translate(549 391) rotate(21) scale(2.34)" fill="#cd4585"/>
+    <use href="#paperDaisy" transform="translate(848 193) scale(2.61)" fill="#298eb2"/>
+    <use href="#paperDaisy" transform="translate(977 699) scale(2.41)" fill="#ffbf4c"/>
+   </g>
+   <g fill="#fffef6" color="#5689b8" opacity=".88">
+    <use href="#paperDaisy" transform="translate(277 255) scale(1.15)"/>
+    <use href="#paperDaisy" transform="translate(75 472) scale(1.08)"/>
+    <use href="#paperDaisy" transform="translate(696 291) scale(.9)"/>
+    <use href="#paperDaisy" transform="translate(810 493) scale(1.61)"/>
+    <use href="#paperDaisy" transform="translate(531 683) scale(1.25)"/>
+    <use href="#paperDaisy" transform="translate(988 263) scale(1.19)"/>
+    <use href="#paperDaisy" transform="translate(279 702) scale(.82)"/>
+   </g>
+   <g fill="#157cbd" color="#157cbd" opacity=".8">
+    <use href="#paperDaisy" transform="translate(174 332) scale(.52)"/>
+    <use href="#paperDaisy" transform="translate(354 461) scale(.91)"/>
+    <use href="#paperDaisy" transform="translate(302 125) scale(.56)"/>
+    <use href="#paperDaisy" transform="translate(726 187) scale(.45)"/>
+    <use href="#paperDaisy" transform="translate(679 561) scale(.71)"/>
+    <use href="#paperDaisy" transform="translate(916 389) scale(.54)"/>
+    <use href="#paperDaisy" transform="translate(772 759) scale(1.04)"/>
+   </g>
+   <use href="#paperDaisy" transform="translate(208 425) scale(.96)" fill="#ec4376" color="#ec4376" opacity=".78"/>
+   <use href="#paperScreen" fill="url(#paperBloom)" opacity=".36"/>
+  </g>
+ </defs>
+ <use id="casePicture" href="#paperOrbit"/>
+</svg>
