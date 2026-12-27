@@ -8,6 +8,17 @@ The **1.6 Login** option changes the entrance artwork. A [2009 staff walkthrough
 
 The first three lesson titles come from the 2004 selector. The activities inside them, the seven extra games and the sticker book were made for this tribute. No historical courseware is distributed here.
 
+## iMac colors
+
+The swatches bring together [eleven colors and two patterns](https://everymac.com/systems/apple/imac/faq/imac-g3-which-models-are-which-colors.html) sold across several generations. The year shown is the finish’s debut. The classroom date stays in 2004.
+
+- **1998** introduced [Bondi Blue](https://www.cs.auckland.ac.nz/historydisplays/ThirdFloor/IMacCaptions.pdf). The [original iMac had a CD tray](https://lowendmac.com/2005/which-imac-is-it-low-end-mac-guide-to-g3-imacs/), so that swatch also changes the drive.
+- **1999** brought [Blueberry, Grape, Strawberry, Tangerine and Lime](https://support.apple.com/en-am/112301). [Graphite](https://applemuseum.nl/news/imac-g3-colour-guide/) followed that October.
+- **2000** added [Indigo, Ruby, Sage and Snow](https://www.apple.com/newsroom/2000/07/19Apple-Introduces-New-iMacs-in-Stunning-New-Colors/).
+- **2001** added [Blue Dalmatian and Flower Power](https://www.apple.com/newsroom/2001/02/22Apple-Unveils-New-iMacs-With-CD-RW-Drives-iTunes-Software/).
+
+The colors, highlights and patterns are original approximations on the lab’s shared front-view illustration. The Mac’s desktop wallpaper is a separate setting.
+
 ## Entering the Mac
 
 The power-on transition is original to this simulator. [TidBITS described Finder’s ZoomRect in 1991](https://tidbits.com/1991/12/16/zoom-animation/). The [July 1992 HyperCard effects guide](https://savagetaylor.com/til/TA30660.html) lists zoom open, iris open and stretch from center. A [2002 review of Mac OS X Jaguar](https://arstechnica.com/gadgets/2002/09/macosx-10-2/) describes Finder’s move from outlines to scaling the window itself. Here, three outlines lead the eye from the curved glass to the full-size Welcome panel as the computer starts up.

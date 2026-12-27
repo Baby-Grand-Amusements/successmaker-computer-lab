@@ -35,6 +35,25 @@ async function run(page,file,engine){
  assert(await get('.desktop').evaluate(el=>el.inert));
  assert(await page.evaluate(()=>!context));
  await key('Escape');await mode('off');
+ // Choosing a finish only changes the hardware. The active swatch is the
+ // single tab stop in the group, even when switching quickly by keyboard.
+ const choice=page.getByRole('radio',{checked:true});
+ const color=()=>choice.getAttribute('aria-label');
+ assert.equal(await page.getByRole('radio').count(),13);
+ assert.equal(await color(),'Grape');
+ await key('Tab');
+ assert(await choice.evaluate(el=>document.activeElement===el));
+ await key('Home');assert.equal(await color(),'Bondi Blue');
+ assert(await get('#macTray').isVisible());
+ await key('ArrowLeft');assert.equal(await color(),'Flower Power');
+ assert(await get('#macSlot').isVisible());
+ assert.equal(await get('#caseLabel span').textContent(),'2001');
+ await key('Escape');assert(await get('#powerKey').evaluate(el=>document.activeElement===el));
+ await page.reload();await mode('off');
+ assert.equal(await color(),'Flower Power');
+ await page.getByRole('radio',{name:'Tangerine'}).click();
+ assert.equal(await color(),'Tangerine');
+ assert(await page.evaluate(()=>!context));
  // Count power cues separately from the rest of the desktop sounds.
  await page.evaluate(()=>{
   window.chimes=[];
@@ -49,8 +68,13 @@ async function run(page,file,engine){
  // The bitmap must be ready before the zoom, then released when we leave it.
  const bitmap=get('#macShell canvas');
  await bitmap.waitFor({state:'attached'});
+ // Sample the left edge of the cached case to catch a stale purple frame.
+ const edge=()=>bitmap.evaluate(c=>Array.from(c.getContext('2d').getImageData(c.width*60/800,c.height*180/700,1,1).data));
+ const savedEdge=await edge();
+ assert(savedEdge[0]>savedEdge[1]&&savedEdge[1]>savedEdge[2]);
  await click('#powerKey');await mode('boot');
  assert(await bitmap.isVisible());
+ assert(await get('#casePicker').isHidden());
  assert(await get('#bootCard').isVisible());
  assert(await get('.desktop').evaluate(el=>el.inert));
  assert.deepEqual(await page.evaluate(()=>chimes),[true]);
@@ -112,6 +136,8 @@ async function run(page,file,engine){
  assert.equal(await get('#powerKey').innerText(),'Power On');
  assert(await get('#powerKey').evaluate(el=>document.activeElement===el));
  assert.equal(await get('#macShell .desktop').count(),0);
+ assert.equal(await color(),'Tangerine');
+ assert.deepEqual(await edge(),savedEdge);
  await key('Escape');await mode('off');
  // An immediate press or a failed image decode still has the inline drawing.
  await bitmap.evaluate(el=>el.remove());
@@ -187,6 +213,9 @@ async function run(page,file,engine){
  await mode('off');
  assert(await page.evaluate(()=>!context));
  assert.equal(await bitmap.count(),0);
+ await page.getByRole('radio',{name:'Grape'}).click();
+ assert.equal(await color(),'Grape');
+ await get('#powerKey').focus();
  await key('Space');await mode('boot');
  assert(await get('#exterior').isHidden());
  await out();
