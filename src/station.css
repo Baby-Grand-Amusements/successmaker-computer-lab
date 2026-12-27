@@ -4,6 +4,8 @@
 #menu button{height:auto}
 #powerScreen{
  --case-width:min(100vw,110dvh,1020px);
+ /* The tube center is (400,275), 75 units above the center of the case. */
+ --offset:calc(var(--case-width) * .09375);
  --surround:radial-gradient(ellipse at 50% 43%,#3d3559,#1a172b 53%,#090912 94%);
  position:fixed;inset:0;z-index:12;display:grid;place-items:center;overflow:hidden;background:#030407;
 }
@@ -19,7 +21,7 @@
 #labMac{display:contents}
 #powerKey{position:absolute;bottom:14px;right:14px;background:#e5e5e5;border:1px solid #222;box-shadow:inset 1px 1px white,inset -1px -1px #858585;padding:5px 10px;font:13px var(--charcoal);border-radius:4px}
 #powerKey:active{background:#252363;color:white}
-#powerScreen[data-mode=off]{background:var(--surround)}
+#powerScreen:is([data-mode=off],[data-mode=shutdown]){background:var(--surround)}
 #exterior{display:none}
 #powerScreen[data-mode=off] #exterior{display:block;position:absolute;inset:0}
 #powerScreen[data-mode=off] #labMac{
@@ -49,15 +51,13 @@
  transform-origin:50% 39.285714%;
 }
 #macShell canvas,#crtLight,#crtBeam,#zoomRects{display:none}
-.entering #macShell canvas{display:block;width:100%;height:100%}
+:is(.entering,[data-mode=shutdown]) #macShell canvas{display:block;width:100%;height:100%}
 /* Keep the glass definitions available to <use> in the light layer. */
-.entering #macShell canvas+svg{position:absolute;width:0;height:0}
-/* The glass center is at (400,275), 75 units above the center of the case. */
+:is(.entering,[data-mode=shutdown]) #macShell canvas+svg{position:absolute;width:0;height:0}
 #powerScreen.entering{
  --move:1010ms cubic-bezier(.45,0,.31,1) 265ms both;
- --offset:calc(var(--case-width) * .09375);
 }
-.entering #exterior{
+:is(.entering,[data-mode=shutdown]) #exterior{
  display:grid;place-items:center;position:absolute;inset:0;pointer-events:none;
 }
 .entering #exterior::before{
@@ -74,18 +74,18 @@
 }
 .entering #powerKey,.entering #extensions{z-index:2;animation:fadeIn 160ms linear 1030ms both}
 .entering #powerKey{animation-delay:300ms}
-.entering #powerArrow{display:none}
-.entering #litSwitch{display:inline}
-.entering #crtLight{
+:is(.entering,[data-mode=shutdown]) #powerArrow{display:none}
+:is(.entering,[data-mode=shutdown]) #litSwitch{display:inline}
+:is(.entering,[data-mode=shutdown]) #crtLight{
  display:block;position:absolute;inset:0;transform-origin:inherit;
  animation:lightTube 220ms ease-out 65ms backwards;
 }
-.entering #crtBeam{
+:is(.entering,[data-mode=shutdown]) #crtBeam{
  display:block;position:absolute;left:18%;width:64%;top:39%;height:.57%;
  border-radius:50%;background:#eefaff;box-shadow:0 0 9px 3px #c0e4ff;
  animation:beam 280ms ease-out both;
 }
-.entering #zoomRects{
+:is(.entering,[data-mode=shutdown]) #zoomRects{
  display:block;position:absolute;left:23%;width:54%;top:19.285714%;height:40%;
  animation:zoomRect 465ms cubic-bezier(.37,0,.36,1) 205ms both;
 }
@@ -117,6 +117,65 @@
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes hideSurround{to{visibility:hidden}}
 @keyframes leaveCase{from{opacity:1}to{opacity:0}}
+/* Finder is a normal part of the page until it rides back inside the case. */
+#macDisplay{display:contents}
+[data-mode=shutdown] #powerKey{display:none}
+[data-mode=shutdown] #macShell{
+ animation:approachGlass var(--travel) cubic-bezier(.45,0,.31,1) reverse both;
+}
+/* Leave the expensive vector fallback hidden while the bitmap decodes. */
+[data-mode=shutdown] #macShell>svg{animation:showCase 0s 140ms backwards}
+@keyframes showCase{from{visibility:hidden}to{visibility:visible}}
+#macShell #macDisplay{
+ position:absolute;left:50%;top:39.285714%;width:100vw;height:100dvh;
+ --fit:680ms cubic-bezier(.61,0,.59,1) 330ms both;
+ display:grid;grid-template-rows:var(--bar) 1fr;place-items:center;overflow:hidden;
+ translate:-50% -50%;scale:calc(1 / var(--zoom));
+ animation:fitGlass var(--fit),collapsePicture 180ms cubic-bezier(.55,0,.8,.38) var(--travel) both;
+}
+/* Keep the textured wallpaper at a fixed resolution as Finder fits the tube. */
+#macShell .wallpaper{
+ width:100vw;height:100dvh;left:50%;top:50%;translate:-50% -50%;
+ animation:fillGlass var(--fit);
+}
+@keyframes fillGlass{
+ from{transform:scale(1)}
+ to{transform:scale(var(--fill-x),var(--fill-y))}
+}
+@keyframes fitGlass{
+ from{border-radius:0}
+ to{width:calc(100vw * var(--fill-x));height:calc(100dvh * var(--fill-y));border-radius:5% / 7%}
+}
+/* Move the Apple and the clock clear of the rounded top corners. */
+#macShell .system{animation:insetMenu var(--fit)}
+@keyframes insetMenu{to{padding-inline:4%}}
+#macShell :is(.desktop button,.system,#controlStrip){will-change:transform}
+[data-mode=shutdown] #crtLight{
+ animation:glassReflection 610ms ease-in-out 570ms both;
+}
+[data-mode=shutdown] #zoomRects{
+ animation:zoomRect 465ms cubic-bezier(.37,0,.36,1) 605ms reverse both;
+}
+[data-mode=shutdown] #zoomRects i{border-color:#e4ebff55}
+[data-mode=shutdown] #crtBeam{
+ animation:cutBeam 450ms linear var(--travel) both;
+}
+@keyframes glassReflection{
+ 0%,100%{opacity:0}
+ 42%,76%{opacity:.16}
+}
+@keyframes collapsePicture{
+ from{transform:scaleY(1);opacity:1}
+ 85%{opacity:.95}
+ to{transform:scaleY(.008);opacity:0}
+}
+@keyframes cutBeam{
+ 0%,23%{opacity:0;transform:scale(1,4)}
+ 40%{opacity:1;transform:scale(1,1)}
+ 53%{opacity:1;transform:scale(.91,.72)}
+ 76%{opacity:1;transform:scale(.018,1.45)}
+ 100%{opacity:0;transform:scale(.002,.1)}
+}
 #fishTank{position:absolute;width:100%;height:100%;image-rendering:pixelated}
 #powerScreen[data-mode=saver] #powerKey{inset:0;width:100%;height:100%;background:transparent;border:0;box-shadow:none;cursor:none;color:transparent;outline:none}
 #powerScreen[data-mode=feed] #fishTank{cursor:crosshair;touch-action:none}

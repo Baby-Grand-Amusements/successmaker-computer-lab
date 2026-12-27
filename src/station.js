@@ -51,7 +51,7 @@ function schoolMenu(app,key){
 
 const station=(()=>{
  const screen=$('#powerScreen'),key=$('#powerKey'),card=$('#bootCard'),row=$('#extensions'),tank=$('#fishTank');
- const mac=$('#macShell');
+ const mac=$('#macShell'),display=$('#macDisplay');
  const surfaces=[$('.system'),desktop,frame,$('#controlStrip')];
  let timer,mode='',returnTo,lastInput=Date.now(),stopTank;
  function cover(state,label){
@@ -66,7 +66,7 @@ const station=(()=>{
   key.textContent=label;
   key.focus({preventScroll:true});
  }
- // Cache the static case while the machine is off. Rasterizing the SVG at
+ // Cache the static case for each camera move. Rasterizing the SVG at
  // the final zoom scale on the first frame is expensive on wide displays.
  async function prepareCase(){
   const drawing=mac.querySelector('svg').cloneNode(true);
@@ -80,7 +80,7 @@ const station=(()=>{
   image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(drawing));
   try{
    await image.decode();
-   if(mode!=='off'||mac.querySelector('canvas'))return;
+   if(!['off','shutdown'].includes(mode)||mac.querySelector('canvas'))return;
    const layer=document.createElement('canvas');
    layer.width=width;layer.height=height;
    layer.getContext('2d').drawImage(image,0,0);
@@ -89,9 +89,13 @@ const station=(()=>{
    // The inline drawing also works for immediate presses or blocked images.
   }
  }
+ function restoreDisplay(){
+  if(display.parentNode===mac)frame.before(display);
+ }
  function off(){
+  restoreDisplay();
   cover('off','Power On');
-  if(!reduced())prepareCase();
+  if(!reduced()&&!mac.querySelector('canvas'))prepareCase();
  }
  function finishZoom(){
   screen.classList.remove('entering');
@@ -108,7 +112,8 @@ const station=(()=>{
  function wake(){
   if(!mode)return;
   // A browser with audio disabled must not defer the chime to a later click.
-  if(mode==='boot'&&context&&context.state!=='running')stopEffects();
+  if(mode==='shutdown'||(mode==='boot'&&context&&context.state!=='running'))stopEffects();
+  restoreDisplay();
   clearTimeout(timer);
   finishZoom();
   if(stopTank){stopTank();stopTank=null}
@@ -140,12 +145,31 @@ const station=(()=>{
   }
   step();
  }
+ function shutDown(){
+  if(reduced()){off();powerChime(false);return}
+  cover('shutdown','Shutting Down…');
+  live('Shutting down…');
+  const travel=1010;
+  // Mount Finder inside the glass at the inverse of the camera zoom.
+  // At the first frame both transforms cancel out for a full-size desktop.
+  const tubeWidth=mac.clientWidth*.65,tubeHeight=mac.clientWidth*.46;
+  const zoom=Math.max(screen.clientWidth/tubeWidth,screen.clientHeight/tubeHeight);
+  screen.style.setProperty('--zoom',zoom);
+  screen.style.setProperty('--travel',travel+'ms');
+  screen.style.setProperty('--fill-x',zoom*tubeWidth/screen.clientWidth);
+  screen.style.setProperty('--fill-y',zoom*tubeHeight/screen.clientHeight);
+  mac.insertBefore(display,$('#crtLight'));
+  prepareCase();
+  // Schedule the falling tone in the confirmation gesture for the CRT cutoff.
+  powerChime(false,travel/1000);
+  timer=setTimeout(off,travel+500);
+ }
  function power(restart){
   const verb=restart?'Restart':'Shut Down';
   ask(verb+' the lab Mac?','This only affects the pretend computer. Your work stays in this tab until you reload.',verb,()=>{
    closeWindow();
    if(restart)boot();
-   else{off();powerChime(false)}
+   else shutDown();
   });
  }
  function aquarium(feed){
@@ -154,7 +178,7 @@ const station=(()=>{
  }
  key.addEventListener('click',()=>{
   if(mode==='off')boot();
-  else wake();
+  else if(mode!=='shutdown')wake();
  });
  function activity(){lastInput=Date.now()}
  document.addEventListener('keydown',e=>{
@@ -164,7 +188,7 @@ const station=(()=>{
   if(mode==='off'&&[' ','Enter'].includes(e.key)&&!e.repeat)return;
   if(mode==='feed'&&e.key!=='Escape')return;
   e.preventDefault();e.stopImmediatePropagation();
-  if(mode!=='off')wake();
+  if(mode!=='off'&&mode!=='shutdown')wake();
  },true);
  for(const type of ['pointerdown','pointermove','wheel','focusin','visibilitychange'])
   document.addEventListener(type,activity,{passive:true});

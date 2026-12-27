@@ -39,9 +39,10 @@ async function run(page,file,engine){
  await page.evaluate(()=>{
   window.chimes=[];
   const play=powerChime;
-  powerChime=on=>{
+  powerChime=(on,delay)=>{
    const before=voices.size;
-   play(on);
+   play(on,delay);
+   if(!on)window.cutoff=delay;
    if(voices.size>before)chimes.push(on);
   };
  });
@@ -79,7 +80,38 @@ async function run(page,file,engine){
  assert(await get('#window').isHidden());
  await menu('apple','shutdown');
  await key('Escape');await out();
- await menu('special','shutdown');await click('#dialog .primary');await mode('off');
+ await menu('special','shutdown');await click('#dialog .primary');await mode('shutdown');
+ assert(await get('#powerKey').isHidden());
+ assert(await get('#macShell .desktop').evaluate(el=>el.inert));
+ await key('Escape');await mode('shutdown');
+ // Sample the actual desktop and beam in the time between confirmation and power off.
+ const exit=await page.evaluate(()=>{
+  const screen=document.querySelector('#powerScreen');
+  const animations=screen.getAnimations({subtree:true});
+  for(const a of animations)a.pause();
+  const box=id=>document.querySelector(id).getBoundingClientRect();
+  const sample=t=>{
+   for(const a of animations)a.currentTime=t;
+   const picture=box('#macDisplay'),glass=box('#macShell'),beam=box('#crtBeam');
+   return {width:picture.width,height:picture.height,glassWidth:glass.width,beam:beam.width,
+    offset:Math.abs(picture.y+picture.height/2-(glass.y+glass.height*275/700)),
+    glow:Number(getComputedStyle(document.querySelector('#crtBeam')).opacity)};
+  };
+  const t=window.cutoff*1000;
+  return {width:innerWidth,start:sample(0),mid:sample(t*.6),seated:sample(t),
+   line:sample(t+180),dot:sample(t+345),dark:sample(t+460)};
+ });
+ assert(Math.abs(exit.start.width-exit.width)<2);
+ assert(exit.start.glassWidth>exit.mid.glassWidth&&exit.mid.glassWidth>exit.seated.glassWidth);
+ assert([exit.start,exit.mid,exit.seated,exit.line].every(f=>f.offset<2));
+ assert(exit.seated.width<exit.width&&exit.seated.height>100);
+ assert(exit.line.height<5&&exit.line.beam>exit.seated.width*.9&&exit.line.glow>.9);
+ assert(exit.dot.beam<exit.line.beam*.03&&exit.dot.glow>.8);
+ assert.equal(exit.dark.glow,0);
+ await mode('off');
+ assert.equal(await get('#powerKey').innerText(),'Power On');
+ assert(await get('#powerKey').evaluate(el=>document.activeElement===el));
+ assert.equal(await get('#macShell .desktop').count(),0);
  await key('Escape');await mode('off');
  // An immediate press or a failed image decode still has the inline drawing.
  await bitmap.evaluate(el=>el.remove());
@@ -158,6 +190,9 @@ async function run(page,file,engine){
  await key('Space');await mode('boot');
  assert(await get('#exterior').isHidden());
  await out();
+ await menu('apple','shutdown');await click('#dialog .primary');
+ assert.equal(await get('#powerScreen').getAttribute('data-mode'),'off');
+ await key('Enter');await out();
  await page.clock.fastForward(65000);
  assert(await get('#powerScreen').isHidden());
  console.log(engine,'passed startup, power, desktop aliases, Shared, feeding, screen saver and reduced motion');

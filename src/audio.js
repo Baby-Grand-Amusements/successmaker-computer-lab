@@ -47,9 +47,9 @@ function stopEffects(){
 }
 
 // A single, softly struck tone. The bright overtones fade before the body.
-function powerChime(on){
+function powerChime(on,delay=0){
  if(!audioReady())return;
- const now=context.currentTime;
+ const now=context.currentTime+delay;
  function partial(hz,level,attack,decay){
   const osc=context.createOscillator(),amp=context.createGain();
   osc.frequency.setValueAtTime(hz,now);
