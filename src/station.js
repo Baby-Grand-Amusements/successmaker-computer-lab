@@ -52,6 +52,24 @@ function schoolMenu(app,key){
 const station=(()=>{
  const screen=$('#powerScreen'),key=$('#powerKey'),card=$('#bootCard'),row=$('#extensions'),tank=$('#fishTank');
  const mac=$('#macShell'),display=$('#macDisplay');
+ const shell=mac.querySelector('svg'),swatches=$('#caseSwatches');
+ // First release, translucent plastic, deep edge, underside, optional print.
+ const finishes=[
+  ['Bondi Blue',1998,'#29b8bd','#08777e','#054557'],
+  ['Blueberry',1999,'#389fff','#1957c1','#0b3270'],
+  ['Grape',1999,'#8067d1','#43317e','#2b1a4f'],
+  ['Strawberry',1999,'#ff748c','#cf2454','#761432'],
+  ['Tangerine',1999,'#ffac32','#ef6207','#913503'],
+  ['Lime',1999,'#b4e632','#67a610','#336005'],
+  ['Graphite',1999,'#838d96','#434d58','#262a30'],
+  ['Indigo',2000,'#4569bf','#1c328d','#0f1a52'],
+  ['Ruby',2000,'#ee334c','#ab0922','#5d061b'],
+  ['Sage',2000,'#9fb99e','#567a65','#354f42'],
+  ['Snow',2000,'#ffffff','#c9d2dd','#818e9c'],
+  ['Blue Dalmatian',2001,'#3c9ee8','#1777cf','#0c4484','macSpots'],
+  ['Flower Power',2001,'#ff81af','#ea4289','#88316e','macFlowers']
+ ];
+ let selected;
  const surfaces=[$('.system'),desktop,frame,$('#controlStrip')];
  let timer,mode='',returnTo,lastInput=Date.now(),stopTank;
  function cover(state,label){
@@ -66,10 +84,60 @@ const station=(()=>{
   key.textContent=label;
   key.focus({preventScroll:true});
  }
+ function chooseCase(index){
+  if(index===selected)return;
+  selected=index;
+  const [name,year,resin,deep,shade,print]=finishes[index];
+  // Put the colors on the SVG itself so its serialized zoom image matches.
+  shell.style.setProperty('--resin',resin);
+  shell.style.setProperty('--deep',deep);
+  shell.style.setProperty('--shade',shade);
+  for(const part of shell.querySelectorAll('[data-print]'))part.setAttribute('fill',print?'url(#'+print+')':'none');
+  const bondi=name==='Bondi Blue';
+  $('#macTray').setAttribute('display',bondi?'inline':'none');
+  $('#macSlot').setAttribute('display',bondi?'none':'inline');
+  screen.style.setProperty('--glow',deep);
+  $('#caseLabel strong').textContent=name;
+  $('#caseLabel span').textContent=year;
+  Array.from(swatches.children).forEach((button,i)=>{
+   button.setAttribute('aria-checked',i===index);
+   button.tabIndex=i===index?0:-1;
+  });
+  if(mode==='off'){
+   saveCaseColor(name);
+   mac.querySelector('canvas')?.remove();
+   if(!reduced())prepareCase();
+  }
+ }
+ finishes.forEach(([name,year,resin,deep,,print],i)=>{
+  const button=document.createElement('button');
+  button.type='button';
+  button.setAttribute('role','radio');
+  button.setAttribute('aria-label',name);
+  button.setAttribute('aria-description','Introduced in '+year);
+  button.title=name+' ('+year+')';
+  button.style.setProperty('--resin',resin);
+  button.style.setProperty('--deep',deep);
+  if(print)button.innerHTML='<svg viewBox="0 0 90 90" aria-hidden="true"><rect width="90" height="90" fill="url(#'+print+')"/></svg>';
+  button.addEventListener('click',()=>chooseCase(i));
+  swatches.append(button);
+ });
+ const saved=readCaseColor(),initial=finishes.findIndex(([name])=>name===saved);
+ chooseCase(initial<0?finishes.findIndex(([name])=>name==='Grape'):initial);
+ swatches.addEventListener('keydown',e=>{
+  const count=finishes.length;
+  const next={ArrowRight:selected+1,ArrowDown:selected+1,ArrowLeft:selected-1,ArrowUp:selected-1,Home:0,End:count-1}[e.key];
+  if(e.key==='Escape')key.focus();
+  else if(next!==undefined){
+   e.preventDefault();
+   chooseCase((next+count)%count);
+   swatches.children[selected].focus({preventScroll:true});
+  }
+ });
  // Cache the static case for each camera move. Rasterizing the SVG at
  // the final zoom scale on the first frame is expensive on wide displays.
  async function prepareCase(){
-  const drawing=mac.querySelector('svg').cloneNode(true);
+  const finish=selected,drawing=shell.cloneNode(true);
   drawing.querySelector('#powerArrow').remove();
   drawing.querySelector('#litSwitch').removeAttribute('display');
   const width=Math.min(1920,Math.max(960,Math.round(mac.clientWidth*Math.max(1.65,devicePixelRatio))));
@@ -80,7 +148,7 @@ const station=(()=>{
   image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(drawing));
   try{
    await image.decode();
-   if(!['off','shutdown'].includes(mode)||mac.querySelector('canvas'))return;
+   if(finish!==selected||!['off','shutdown'].includes(mode)||mac.querySelector('canvas'))return;
    const layer=document.createElement('canvas');
    layer.width=width;layer.height=height;
    layer.getContext('2d').drawImage(image,0,0);
@@ -185,6 +253,7 @@ const station=(()=>{
   activity();
   // The aquarium wakes through the full-screen Wake button's click handler.
   if(!mode||mode==='saver')return;
+  if(mode==='off'&&(e.key==='Tab'||swatches.contains(e.target)))return;
   if(mode==='off'&&[' ','Enter'].includes(e.key)&&!e.repeat)return;
   if(mode==='feed'&&e.key!=='Escape')return;
   e.preventDefault();e.stopImmediatePropagation();

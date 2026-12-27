@@ -1,3 +1,15 @@
+// The case color belongs to this browser, independent of classroom records.
+const caseKey='maplegrove.imac.v1';
+function readCaseColor(){
+ try{return localStorage.getItem(caseKey)}catch{return null}
+}
+function saveCaseColor(name){
+ try{
+  if(name==='Grape')localStorage.removeItem(caseKey);
+  else localStorage.setItem(caseKey,name);
+ }catch{} // The selected case still lasts for this visit.
+}
+
 // Four classroom-wide check marks, independent of the three fictional score books.
 const markKey='maplegrove.labday.v1';
 const labMarks=['lesson','reader','typing','paint'];

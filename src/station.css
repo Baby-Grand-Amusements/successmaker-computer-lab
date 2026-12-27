@@ -3,10 +3,11 @@
 #menu{max-height:calc(100dvh - var(--bar) - 3px);overflow-y:auto}
 #menu button{height:auto}
 #powerScreen{
- --case-width:min(100vw,110dvh,1020px);
+ --tray:clamp(70px,9.5dvh,88px);
+ --case-width:min(100vw,calc((100dvh - var(--tray)) * 1.1),1020px);
  /* The tube center is (400,275), 75 units above the center of the case. */
- --offset:calc(var(--case-width) * .09375);
- --surround:radial-gradient(ellipse at 50% 43%,#3d3559,#1a172b 53%,#090912 94%);
+ --offset:calc(var(--case-width) * .09375 + var(--tray) / 2);
+ --surround:radial-gradient(ellipse at 50% 43%,color-mix(in srgb,#393545,var(--glow,#43317e) 38%),#1a172b 53%,#090912 94%);
  position:fixed;inset:0;z-index:12;display:grid;place-items:center;overflow:hidden;background:#030407;
 }
 #powerScreen[data-mode=boot]{background:#888 url("data:image/svg+xml,%3Csvg width='2' height='2' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23aaa' d='M0 0h1v1H0zm1 1h1v1H1z'/%3E%3C/svg%3E")}
@@ -25,7 +26,7 @@
 #exterior{display:none}
 #powerScreen[data-mode=off] #exterior{display:block;position:absolute;inset:0}
 #powerScreen[data-mode=off] #labMac{
- display:block;position:relative;width:var(--case-width);aspect-ratio:8/7;container-type:inline-size;
+ display:block;position:relative;top:calc(var(--tray) / -2);width:var(--case-width);aspect-ratio:8/7;container-type:inline-size;
 }
 /* Keep the control centered on the case at (568,550) in the 800 x 700 illustration. */
 #powerScreen[data-mode=off] #powerKey{
@@ -44,6 +45,57 @@
 #powerScreen[data-mode=off] #powerKey:active::before{
  transform:translate(-50%,-48%) scale(.95);filter:hue-rotate(150deg) brightness(1.2);
 }
+/* Translucent samples below the computer, outside the simulated display. */
+#casePicker{display:none}
+#powerScreen[data-mode=off] #casePicker{
+ position:absolute;top:100%;left:50%;transform:translateX(-50%);display:flex;
+ flex-direction:column;align-items:center;justify-content:center;height:var(--tray);
+ width:min(100vw,620px);gap:4px;padding-bottom:8px;
+}
+#caseSwatches{
+ --sample:min(7.35vw,42px);
+ display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+}
+#caseSwatches button{
+ display:grid;place-items:center;position:relative;
+ width:var(--sample);height:var(--sample);border-radius:50%;outline-offset:-2px;
+}
+#caseSwatches button::before,#caseSwatches button::after,#caseSwatches svg{
+ content:"";grid-area:1/1;width:69%;height:69%;border-radius:50%;overflow:hidden;
+}
+#caseSwatches button::before{
+ background:radial-gradient(circle at 50% 82%,var(--resin),var(--deep) 76%);
+ box-shadow:0 2px 3px #000b,0 0 0 1px #030413;
+}
+#caseSwatches button::after{
+ position:relative;
+ background:radial-gradient(ellipse 72% 49% at 50% 22%,#ffffffde,#fff3 50%,transparent 54%),
+  radial-gradient(ellipse 64% 47% at 50% 87%,#ffffff65,transparent 65%);
+ box-shadow:inset 0 1px 2px #fffb,inset 0 -2px 3px #0004,0 0 0 1px #ffffff4a;
+}
+#caseSwatches button[aria-checked=true]::after{outline:2px solid #fff;outline-offset:3px}
+#caseSwatches button:hover::after{background-color:#fff3}
+#caseSwatches button:focus-visible{outline:2px dotted #ffe1a9;outline-offset:1px}
+#caseLabel{
+ color:#f3f0ff;font:15px var(--charcoal);text-shadow:0 1px 2px #000;
+ display:flex;gap:9px;align-items:baseline;
+}
+#caseLabel span{font-size:13px;color:#c3bfd5}
+#caseLabel span::before{content:"·";margin-right:9px}
+@media(max-width:540px){
+ #powerScreen{--tray:124px}
+ #caseSwatches{--sample:min(13vw,44px);width:calc(7 * var(--sample))}
+}
+@media(max-height:520px){
+ #powerScreen{--tray:62px}
+ #caseSwatches{--sample:min(7vw,34px)}
+ #powerScreen[data-mode=off] #casePicker{gap:1px;padding-bottom:4px}
+ #caseLabel{font-size:13px}
+}
+@media(max-height:520px) and (max-width:540px){
+ #powerScreen{--tray:90px}
+ #caseSwatches{--sample:min(12vw,33px)}
+}
 /* Keep the case artwork still inside one moving layer. The tube and the
    outlines move independently so they never invalidate the detailed SVG. */
 #macShell{
@@ -58,10 +110,10 @@
  --move:1010ms cubic-bezier(.45,0,.31,1) 265ms both;
 }
 :is(.entering,[data-mode=shutdown]) #exterior{
- display:grid;place-items:center;position:absolute;inset:0;pointer-events:none;
+ display:grid;place-items:center;position:absolute;inset:0 0 var(--tray);pointer-events:none;
 }
 .entering #exterior::before{
- content:"";position:absolute;inset:0;background:var(--surround);
+ content:"";position:absolute;inset:0 0 calc(-1 * var(--tray));background:var(--surround);
  /* By now the glass covers the viewport. Discard the room behind it. */
  animation:hideSurround 0s 900ms forwards;
 }

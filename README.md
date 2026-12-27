@@ -14,7 +14,7 @@ This is an unofficial tribute inspired by memories of SuccessMaker Enterprise, A
 
 Double-click the yellow **Lab Day** notes. Ms. Reed left four optional jobs for Thursday, January 22. Finish a SuccessMaker lesson, take a Reader quiz, type three [Moon Mail messages](https://dills122.github.io/successmaker-computer-lab/#typing) and draw in Paint. Return to the notes for a sticker after each job and print an award when you have all four. Free time is always available.
 
-The four Lab Day check marks are shared by the fictional students. **Reset Day** clears the board. SuccessMaker and Reader keep their own score records for Jamie, Maya and Sam. The browser stores only those four marks and numeric score data tied to preset IDs. No names, passwords, typed documents, drawings or individual answers are stored. If browser storage is unavailable, the records last until reload.
+The four Lab Day check marks are shared by the fictional students. **Reset Day** clears the board. SuccessMaker and Reader keep their own score records for Jamie, Maya and Sam. The browser stores those four marks, numeric scores tied to preset IDs and your choice of iMac color. No names, passwords, typed documents, drawings or individual answers are stored. If browser storage is unavailable, the records last until reload.
 
 ### Making things
 
@@ -25,7 +25,9 @@ The four Lab Day check marks are shared by the fictional students. **Reset Day**
 
 ## Using the Mac
 
-The lab opens with the Mac powered off. Click or tap the gold **Power On** button, or press Return or Space, to hear the startup chime and boot into Finder. The Welcome panel lights up inside the glass and expands to fill your screen. **Skip Startup** takes you straight to the desktop. [Go straight to Finder](https://dills122.github.io/successmaker-computer-lab/#desktop) or use an app link to bypass startup. The simulator uses one foreground window at a time.
+The lab opens with the Mac powered off. Choose a swatch below the Mac to try one of [13 original iMac G3 finishes](docs/research.md#imac-colors). The year under the swatches is when Apple introduced that finish. Grape is the default. The choice stays with this browser when storage is available.
+
+Press Tab from the power button and use the arrow keys to change colors. Escape returns focus to the power button. Click or tap the gold **Power On** button, or press Return or Space, to hear the startup chime and boot into Finder. The Welcome panel lights up inside the glass and expands to fill your screen. **Skip Startup** takes you straight to the desktop. [Go straight to Finder](https://dills122.github.io/successmaker-computer-lab/#desktop) or use an app link to bypass startup. The simulator uses one foreground window at a time.
 
 - Click an icon once to select it. Double-click, double-tap or press Return to open it. Click the desktop to deselect.
 - Drag icons to arrange the desktop. Use **Edit → Undo Move** or **Special → Clean Up Desktop** to restore them.
