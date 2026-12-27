@@ -93,7 +93,10 @@ function flightAction(f,a){
   showFlight(f);
   if(f.mode==='flying')flightFrame=requestAnimationFrame(tick);
   else{
-   f.held.clear();blip(f.mode==='safe'?'yes':'try');drawArcade();
+   f.held.clear();
+   if(f.mode==='safe')sample('sparkle',{rate:.92});
+   else sample('drop',{rate:.7});
+   drawArcade();
    live($('.flightNotice p').textContent);
   }
  }
@@ -102,19 +105,25 @@ function flightAction(f,a){
 function engineKey(key){
  return ({ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',' ':'up'})[key];
 }
+function thrust(f,direction){
+ if(f.fuel>0&&!f.held.has(direction)){
+  sample('launch',{rate:direction==='up'?.66:.91,volume:.34});
+ }
+ f.held.add(direction);
+}
 function flightKey(e){
  const f=arcade.saves.moon;
  if(e.key.toLowerCase()==='p'&&!e.repeat&&['flying','paused'].includes(f.mode)){
   arcadeAction(f.mode==='paused'?'fly':'pause');return;
  }
  if(f.mode!=='flying'||!engineKey(e.key))return;
- e.preventDefault();f.held.add(engineKey(e.key));
+ e.preventDefault();thrust(f,engineKey(e.key));
 }
 window.addEventListener('keyup',e=>arcade.saves.moon?.held.delete(engineKey(e.key)));
 arcadeNode.addEventListener('pointerdown',e=>{
  const b=e.target.closest('[data-thrust]');
  if(!b||arcade.saves.moon.mode!=='flying')return;
- b.setPointerCapture(e.pointerId);arcade.saves.moon.held.add(b.dataset.thrust);
+ b.setPointerCapture(e.pointerId);thrust(arcade.saves.moon,b.dataset.thrust);
 });
 arcadeNode.addEventListener('lostpointercapture',e=>{
  if(e.target.dataset.thrust)arcade.saves.moon?.held.delete(e.target.dataset.thrust);

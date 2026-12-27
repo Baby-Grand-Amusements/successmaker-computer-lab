@@ -138,7 +138,7 @@ const labPaint=(()=>{
   const [x,y]=point;
   if(tool==='Stamp'){
    const side=[40,68,96][size];
-   ctx.drawImage(pictures[seal],x-side/2,y-side/2,side,side);blip('yes');
+   ctx.drawImage(pictures[seal],x-side/2,y-side/2,side,side);sample('knock',{rate:.85});
   }else if(tool==='Fill')fill(Math.floor(x),Math.floor(y));
   else extend(at);
   if(tool!=='Eraser')labEarn('paint');

@@ -8,7 +8,20 @@ const insert = (source, token, body) => {
   return source.replace(token, () => body);
 };
 
-let code = insert(read('src/lab.js'), '// SHARED', read('src/desktop.js'));
+// Store just the samples in the single-page build. The first shot can play
+// synchronously, even before a browser has had a chance to decode any media.
+const clips = {};
+for (const file of fs.readdirSync(path.join(root,'assets/sounds')).filter(f => f.endsWith('.wav'))) {
+  const wav = read('assets/sounds/' + file, null);
+  if (wav.toString('ascii',8,16) !== 'WAVEfmt ' || wav.readUInt16LE(20) !== 1 ||
+      wav.readUInt16LE(22) !== 1 || wav.readUInt32LE(24) !== 22050 || wav.readUInt16LE(34) !== 16 ||
+      wav.toString('ascii',36,40) !== 'data' || wav.readUInt32LE(40) !== wav.length - 44) {
+    throw Error(file + ' must be a canonical 22.05 kHz mono PCM16 WAV');
+  }
+  clips[path.basename(file,'.wav')] = wav.toString('base64',44);
+}
+const audio = insert(read('src/audio.js'), 'SOUND_SAMPLES', JSON.stringify(clips));
+let code = insert(read('src/lab.js'), '// SHARED', audio + '\n' + read('src/desktop.js'));
 code = insert(code, '// FINDER', read('src/finder.js'));
 code = insert(code, '// GAMES', read('src/games.js'));
 code = insert(code, '// READER', read('src/shelf.js') + '\n' + read('src/reader.js'));

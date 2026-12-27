@@ -55,7 +55,7 @@ const station=(()=>{
  let timer,mode='',returnTo,lastInput=Date.now(),stopTank;
  function cover(state,label){
   if(!mode)returnTo=document.activeElement;
-  closeMenu();pauseArcade();
+  closeMenu();pauseArcade();stopEffects();
   window.speechSynthesis?.cancel();
   mode=screen.dataset.mode=state;
   screen.hidden=false;
@@ -97,7 +97,7 @@ const station=(()=>{
   const verb=restart?'Restart':'Shut Down';
   ask(verb+' the lab Mac?','This only affects the pretend computer. Your work stays in this tab until you reload.',verb,()=>{
    closeWindow();
-   if(restart){blip('power');boot()}
+   if(restart){boot();blip('power')}
    else cover('off','Power On');
   });
  }
@@ -106,7 +106,7 @@ const station=(()=>{
   stopTank=drawTank(tank,feed);
  }
  key.addEventListener('click',()=>{
-  if(mode==='off'){blip('power');boot()}
+  if(mode==='off'){boot();blip('power')}
   else wake();
  });
  function activity(){lastInput=Date.now()}

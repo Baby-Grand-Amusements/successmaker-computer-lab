@@ -43,8 +43,10 @@ function gridAction(g,a){
  if(a==='hint'){g.tiles[i]=g.plan[i];g.hints++;g.fixed=i}
  else{g.tiles[i]=turnTile(g.tiles[i]);g.fixed=-1}
  g.moves++;
- g.won=powered(g).size===g.tiles.length;
- if(g.won){blip('yes');live('All the lights are on!')}
+ const lit=powered(g);
+ g.won=lit.size===g.tiles.length;
+ sample('tap',{rate:lit.has(i)?1.3:.8,volume:.47});
+ if(g.won){sample('sparkle');live('All the lights are on!')}
 }
 function drawGrid(g){
  const lit=powered(g);
@@ -71,12 +73,13 @@ function sumsAction(s,a){
  if(a==='nextSums'){Object.assign(s,newBubbles(s.level+1));return}
  const i=Number(a.slice(3));
  if(s.chosen===i){s.chosen=-1;s.message='Pick two bubbles.';return}
- if(s.chosen<0){s.chosen=i;s.message=s.balls[i]+' + ? = '+s.target;return}
+ if(s.chosen<0){sample('bubble',{rate:.78+s.balls[i]*.025,volume:.42});s.chosen=i;s.message=s.balls[i]+' + ? = '+s.target;return}
  const sum=s.balls[s.chosen]+s.balls[i];s.moves++;
  s.message=s.balls[s.chosen]+' + '+s.balls[i]+' = '+sum;
  if(sum===s.target){
   s.balls[s.chosen]=s.balls[i]=0;
-  blip('yes');
+  sample('match',{rate:1.15});
+  if(!s.balls.some(Boolean))sample('sparkle',{delay:.23});
  }else{s.message+=sum<s.target?' • Too low':' • Too high';blip('try')}
  s.chosen=-1;live(s.message);
 }
@@ -115,7 +118,9 @@ function hikeAction(h,a){
  else{
   h.walk.push(i);h.won=h.walk.length===h.n*h.n;
   h.message=h.won?'You reached camp!':'Next sign: '+(1+h.signs.findIndex(k=>!h.walk.includes(k)));
-  if(h.won)blip('yes');
+  if(h.won)sample('sparkle');
+  else if(h.signs.includes(i))sample('bank',{rate:1.18,volume:.43});
+  else sample('tap',{rate:h.walk.length%2?.62:.74,volume:.37});
  }
  live(h.message);
 }
@@ -143,6 +148,7 @@ function flagsAction(f,a){
  }
  const i=Number(a.slice(4));
  if(f.marked.has(i))f.marked.delete(i);else f.marked.add(i);
+ sample('bubble',{rate:f.marked.has(i)?.75:.56,volume:.42});
  f.message=f.marked.size+' of 12 squares painted.';
 }
 function drawFlags(f){

@@ -27,6 +27,7 @@ function setFront(active){
 function rememberWindow(){
  const app=apps[frame.dataset.app];
  if(!app)return;
+ stopEffects();
  if(playing)login();
  if(arcadeActive())pauseArcade();
  window.speechSynthesis?.cancel();

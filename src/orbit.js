@@ -35,12 +35,15 @@ const orbitPop=(()=>{
   return seen;
  }
  function trace(angle){
-  const rad=angle*Math.PI/180,steps=[launch];
+  const rad=angle*Math.PI/180,steps=[launch],banks=[];
   let x=launch.x,y=launch.y,dx=Math.sin(rad)*2,dy=-Math.cos(rad)*2;
   const distance=p=>(p.x-x)**2+(p.y-y)**2;
   for(let n=0;n<1200;n++){
    x+=dx;y+=dy;
-   if(x<42||x>438){x=2*(x<42?42:438)-x;dx=-dx}
+   if(x<42||x>438){
+    banks.push({at:steps.length,pan:x<42?-.62:.62});
+    x=2*(x<42?42:438)-x;dx=-dx;
+   }
    steps.push({x,y});
    let hit,nearest=43*43;
    for(const p of field.values()){
@@ -50,7 +53,7 @@ const orbitPop=(()=>{
    if(hit||y<=25){
     const options=hit?neighbors(hit):Array.from({length:10},(_,c)=>slot(0,c));
     const end=options.filter(p=>!field.has(p.id)).sort((a,b)=>distance(a)-distance(b))[0];
-    if(end)return {steps,end};
+    if(end)return {steps,end,banks};
    }
   }
   return null;
@@ -62,7 +65,7 @@ const orbitPop=(()=>{
   return options[rand(0,options.length-1)];
  }
  function loadLevel(n,score){
-  cancelAnimationFrame(frameId);frameId=null;activePointer=null;
+  cancelAnimationFrame(frameId);frameId=null;activePointer=null;stopEffects();
   const [title,shots,rows]=levels[n];
   field.clear();
   rows.forEach((s,r)=>[...s].forEach((ch,c)=>{
@@ -93,12 +96,20 @@ const orbitPop=(()=>{
   state.advance=won;
   get('.opShoot').disabled=true;
   get('.opContinue').focus({preventScroll:true});
-  blip(won?'start':'try');
+  if(won){
+   sample('sparkle',{delay:.34,rate:last?1.2:1,volume:.83});
+   if(last)sample('sparkle',{delay:.57,rate:1.55,volume:.46});
+  }else{
+   sample('knock',{delay:.17,rate:.68});
+   sample('launch',{delay:.31,rate:.48,volume:.52});
+  }
  }
  function land(){
   const s=state,p={...s.flight.end,color:s.color};
   s.flight=null;field.set(p.id,p);
   const group=linked([p],b=>b.color===p.color);
+  // With instant moves, leave just enough space to hear the launcher first.
+  const delay=reduced()?.09:0;
   let dropped=0;
   if(group.size>=3){
    const detach=(id,fall)=>{
@@ -112,10 +123,13 @@ const orbitPop=(()=>{
    s.streak++;
    const gain=group.size*10+dropped*25+20*(s.streak-1);
    s.score+=gain;high=Math.max(high,s.score);
-   blip('yes');
+   sample('match',{volume:.74,rate:1+.08*Math.min(5,s.streak-1),delay});
+   if(dropped)sample('drop',{rate:1.1-Math.min(dropped,8)*.04,delay:delay+.16});
    message(group.size+' popped'+(dropped?' • '+dropped+' fell':'')+(s.streak>1?' • Chain ×'+s.streak:'')+'　+'+gain);
   }else{
-   s.streak=0;blip('drop');message('Try matching a pair, or bank a shot off the wall.');
+   s.streak=0;
+   sample('knock',{rate:1.12,volume:.49,delay});
+   message('Try matching a pair, or bank a shot off the wall.');
   }
   if(!field.size||p.r>=12&&field.has(p.id)||!s.shots){finishRound(!field.size);return}
   s.color=[...field.values()].some(b=>b.color===s.next)?s.next:available();
@@ -129,8 +143,14 @@ const orbitPop=(()=>{
   const dt=Math.max(0,Math.min((time-previous)/1000,.04));previous=time;
   if(visible()){
    if(state.flight){
-    state.flight.at+=dt*515;
-    if(state.flight.at>=state.flight.steps.length)land();
+    const flight=state.flight;
+    flight.at+=dt*515;
+    // Only the moving marble plays a rail hit. Aiming uses the same trace.
+    while(flight.banks.length&&flight.at>=flight.banks[0].at){
+     const {pan}=flight.banks.shift();
+     sample('bank',{pan,rate:pan<0?.97:1.08,volume:.48});
+    }
+    if(flight.at>=flight.steps.length)land();
    }
    state.particles=state.particles.filter(b=>(b.age+=dt)<(b.fall?.77:.24));
    draw();
@@ -142,7 +162,8 @@ const orbitPop=(()=>{
   if(!state||state.over||state.flight||!visible())return;
   const path=trace(state.angle);
   if(!path)return;
-  state.flight={...path,at:0};state.shots--;blip('click');
+  state.flight={...path,at:0};state.shots--;
+  sample('launch',{rate:reduced()?1.4:.96+state.color*.035,volume:reduced()?.4:.55});
   if(reduced()){land();draw();return}
   if(!frameId){previous=performance.now();frameId=requestAnimationFrame(tick)}
  }
@@ -165,7 +186,7 @@ const orbitPop=(()=>{
   }
  }
  function help(){
-  popup('Orbit Pop','<div class="about">'+icon('popIcon')+'<strong>Orbit Pop • Unofficial</strong></div><p>Drag to aim and release to launch. You can also tap a target, or use the arrow keys and Space. Hold Shift to fine-tune your aim. Bounce shots off the walls.</p><p>Link three or more matching symbols for 10 points each. Loose marbles fall for 25 each. Chain matches for bonuses. Clear all three orbits before you run out of shots or reach the red line.</p><p>An original school computer game. The high score lasts for this visit.</p>');
+  popup('Orbit Pop','<div class="about">'+icon('popIcon')+'<strong>Orbit Pop • Unofficial</strong></div><p>Drag to aim and release to launch. You can also tap a target, or use the arrow keys and Space. Hold Shift to fine-tune your aim. Bounce shots off the walls.</p><p>Link three or more matching symbols for 10 points each. Loose marbles fall for 25 each. Chain matches for bonuses. Clear all three orbits before you run out of shots or reach the red line.</p><p>The speaker in the menu bar turns sound effects on and off.</p><p>An original school computer game. The high score lasts for this visit.</p>');
  }
  function restart(){ask('Start over?','Return to the first orbit with a fresh score?','New Game',()=>{loadLevel(0,0);root.focus()})}
  function toggleGuide(){showGuide=!showGuide;get('.opGuide').setAttribute('aria-pressed',String(showGuide));draw()}

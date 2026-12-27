@@ -24,7 +24,7 @@ function standAction(s,a){
   s.profit+=earned;
   s.closed=true;
   live('Sold '+sold+' cones. Profit '+money(earned));
-  blip(earned>0?'yes':'try');
+  if(earned>0)sample('coin');else blip('try');
  }
 }
 function snowCone(){

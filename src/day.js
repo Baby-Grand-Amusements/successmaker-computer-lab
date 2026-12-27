@@ -105,7 +105,7 @@ const labDay=(()=>{
   if(++letter===messages[line].length){
    line++;letter=0;blip('yes');
    if(line===messages.length)earn('typing');
-  }else blip('click');
+  }else sample('tap',{volume:.28,rate:letter%2?.9:1});
   updateTyping();
  }
  function open(which='notes'){

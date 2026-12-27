@@ -131,7 +131,7 @@ function drawTank(canvas,interactive){
   update();
  }
  function eat(){
-  pellet.friend.fed=true;pellet=null;update();blip('yes');
+  pellet.friend.fed=true;pellet=null;update();sample('bubble',{rate:1.35,delay:still?.1:0});
  }
  function feed(x,y){
   if(school.every(f=>f.fed)){reset();render();return}
@@ -139,7 +139,7 @@ function drawTank(canvas,interactive){
   const dist=f=>Math.hypot(f.x-x,f.y-y);
   const friend=options.sort((a,b)=>dist(a)-dist(b))[0];
   pellet={x:Math.max(.08,Math.min(.92,x)),y:Math.max(.2,Math.min(.8,y)),friend};
-  blip('drop');
+  sample('bubble',{rate:.78});
   if(still){eat();render()}
  }
  function animate(now){

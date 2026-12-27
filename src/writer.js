@@ -126,7 +126,7 @@ const labSpool=(()=>{
   printing=current;blip('printer');
   timer=setTimeout(()=>{
    current.done=true;printing=null;tray--;
-   blip('drop');run();refresh();
+   sample('paper',{rate:.9});run();refresh();
   },1800);
  }
  function sheet(job){
@@ -209,7 +209,7 @@ const labSpool=(()=>{
    switch(b.dataset.spool){
     case 'close':panel.close();return;
     case 'system':systemPrint();return;
-    case 'feed':tray=5;blip('click');break;
+    case 'feed':tray=5;sample('paper');break;
     case 'cancel':
      if(selected===printing){clearTimeout(timer);printing=null}
      jobs.splice(jobs.indexOf(selected),1);
