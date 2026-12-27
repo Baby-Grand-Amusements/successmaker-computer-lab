@@ -8,6 +8,10 @@ The **1.6 Login** option changes the entrance artwork. A [2009 staff walkthrough
 
 The first three lesson titles come from the 2004 selector. The activities inside them, the seven extra games and the sticker book were made for this tribute. No historical courseware is distributed here.
 
+## Entering the Mac
+
+The power-on transition is original to this simulator. [TidBITS described Finder’s ZoomRect in 1991](https://tidbits.com/1991/12/16/zoom-animation/). The [July 1992 HyperCard effects guide](https://savagetaylor.com/til/TA30660.html) lists zoom open, iris open and stretch from center. A [2002 review of Mac OS X Jaguar](https://arstechnica.com/gadgets/2002/09/macosx-10-2/) describes Finder’s move from outlines to scaling the window itself. Here, three outlines lead the eye from the curved glass to the full-size Welcome panel as the computer starts up.
+
 ## What a school could buy
 
 The [Nevada Legislature’s 2004 program catalog](https://www.leg.state.nv.us/Division/Fiscal/LeBeape/2004report/3d-MULTI-SUBJECT.html) gives an unusually specific description. Find “SuccessMaker” near the bottom. The listing quotes $40,575 for a new school including software, installation, training and support. It lists Mac OS through 9.2.2 and excludes OS X. This supports the classic Mac setting, although it cannot tell us which particular machine or edition any one school used.

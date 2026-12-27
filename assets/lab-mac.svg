@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 700" width="800" height="700">
+<svg id="macShell" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 700" width="800" height="700">
  <defs>
   <radialGradient id="shade"><stop stop-color="#050112"/><stop offset=".6" stop-color="#050112" stop-opacity=".7"/><stop offset="1" stop-color="#070516" stop-opacity="0"/></radialGradient>
-  <linearGradient id="foot" x2="0" y2="1">
+  <linearGradient id="macFoot" x2="0" y2="1">
    <stop stop-color="#1f1c35"/><stop offset=".58" stop-color="#958da7"/><stop offset=".84" stop-color="#cecbd7"/><stop offset=".93" stop-color="#7e778f"/><stop offset="1" stop-color="#37324a"/>
   </linearGradient>
   <linearGradient id="grape" x2=".12" y2="1">
@@ -34,7 +34,13 @@
   <path id="casing" d="M151 43Q400 20 649 43Q714 49 723 121Q743 293 725 481Q718 558 673 577Q622 598 400 599Q178 598 127 577Q82 558 75 481Q57 293 77 121Q86 49 151 43Z"/>
   <path id="glass" d="M164 87Q399 69 636 87Q660 89 663 115Q681 276 663 437Q660 460 636 463Q398 480 164 463Q140 460 137 437Q119 276 137 115Q140 89 164 87Z"/>
   <clipPath id="tube"><use xlink:href="#glass"/></clipPath>
-  <g id="speaker">
+  <radialGradient id="litGlass">
+   <stop stop-color="#dadbed"/><stop offset=".7" stop-color="#a2a4b8"/><stop offset="1" stop-color="#828599"/>
+  </radialGradient>
+  <pattern id="scanlines" width="2" height="3" patternUnits="userSpaceOnUse">
+   <path stroke="#242738" stroke-opacity=".18" d="M0 .5H2"/>
+  </pattern>
+  <g id="macSpeaker">
    <ellipse rx="50" ry="38" fill="url(#well)" stroke="#7d739b"/>
    <ellipse rx="46" ry="34" fill="#584783"/>
    <ellipse rx="43" ry="32" fill="url(#holes)"/>
@@ -45,7 +51,7 @@
  <!-- A clear flip foot and the translucent outer shell. -->
  <ellipse cx="400" cy="621" rx="376" ry="45" fill="url(#shade)"/>
  <path d="M143 570L155 607Q400 644 645 607L657 570Z" fill="#211934" stroke="#7668a4" stroke-width="4"/>
- <path d="M205 583L196 620Q195 632 211 633Q400 646 589 633Q605 632 604 620L595 583Z" fill="url(#foot)" stroke="#3a304e" stroke-width="3"/>
+ <path d="M205 583L196 620Q195 632 211 633Q400 646 589 633Q605 632 604 620L595 583Z" fill="url(#macFoot)" stroke="#3a304e" stroke-width="3"/>
  <path d="M204 622Q400 637 596 622" fill="none" stroke="#fff" opacity=".55" stroke-width="2"/>
  <path d="M153 23Q400 0 647 23Q721 30 738 107Q762 235 742 469Q736 563 682 589Q618 618 400 617Q182 618 118 589Q64 563 58 469Q38 235 62 107Q79 30 153 23Z" fill="url(#grape)" stroke="#afa0e5" stroke-width="2"/>
  <path d="M115 37Q172 15 400 16Q628 15 685 37" fill="none" stroke="#fff" stroke-opacity=".59" stroke-width="3"/>
@@ -59,6 +65,16 @@
  <use xlink:href="#glass" fill="url(#socket)" stroke="#eceaf7" stroke-width="3" transform="translate(400 275) scale(1.055 1.073) translate(-400 -275)"/>
  <use xlink:href="#glass" fill="url(#phosphor)" stroke="#161521" stroke-width="6"/>
  <g clip-path="url(#tube)">
+  <g id="crtLight" display="none">
+   <rect x="120" y="72" width="560" height="406" fill="url(#litGlass)"/>
+   <rect x="120" y="72" width="560" height="406" fill="url(#scanlines)"/>
+   <g id="zoomRects" fill="none" stroke="#25213e" stroke-width="1.5">
+    <rect x="138" y="84" width="524" height="382" vector-effect="non-scaling-stroke"/>
+    <rect x="138" y="84" width="524" height="382" vector-effect="non-scaling-stroke"/>
+    <rect x="138" y="84" width="524" height="382" vector-effect="non-scaling-stroke"/>
+   </g>
+  </g>
+  <rect id="crtBeam" display="none" x="145" y="272" width="510" height="6" rx="3" fill="#eefaff"/>
   <path d="M114 56H690L684 200Q449 195 105 394Z" fill="url(#glint)"/>
   <path d="M144 128L223 110L213 182L138 213ZM231 109L290 99L281 159L221 180ZM138 221L211 191L207 234L134 269ZM220 188L280 167L273 203L216 230Z" fill="url(#glint)" opacity=".44"/>
   <path d="M141 414Q143 451 171 455Q370 467 516 462" fill="none" stroke="#828096" stroke-opacity=".13" stroke-width="4"/>
@@ -67,8 +83,8 @@
  <!-- Speakers, optical drive and the power button recess. -->
  <path d="M90 483Q400 542 710 483" stroke="#fff" stroke-width="2" fill="none" opacity=".56"/>
  <path d="M90 482Q400 541 710 482" stroke="#393156" fill="none" opacity=".5"/>
- <g transform="translate(146 536) rotate(11) scale(.94)"><use xlink:href="#speaker"/></g>
- <g transform="translate(654 536) rotate(-11) scale(.94)"><use xlink:href="#speaker"/></g>
+ <g transform="translate(146 536) rotate(11) scale(.94)"><use xlink:href="#macSpeaker"/></g>
+ <g transform="translate(654 536) rotate(-11) scale(.94)"><use xlink:href="#macSpeaker"/></g>
  <g font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="bold" text-anchor="middle" letter-spacing="-1">
   <text x="400" y="507" fill="white">iMac</text><text x="400" y="506" fill="#69647b">iMac</text>
  </g>
@@ -90,5 +106,9 @@
   </g>
   <path d="M7 14v9m3-9v9m2-9v9m5-9v9m6-9v9m5-9v9m3-9v9m4-9v9m6-9v9m3-9v9m3-9v9m6-9v9m2-9v9m6-9v9m2-9v9m4-9v9m8-9v9m4-9v9m2-9v9" stroke="#201e25" stroke-width="1.7"/>
  </g>
- <path d="M568 634V598M559 607L568 597L577 607" fill="none" stroke="#ffebbe" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+ <g id="litSwitch" display="none">
+  <circle cx="568" cy="550" r="25" fill="#dcfaff" stroke="#8ae1f5" stroke-width="2"/>
+  <path d="M568 537v13M562 541a12 12 0 1 0 12 0" fill="none" stroke="#417ba2" stroke-linecap="round" stroke-width="3"/>
+ </g>
+ <path id="powerArrow" d="M568 634V598M559 607L568 597L577 607" fill="none" stroke="#ffebbe" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
 </svg>

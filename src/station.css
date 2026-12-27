@@ -2,7 +2,11 @@
 #window.rolled>section{display:none}
 #menu{max-height:calc(100dvh - var(--bar) - 3px);overflow-y:auto}
 #menu button{height:auto}
-#powerScreen{position:fixed;inset:0;z-index:12;display:grid;place-items:center;background:#030407}
+#powerScreen{
+ --case-width:min(100vw,110dvh,1020px);
+ --surround:radial-gradient(ellipse at 50% 43%,#3d3559,#1a172b 53%,#090912 94%);
+ position:fixed;inset:0;z-index:12;display:grid;place-items:center;overflow:hidden;background:#030407;
+}
 #powerScreen[data-mode=boot]{background:#888 url("data:image/svg+xml,%3Csvg width='2' height='2' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23aaa' d='M0 0h1v1H0zm1 1h1v1H1z'/%3E%3C/svg%3E")}
 #bootCard{background:#e7e7e7;width:min(378px,90vw);border:1px solid #000;padding:22px 24px;text-align:center;box-shadow:inset 2px 2px white,inset -2px -2px #888,2px 2px #000;font:14px Geneva,Arial,sans-serif}
 .greeting{display:flex;justify-content:center;align-items:center;gap:19px;text-align:left;line-height:1.5;letter-spacing:-.1px}
@@ -15,10 +19,11 @@
 #labMac{display:contents}
 #powerKey{position:absolute;bottom:14px;right:14px;background:#e5e5e5;border:1px solid #222;box-shadow:inset 1px 1px white,inset -1px -1px #858585;padding:5px 10px;font:13px var(--charcoal);border-radius:4px}
 #powerKey:active{background:#252363;color:white}
-#powerScreen[data-mode=off]{background:radial-gradient(ellipse at 50% 43%,#3d3559,#1a172b 53%,#090912 94%)}
+#powerScreen[data-mode=off]{background:var(--surround)}
+#exterior{display:none}
+#powerScreen[data-mode=off] #exterior{display:block;position:absolute;inset:0}
 #powerScreen[data-mode=off] #labMac{
- display:block;position:relative;width:min(100vw,110dvh,1020px);aspect-ratio:8/7;container-type:inline-size;
- background:url("data:image/svg+xml;base64,MAC_ASSET") center/contain no-repeat;
+ display:block;position:relative;width:var(--case-width);aspect-ratio:8/7;container-type:inline-size;
 }
 /* Keep the control centered on the case at (568,550) in the 800 x 700 illustration. */
 #powerScreen[data-mode=off] #powerKey{
@@ -35,6 +40,59 @@
 }
 #powerScreen[data-mode=off] #powerKey:is(:hover,:focus-visible)::before{filter:brightness(1.16);outline:2px solid #fff9d8;outline-offset:2px}
 #powerScreen[data-mode=off] #powerKey:active::before{transform:translate(-50%,-48%) scale(.95);filter:brightness(.95)}
+/* The glass is centered at (400,275), 75 units above the center of the case.
+   The same easing keeps Welcome on the tube as the shell passes the viewer. */
+#powerScreen.entering{
+ --move:920ms cubic-bezier(.55,.06,.22,1) 320ms both;
+ --offset:calc(var(--case-width) * .09375);
+}
+.entering #exterior{
+ display:grid;place-items:center;position:absolute;inset:0;pointer-events:none;background:var(--surround);
+ animation:leaveCase 220ms linear 1080ms both;
+}
+.entering #macShell{
+ width:var(--case-width);height:auto;transform-origin:50% 39.285714%;
+ animation:approachGlass var(--move);
+}
+.entering #bootCard{
+ position:relative;z-index:1;
+ animation:enterWelcome var(--move),fadeIn 140ms ease-out 215ms both;
+}
+.entering #powerKey,.entering #extensions{z-index:2;animation:fadeIn 160ms linear 1030ms both}
+.entering #powerKey{animation-delay:300ms}
+.entering #powerArrow{display:none}
+.entering #litSwitch{display:inline}
+.entering #crtLight,.entering #crtBeam,.entering #zoomRects rect{display:inline;transform-origin:400px 275px}
+.entering #crtBeam{animation:beam 310ms ease-out both}
+.entering #crtLight{animation:lightTube 215ms ease-out 95ms both}
+.entering #zoomRects rect{animation:zoomRect 560ms steps(13,end) 345ms both}
+.entering #zoomRects rect:nth-child(2){animation-delay:430ms}
+.entering #zoomRects rect:nth-child(3){animation-delay:515ms}
+@keyframes beam{
+ 0%{opacity:0;transform:scale(.04,.25)}
+ 32%{opacity:.97;transform:scale(1,.7)}
+ 100%{opacity:0;transform:scale(1,9)}
+}
+@keyframes lightTube{
+ from{transform:scaleY(.01);opacity:.1}
+ to{transform:scaleY(1);opacity:1}
+}
+@keyframes zoomRect{
+ 0%{transform:scale(.36,.24);opacity:0}
+ 20%{opacity:.9}
+ 76%{opacity:.66}
+ 100%{transform:scale(1.08);opacity:0}
+}
+@keyframes approachGlass{
+ from{transform:translateY(0) scale(1)}
+ to{transform:translateY(var(--offset)) scale(var(--zoom))}
+}
+@keyframes enterWelcome{
+ from{transform:translateY(calc(-1 * var(--offset))) scale(var(--start-size))}
+ to{transform:translateY(0) scale(1)}
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes leaveCase{from{opacity:1}to{opacity:0}}
 #fishTank{position:absolute;width:100%;height:100%;image-rendering:pixelated}
 #powerScreen[data-mode=saver] #powerKey{inset:0;width:100%;height:100%;background:transparent;border:0;box-shadow:none;cursor:none;color:transparent;outline:none}
 #powerScreen[data-mode=feed] #fishTank{cursor:crosshair;touch-action:none}

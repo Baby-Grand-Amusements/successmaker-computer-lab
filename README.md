@@ -25,7 +25,7 @@ The four Lab Day check marks are shared by the fictional students. **Reset Day**
 
 ## Using the Mac
 
-The lab opens with the Mac powered off. Click or tap the gold **Power On** button, or press Return or Space, to hear the startup chime and boot into Finder. **Skip Startup** takes you straight to the desktop. [Go straight to Finder](https://dills122.github.io/successmaker-computer-lab/#desktop) or use an app link to bypass startup. The simulator uses one foreground window at a time.
+The lab opens with the Mac powered off. Click or tap the gold **Power On** button, or press Return or Space, to hear the startup chime and boot into Finder. The Welcome panel lights up inside the glass and expands to fill your screen. **Skip Startup** takes you straight to the desktop. [Go straight to Finder](https://dills122.github.io/successmaker-computer-lab/#desktop) or use an app link to bypass startup. The simulator uses one foreground window at a time.
 
 - Click an icon once to select it. Double-click, double-tap or press Return to open it. Click the desktop to deselect.
 - Drag icons to arrange the desktop. Use **Edit → Undo Move** or **Special → Clean Up Desktop** to restore them.
@@ -35,7 +35,7 @@ The lab opens with the Mac powered off. Click or tap the gold **Power On** butto
 - Try the Control Strip at the bottom left to change desktop color, toggle sound, show the date, check the printer or open Finder Help.
 - The speaker beside the clock mutes the whole lab, including the power sounds and the quiet clicks when you open and close windows.
 - The Apple menu offers **Restart** and **Shut Down**. Your work stays open in memory.
-- **Aquarium** starts the screen saver. It also appears after a minute on an idle desktop. Click or tap anywhere to wake the Mac. Moving the pointer leaves the aquarium running. Reduced motion shortens startup and disables the idle screen saver.
+- **Aquarium** starts the screen saver. It also appears after a minute on an idle desktop. Click or tap anywhere to wake the Mac. Moving the pointer leaves the aquarium running. Reduced motion skips the [power-on zoom](docs/research.md#entering-the-mac), shortens startup and disables the idle screen saver.
 
 Logging out or quitting closes the active student session. Pick the same student again to recover their scores. Reloading clears unfinished work, games, temporary documents, pictures and the print queue.
 
