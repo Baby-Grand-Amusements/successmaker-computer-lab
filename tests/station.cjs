@@ -45,27 +45,35 @@ async function run(page,file,engine){
    if(voices.size>before)chimes.push(on);
   };
  });
+ // The bitmap must be ready before the zoom, then released when we leave it.
+ const bitmap=get('#macShell canvas');
+ await bitmap.waitFor({state:'attached'});
  await click('#powerKey');await mode('boot');
+ assert(await bitmap.isVisible());
  assert(await get('#bootCard').isVisible());
  assert(await get('.desktop').evaluate(el=>el.inert));
  assert.deepEqual(await page.evaluate(()=>chimes),[true]);
  // Seek the running animation to check the actual glass and panel geometry.
- const [start,mid,end]=await page.evaluate(()=>{
+ const [start,outlineA,outlineB,mid,end]=await page.evaluate(()=>{
   const screen=document.querySelector('#powerScreen');
   const animations=screen.getAnimations({subtree:true});
   for(const a of animations)a.pause();
-  return [320,690,1240].map(t=>{
+  return [320,430,438,690,1240].map(t=>{
    for(const a of animations)a.currentTime=t;
    const shell=document.querySelector('#macShell').getBoundingClientRect();
    const card=document.querySelector('#bootCard').getBoundingClientRect();
-   return {width:shell.width,cardWidth:card.width,
+   const trail=document.querySelector('#zoomRects').getBoundingClientRect();
+   return {width:shell.width,cardWidth:card.width,outline:trail.width/shell.width,
     offset:Math.abs(card.y+card.height/2-(shell.y+shell.height*275/700))};
   });
  });
+ // The trail should move smoothly even between two consecutive 120 Hz frames.
+ assert(outlineB.outline>outlineA.outline);
  assert(start.width<mid.width&&mid.width<end.width);
  assert(start.cardWidth<mid.cardWidth&&mid.cardWidth<end.cardWidth);
  assert([start,mid,end].every(frame=>frame.offset<2));
  await click('#powerKey');await out();
+ assert.equal(await bitmap.count(),0);
  assert(!await get('#powerScreen').evaluate(el=>el.classList.contains('entering')));
  assert(await get('.desktop').isVisible());
  assert(await get('#window').isHidden());
@@ -73,7 +81,10 @@ async function run(page,file,engine){
  await key('Escape');await out();
  await menu('special','shutdown');await click('#dialog .primary');await mode('off');
  await key('Escape');await mode('off');
+ // An immediate press or a failed image decode still has the inline drawing.
+ await bitmap.evaluate(el=>el.remove());
  await key('Enter');await mode('boot');
+ assert(await get('#macShell>svg').isVisible());
  await get('#exterior:visible').waitFor();
  await get('#exterior').waitFor({state:'hidden'});
  assert(await get('#bootCard').isVisible());
@@ -143,6 +154,7 @@ async function run(page,file,engine){
  await page.clock.fastForward(65000);
  await mode('off');
  assert(await page.evaluate(()=>!context));
+ assert.equal(await bitmap.count(),0);
  await key('Space');await mode('boot');
  assert(await get('#exterior').isHidden());
  await out();

@@ -51,7 +51,7 @@ function schoolMenu(app,key){
 
 const station=(()=>{
  const screen=$('#powerScreen'),key=$('#powerKey'),card=$('#bootCard'),row=$('#extensions'),tank=$('#fishTank');
- const mac=$('#labMac'),exterior=$('#exterior');
+ const mac=$('#macShell');
  const surfaces=[$('.system'),desktop,frame,$('#controlStrip')];
  let timer,mode='',returnTo,lastInput=Date.now(),stopTank;
  function cover(state,label){
@@ -66,9 +66,38 @@ const station=(()=>{
   key.textContent=label;
   key.focus({preventScroll:true});
  }
- function off(){cover('off','Power On')}
- function finishZoom(){screen.classList.remove('entering')}
- exterior.addEventListener('animationend',e=>{if(e.target===exterior)finishZoom()});
+ // Cache the static case while the machine is off. Rasterizing the SVG at
+ // the final zoom scale on the first frame is expensive on wide displays.
+ async function prepareCase(){
+  const drawing=mac.querySelector('svg').cloneNode(true);
+  drawing.querySelector('#powerArrow').remove();
+  drawing.querySelector('#litSwitch').removeAttribute('display');
+  const width=Math.min(1920,Math.max(960,Math.round(mac.clientWidth*Math.max(1.65,devicePixelRatio))));
+  const height=Math.round(width*7/8);
+  drawing.setAttribute('width',width);
+  drawing.setAttribute('height',height);
+  const image=new Image();
+  image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(drawing));
+  try{
+   await image.decode();
+   if(mode!=='off'||mac.querySelector('canvas'))return;
+   const layer=document.createElement('canvas');
+   layer.width=width;layer.height=height;
+   layer.getContext('2d').drawImage(image,0,0);
+   mac.prepend(layer);
+  }catch{
+   // The inline drawing also works for immediate presses or blocked images.
+  }
+ }
+ function off(){
+  cover('off','Power On');
+  if(!reduced())prepareCase();
+ }
+ function finishZoom(){
+  screen.classList.remove('entering');
+  mac.querySelector('canvas')?.remove();
+ }
+ mac.addEventListener('animationend',e=>{if(e.target===mac&&e.animationName==='leaveCase')finishZoom()});
  function enterMac(width){
   // The central 448 x 336 portion of the 800-unit case is inside the curved glass.
   const scale=Math.max(screen.clientWidth/448,screen.clientHeight/336)*800/width;
