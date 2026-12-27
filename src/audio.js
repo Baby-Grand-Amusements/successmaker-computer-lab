@@ -87,11 +87,14 @@ function blip(kind){
   osc.connect(amp).connect(context.destination);startVoice(osc,now);osc.stop(now+length+.01);
  }catch{/* The page also works when audio is unavailable. */}
 }
+function syncSound(){
+ $$('[data-do="sound"]').forEach(b=>{b.setAttribute('aria-pressed',String(sound));b.title=sound?'Turn sound off':'Turn sound on'});
+}
+syncSound();
 function toggleSound(){
  sound=!sound;
  if(!sound){stopEffects();window.speechSynthesis?.cancel()}
- $$('[data-do="sound"]').forEach(b=>{b.setAttribute('aria-pressed',String(sound));b.title=sound?'Turn sound off':'Turn sound on'});
-
+ syncSound();saveDesktop();
  if(sound)blip('yes');
  live(sound?'Sound on':'Sound off');
 }

@@ -17,7 +17,15 @@ The swatches bring together [eleven colors and two patterns](https://everymac.co
 - **2000** added [Indigo, Ruby, Sage and Snow](https://www.apple.com/newsroom/2000/07/19Apple-Introduces-New-iMacs-in-Stunning-New-Colors/).
 - **2001** added [Blue Dalmatian and Flower Power](https://www.apple.com/newsroom/2001/02/22Apple-Unveils-New-iMacs-With-CD-RW-Drives-iTunes-Software/).
 
-The colors, highlights and patterns are original approximations on the lab’s shared front-view illustration. The Mac’s desktop wallpaper is a separate setting.
+The colors, highlights and patterns are original approximations on the lab’s shared front-view illustration.
+
+## Desktop pictures
+
+The [2000 edition of *Mac OS 9: The Missing Manual*](https://vintageapple.org/macbooks/pdf/Mac_OS_9_The_Missing_Manual_2000.pdf#page=63) describes a folder called **Ensemble Pictures** with computer graphics in iMac colors. It also shows how to choose a desktop picture in the Appearance control panel. The [512 Pixels gallery](https://512pixels.net/projects/mac-os-9-5k-wallpapers/) shows the tiny spheres in *Grape Gravity*, *Blueberry Oxygen* and *Lime Sharp*, the nested shapes in *Strawberry Parabola* and the clusters in *Tangerine Fusion*. Those five pictures inspired the lab’s fruit colors.
+
+[Basic Apple Guy](https://basicappleguy.com/haberdashery/blue-dalmatian-and-flower-power) documents coordinating 1024 × 768 pictures for the 2001 patterned iMacs. Their soft spots and overlapping flowers inspired the lab’s two prints. For Bondi Blue we imagined a wave. For Graphite, Indigo, Ruby, Sage and Snow we drew tinted folds inspired by *Quantum Foam* in the 512 Pixels gallery.
+
+[Owners remembered matching pictures](https://forums.macrumors.com/threads/searching-for-retro-imac-g3-bubbles-wallpaper.315417/), including on a Strawberry iMac DV. We couldn’t establish a factory default for each model. Automatic pairing is a feature of this simulation. All thirteen pictures use original artwork and crop from a 4:3 canvas to fit the current screen.
 
 ## Entering the Mac
 

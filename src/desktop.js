@@ -1,6 +1,9 @@
 // Local Mac-style desktop
 const clockStart=Date.now();
-let showDate=false;
+function setClock(date){
+ showDate=date;
+ time();saveDesktop();
+}
 const schoolTime=()=>new Date(2004,0,22,9,41,Math.floor((Date.now()-clockStart)/1000));
 function time(){
  const date=schoolTime();

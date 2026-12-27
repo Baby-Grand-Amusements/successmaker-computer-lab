@@ -14,7 +14,8 @@ const alternate='<div class="publisher">PEARSON<span>Digital<br>Learning</span><
 const live=text=>$('#live').textContent=text;
 const names=['Jamie','Maya','Sam'];
 const name=()=>names[user];
-let view='login',user=0,sound=true,home='quick',playing=false,stepTimer,log={},selection=2,current=0,tries=0,score=0,done=false,mailRead=false;
+// PROGRESS
+let view='login',user=0,home='quick',playing=false,stepTimer,log={},selection=2,current=0,tries=0,score=0,done=false,mailRead=false;
 const labels=['Reading Adventures Primary','Story Painter','Math Concepts and Skills','Reef Pairs','Spelling Express','The Clock Shop','Rocket Math','Turtle Trails','Word Tide','Market Math'];
 // GAMES
 // READER
@@ -244,6 +245,7 @@ function sourcesPanel(){
  refs.push(['Math tutor and rewards, Manning, 2004','https://stars.library.ucf.edu/etd/211/'],['Take-home report, Fruitland Library','https://www.slideshare.net/slideshow/accelerated-reader-powerpoint-16994520/16994520']);
  refs.push(['Heritage Elementary • Reading Practice catalog, May 2004','https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/2407/Hvs/51e95e68-f4d9-4af2-b825-adf6fa03e171/Heritage_AR_list_by_author.pdf?disposition=inline'],['Renaissance • 2007 national rankings by grade','https://gl.bonita.k12.ca.us/documents/Reading%20Materials/ReadingHabits2007.pdf#page=13'],['Nevada’s 2004 catalog • Results Manager','https://www.leg.state.nv.us/Division/Fiscal/LeBeape/2004report/3d-MULTI-SUBJECT.html']);
  refs.push(['Cool Math Games in 2004, Web Design Museum','https://www.webdesignmuseum.org/gallery/cool-math-games-in-2004']);
+ refs.push(['Mac OS 9 desktop picture gallery, 512 Pixels','https://512pixels.net/projects/mac-os-9-5k-wallpapers/']);
  popup('Historical references','<p>These sources open online in a separate tab. The Mac report leaves the edition unspecified.</p><ul>'+refs.map(([title,url])=>'<li><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+title+'</a></li>').join('')+'</ul>');
 }
 // FINDER
@@ -295,7 +297,7 @@ const actions={
  fact:()=>popup('Apple of the Day','<p>“An apple a day keeps the doctor away” is a saying. Can you find the two words that rhyme?</p>',[['Close'],['Answer',()=>popup('Rhyming Words','The words <b>day</b> and <b>away</b> rhyme.')]]),
  trash:()=>directory('trash'),
  computer:()=>popup('About This Computer','<div class="about">'+icon('drive')+'<p><strong>Maple Grove Elementary</strong><br>Computer Lab · Station 6</p></div><p>A simulated Mac OS 9 desktop set on January 22, 2004.</p>'),
- time:()=>{showDate=false;time()},date:()=>{showDate=true;time()},center:()=>place()
+ time:()=>setClock(false),date:()=>setClock(true),center:()=>place()
 };
 document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-do]');
