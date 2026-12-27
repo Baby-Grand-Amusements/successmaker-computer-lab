@@ -6,7 +6,8 @@ function time(){
  const date=schoolTime();
  const message=date.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
  const reading=date.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
- $('#clock').textContent=showDate?message:reading;
+ const displayDate=innerWidth<=460?date.toLocaleDateString('en-US'):message;
+ $('#clock').textContent=showDate?displayDate:reading;
  $('#clock').setAttribute('aria-label','Classroom clock, '+reading+', '+message);
 }
 time();setInterval(time,10000);
@@ -69,6 +70,7 @@ bar.addEventListener('pointermove',e=>{if(drag)place(e.clientX-drag[0],e.clientY
 bar.addEventListener('lostpointercapture',()=>drag=null);
 bar.addEventListener('dblclick',e=>{if(!e.target.closest('button'))shade()});
 function layout(){
+ if(showDate)time();
  document.body.classList.toggle('compact',innerWidth<=690&&innerHeight>=innerWidth);
  place(offsetX,offsetY);closeMenu();
  if(lastMove||desktop.querySelector('[style]'))cleanDesktop();
