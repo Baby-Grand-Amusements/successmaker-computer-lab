@@ -32,6 +32,7 @@ const schoolFiles = ['progress','results','practice','orbit','station','tank','d
 code = insert(code, '// SCHOOL APPS', schoolFiles.map(s => read('src/' + s + '.js')).join('\n'));
 let css = ['desktop', 'edition', 'games', 'classic', 'reader', ...arcadeFiles, 'finder', 'station', 'day', 'paint', 'writer', 'results', 'orbit'].map(s => read('src/' + s + '.css')).join('\n');
 let html = insert(read('src/index.html'), '<!--PICTURES-->', read('assets/icons.svg'));
+css = insert(css, 'MAC_ASSET', read('assets/lab-mac.svg', 'base64'));
 code = insert(code, 'ROOM_ASSET', read('assets/room.webp', 'base64'));
 for (const [token,name] of Object.entries({PORTRAIT_ASSET:'portrait',SCENE_SHEET:'locations',STICKER_SHEET:'sprites'})) {
   css = insert(css, token, read('assets/' + name + '.webp', 'base64'));

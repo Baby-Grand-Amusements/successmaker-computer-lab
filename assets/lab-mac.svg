@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 700" width="800" height="700">
+ <defs>
+  <radialGradient id="shade"><stop stop-color="#050112"/><stop offset=".6" stop-color="#050112" stop-opacity=".7"/><stop offset="1" stop-color="#070516" stop-opacity="0"/></radialGradient>
+  <linearGradient id="foot" x2="0" y2="1">
+   <stop stop-color="#1f1c35"/><stop offset=".58" stop-color="#958da7"/><stop offset=".84" stop-color="#cecbd7"/><stop offset=".93" stop-color="#7e778f"/><stop offset="1" stop-color="#37324a"/>
+  </linearGradient>
+  <linearGradient id="grape" x2=".12" y2="1">
+   <stop stop-color="#bfaafa"/><stop offset=".038" stop-color="#8067d1"/><stop offset=".24" stop-color="#43317e"/><stop offset=".74" stop-color="#382370"/><stop offset=".91" stop-color="#6741b1"/><stop offset="1" stop-color="#2b1a4f"/>
+  </linearGradient>
+  <linearGradient id="shell" x2="0" y2="1">
+   <stop stop-color="#fdfbff"/><stop offset=".04" stop-color="#e7e6f1"/><stop offset=".28" stop-color="#d7d6e5"/><stop offset=".77" stop-color="#c6c6d5"/><stop offset=".82" stop-color="#dedde7"/><stop offset=".895" stop-color="#b6b4c6"/><stop offset="1" stop-color="#605b77"/>
+  </linearGradient>
+  <linearGradient id="rim">
+   <stop stop-color="#7063a8"/><stop offset=".012" stop-color="#c8beea"/><stop offset=".031" stop-color="#fff" stop-opacity=".55"/>
+   <stop offset=".1" stop-color="white" stop-opacity="0"/><stop offset=".85" stop-color="#71669b" stop-opacity="0"/><stop offset=".96" stop-color="#453371" stop-opacity=".36"/>
+   <stop offset=".98" stop-color="#ada3d0"/><stop offset="1" stop-color="#433676"/>
+  </linearGradient>
+  <linearGradient id="socket" x2=".03" y2="1">
+   <stop stop-color="#413951"/><stop offset=".06" stop-color="#928a9c"/><stop offset=".81" stop-color="#a9a7b8"/><stop offset="1" stop-color="#fbfbff"/>
+  </linearGradient>
+  <radialGradient id="phosphor" cx=".43" cy=".37" r=".67">
+   <stop stop-color="#343745"/><stop offset=".6" stop-color="#252733"/><stop offset=".9" stop-color="#15141f"/><stop offset="1" stop-color="#080814"/>
+  </radialGradient>
+  <linearGradient id="glint" x1=".48" y1="0" x2=".53" y2="1"><stop stop-color="#c4cfe8" stop-opacity=".28"/><stop offset=".44" stop-color="#bac6ed" stop-opacity=".065"/><stop offset="1" stop-color="#8f8db0" stop-opacity="0"/></linearGradient>
+  <linearGradient id="well" x2=".1" y2="1"><stop stop-color="#39275f"/><stop offset=".28" stop-color="#8675ab"/><stop offset="1" stop-color="#eae5ff"/></linearGradient>
+  <pattern id="rib" width="3.5" height="6" patternUnits="userSpaceOnUse"><path stroke="#fff" stroke-opacity=".38" d="M1 0v6"/><path stroke="#494769" stroke-opacity=".12" d="M2 0v6"/></pattern>
+  <pattern id="holes" width="6" height="10" patternUnits="userSpaceOnUse">
+   <path fill="#ded6f1" d="M0 0h6v10H0z"/>
+   <path stroke="#766891" stroke-width="3.5" stroke-linecap="round" d="M1.5 2v.15m3 4.85v.15"/>
+  </pattern>
+  <pattern id="vents" width="7" height="16" patternUnits="userSpaceOnUse">
+   <path d="M2 2v11" stroke="#251259" stroke-width="3" stroke-linecap="round"/><path d="M4 2v11" stroke="#d6c7ff" stroke-opacity=".56" stroke-linecap="round"/>
+  </pattern>
+  <path id="casing" d="M151 43Q400 20 649 43Q714 49 723 121Q743 293 725 481Q718 558 673 577Q622 598 400 599Q178 598 127 577Q82 558 75 481Q57 293 77 121Q86 49 151 43Z"/>
+  <path id="glass" d="M164 87Q399 69 636 87Q660 89 663 115Q681 276 663 437Q660 460 636 463Q398 480 164 463Q140 460 137 437Q119 276 137 115Q140 89 164 87Z"/>
+  <clipPath id="tube"><use xlink:href="#glass"/></clipPath>
+  <g id="speaker">
+   <ellipse rx="50" ry="38" fill="url(#well)" stroke="#7d739b"/>
+   <ellipse rx="46" ry="34" fill="#584783"/>
+   <ellipse rx="43" ry="32" fill="url(#holes)"/>
+   <ellipse rx="43" ry="32" fill="url(#glint)" stroke="#f3eeff" stroke-width="1.4"/>
+   <path d="M-35 18Q0 42 35 18Q0 50-35 18Z" fill="white" opacity=".5"/>
+  </g>
+ </defs>
+ <!-- A clear flip foot and the translucent outer shell. -->
+ <ellipse cx="400" cy="621" rx="376" ry="45" fill="url(#shade)"/>
+ <path d="M143 570L155 607Q400 644 645 607L657 570Z" fill="#211934" stroke="#7668a4" stroke-width="4"/>
+ <path d="M205 583L196 620Q195 632 211 633Q400 646 589 633Q605 632 604 620L595 583Z" fill="url(#foot)" stroke="#3a304e" stroke-width="3"/>
+ <path d="M204 622Q400 637 596 622" fill="none" stroke="#fff" opacity=".55" stroke-width="2"/>
+ <path d="M153 23Q400 0 647 23Q721 30 738 107Q762 235 742 469Q736 563 682 589Q618 618 400 617Q182 618 118 589Q64 563 58 469Q38 235 62 107Q79 30 153 23Z" fill="url(#grape)" stroke="#afa0e5" stroke-width="2"/>
+ <path d="M115 37Q172 15 400 16Q628 15 685 37" fill="none" stroke="#fff" stroke-opacity=".59" stroke-width="3"/>
+ <path d="M186 24Q400 5 614 24L611 39H189Z" fill="url(#vents)" opacity=".8"/>
+ <path d="M71 107Q46 279 71 485M729 107Q754 279 729 485" stroke="#ded3ff" stroke-width="3" stroke-linecap="round" opacity=".44" fill="none"/>
+ <use xlink:href="#casing" fill="url(#shell)" stroke="#362465" stroke-width="4"/>
+ <use xlink:href="#casing" fill="url(#rib)"/>
+ <use xlink:href="#casing" fill="url(#rim)" stroke="#e2dcff" stroke-width="2"/>
+ <path d="M89 137Q93 62 163 56Q400 37 637 56Q707 62 711 137" fill="none" stroke="white" stroke-width="5" opacity=".56"/>
+ <!-- Convex CRT glass, inset into the ribbed faceplate. -->
+ <use xlink:href="#glass" fill="url(#socket)" stroke="#eceaf7" stroke-width="3" transform="translate(400 275) scale(1.055 1.073) translate(-400 -275)"/>
+ <use xlink:href="#glass" fill="url(#phosphor)" stroke="#161521" stroke-width="6"/>
+ <g clip-path="url(#tube)">
+  <path d="M114 56H690L684 200Q449 195 105 394Z" fill="url(#glint)"/>
+  <path d="M144 128L223 110L213 182L138 213ZM231 109L290 99L281 159L221 180ZM138 221L211 191L207 234L134 269ZM220 188L280 167L273 203L216 230Z" fill="url(#glint)" opacity=".44"/>
+  <path d="M141 414Q143 451 171 455Q370 467 516 462" fill="none" stroke="#828096" stroke-opacity=".13" stroke-width="4"/>
+  <path d="M597 88Q654 80 658 118Q668 239 661 321Q660 105 597 88Z" fill="#ccc7e7" opacity=".09"/>
+ </g>
+ <!-- Speakers, optical drive and the power button recess. -->
+ <path d="M90 483Q400 542 710 483" stroke="#fff" stroke-width="2" fill="none" opacity=".56"/>
+ <path d="M90 482Q400 541 710 482" stroke="#393156" fill="none" opacity=".5"/>
+ <g transform="translate(146 536) rotate(11) scale(.94)"><use xlink:href="#speaker"/></g>
+ <g transform="translate(654 536) rotate(-11) scale(.94)"><use xlink:href="#speaker"/></g>
+ <g font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="bold" text-anchor="middle" letter-spacing="-1">
+  <text x="400" y="507" fill="white">iMac</text><text x="400" y="506" fill="#69647b">iMac</text>
+ </g>
+ <rect x="279" y="536" width="242" height="20" rx="10" fill="url(#socket)" stroke="#958daa"/>
+ <rect x="284" y="541" width="232" height="9" rx="4.5" fill="#171224"/>
+ <path d="M287 548H513" stroke="#494058" stroke-width="2" stroke-linecap="round"/>
+ <g stroke="#e7e3f6" stroke-width="2" fill="#373040">
+  <circle cx="233" cy="549" r="7"/><circle cx="253" cy="551" r="7"/>
+ </g>
+ <circle cx="568" cy="550" r="31" fill="url(#socket)" stroke="#ded8ef" stroke-width="2"/>
+ <circle cx="568" cy="550" r="28" fill="#302240"/>
+ <!-- The lab's property sticker. -->
+ <g transform="translate(274 562) rotate(1)">
+  <rect width="143" height="27" rx="2" fill="#605875" opacity=".4" x="1" y="1.5"/>
+  <rect width="143" height="27" rx="2" fill="#f5f0da" stroke="#a19883"/>
+  <g fill="#2a2831" font-family="Arial,Helvetica,sans-serif" font-weight="bold">
+   <text x="6" y="11" font-size="8.7" letter-spacing=".34">MAPLE GROVE</text>
+   <text x="96" y="18" font-size="12">LAB 06</text>
+  </g>
+  <path d="M7 14v9m3-9v9m2-9v9m5-9v9m6-9v9m5-9v9m3-9v9m4-9v9m6-9v9m3-9v9m3-9v9m6-9v9m2-9v9m6-9v9m2-9v9m4-9v9m8-9v9m4-9v9m2-9v9" stroke="#201e25" stroke-width="1.7"/>
+ </g>
+ <path d="M568 634V598M559 607L568 597L577 607" fill="none" stroke="#ffebbe" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+</svg>

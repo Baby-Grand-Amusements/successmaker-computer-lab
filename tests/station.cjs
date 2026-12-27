@@ -28,32 +28,43 @@ async function run(page,file,engine){
   assert(await get(part).isHidden(),part+' flashed before startup');
  }
  await page.goto(file);
- await mode('boot');
- assert(await get('#bootCard').isVisible());
+ await mode('off');
+ assert(await get('#bootCard').isHidden());
+ assert.equal(await get('#powerKey').innerText(),'Power On');
  assert(await get('#powerKey').evaluate(el=>document.activeElement===el));
  assert(await get('.desktop').evaluate(el=>el.inert));
- await click('#powerKey');await out();
- assert(await get('.desktop').isVisible());
- assert(await get('#window').isHidden());
+ assert(await page.evaluate(()=>!context));
+ await key('Escape');await mode('off');
  // Count power cues separately from the rest of the desktop sounds.
  await page.evaluate(()=>{
   window.chimes=[];
   const play=powerChime;
-  powerChime=on=>{chimes.push(on);play(on)};
+  powerChime=on=>{
+   const before=voices.size;
+   play(on);
+   if(voices.size>before)chimes.push(on);
+  };
  });
+ await click('#powerKey');await mode('boot');
+ assert(await get('#bootCard').isVisible());
+ assert(await get('.desktop').evaluate(el=>el.inert));
+ assert.deepEqual(await page.evaluate(()=>chimes),[true]);
+ await click('#powerKey');await out();
+ assert(await get('.desktop').isVisible());
+ assert(await get('#window').isHidden());
  await menu('apple','shutdown');
  await key('Escape');await out();
  await menu('special','shutdown');await click('#dialog .primary');await mode('off');
  await key('Escape');await mode('off');
- await click('#powerKey');await mode('boot');
+ await key('Enter');await mode('boot');
  await key('Enter');await out();
  await menu('apple','restart');await click('#dialog .primary');await mode('boot');
  await out();
- assert.deepEqual(await page.evaluate(()=>chimes),[false,true,true]);
+ assert.deepEqual(await page.evaluate(()=>chimes),[true,false,true,true]);
  await click('.volume');
  await menu('apple','restart');await click('#dialog .primary');await mode('boot');
  await out();
- assert.deepEqual(await page.evaluate(()=>chimes),[false,true,true]);
+ assert.deepEqual(await page.evaluate(()=>chimes),[true,false,true,true]);
  await click('.volume');
  await alias('drive');await enter('shared');
  assert.equal(await get('.listing .item').count(),3);
@@ -92,31 +103,6 @@ async function run(page,file,engine){
   await click('#bar [data-do=shade]');assert(await get('#'+app+'App').isVisible());
   await menu('file','closeWindow');assert(await get('#window').isHidden());
  }
- // Model a browser waiting for a user gesture. The next navigation discards
- // this stand-in and leaves the remaining page tests on native Web Audio.
- await page.evaluate(()=>{
-  context=Object.assign(new EventTarget(),{state:'suspended',resume:async()=>{}});
-  powerChime=on=>chimes.push(on);
-  window.unlock=()=>{context.state='running';context.dispatchEvent(new Event('statechange'))};
-  chimes.length=0;
-  station.boot();
- });
- await get('#startupSound:visible').waitFor();
- await click('#powerKey');await out();
- await page.evaluate(()=>unlock());
- assert.deepEqual(await page.evaluate(()=>chimes),[]);
- await page.evaluate(()=>{
-  context.state='suspended';
-  context.resume=async()=>{if(document.activeElement.id==='startupSound')unlock()};
-  station.boot();
- });
- await get('#startupSound:visible').waitFor();
- await get('#startupSound').focus();await key('Enter');
- assert(await get('#startupSound').isHidden());
- await mode('boot');
- await page.evaluate(()=>unlock());
- assert.deepEqual(await page.evaluate(()=>chimes),[true]);
- await click('#powerKey');await out();
  await page.clock.install();
  await page.goto(file+'?idle#desktop');
  await page.clock.fastForward(65000);
@@ -131,7 +117,12 @@ async function run(page,file,engine){
  await page.goto(file+'#day');await page.clock.fastForward(65000);
  assert(await get('#powerScreen').isHidden());
  await page.emulateMedia({reducedMotion:'reduce'});
- await page.goto(file+'?skip');
+ await page.goto(file+'?reduced');
+ await mode('off');
+ await page.clock.fastForward(65000);
+ await mode('off');
+ assert(await page.evaluate(()=>!context));
+ await key('Space');await mode('boot');
  await out();
  await page.clock.fastForward(65000);
  assert(await get('#powerScreen').isHidden());
