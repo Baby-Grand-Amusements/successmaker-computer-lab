@@ -30,6 +30,26 @@ function saveDesktop(){
  }catch{} // Keep using the current choices if storage is blocked or full.
 }
 
+// Only built-in icon IDs and normalized positions belong in the layout.
+const iconKey='maplegrove.icons.v1';
+function readIconPositions(icons){
+ const positions={};
+ try{
+  const saved=JSON.parse(localStorage.getItem(iconKey));
+  for(const b of icons){
+   const id=b.dataset.do,point=saved?.[id];
+   if(Array.isArray(point)&&point.length===2&&point.every(n=>Number.isFinite(n)&&n>=0&&n<=1))positions[id]=point;
+  }
+ }catch{}
+ return positions;
+}
+function saveIconPositions(positions){
+ try{
+  if(Object.keys(positions).length)localStorage.setItem(iconKey,JSON.stringify(positions));
+  else localStorage.removeItem(iconKey);
+ }catch{} // Moves still last through a simulated restart in this tab.
+}
+
 // Four classroom-wide check marks, independent of the three fictional score books.
 const markKey='maplegrove.labday.v1';
 const labMarks=['lesson','reader','typing','paint'];

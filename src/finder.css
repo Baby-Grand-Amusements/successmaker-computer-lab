@@ -62,7 +62,7 @@ body[data-color=Graphite] .wallpaper{filter:grayscale(1) brightness(.88)}
 #controlStrip.folded [data-do=foldStrip]::before{transform:rotate(180deg)}
 #controlStrip.folded button:not(:first-child){display:none}
 :is(#controlStrip,.system) [data-do=sound][aria-pressed=false]::after{content:"";position:absolute;width:23px;height:2px;background:#aa1414;transform:rotate(-47deg)}
-body:has(#window:not([hidden]):not([data-app=finder]):not(.rolled)) #controlStrip{display:none}
+body:has(#window:not([hidden]):not([data-app=finder]):not(.rolled)) #controlStrip{visibility:hidden}
 @media(min-width:741px) and (max-width:980px) and (min-height:561px){
  .desktop{inset-inline:2px}
  .desktop button{font-size:12px}

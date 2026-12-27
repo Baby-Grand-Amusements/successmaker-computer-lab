@@ -114,7 +114,7 @@ function directory(which){
  showApp('finder');live(folderTitle()+', '+contents.length+' items');
 }
 function finderHelp(){
- popup('Finder Help','<div class="about">'+icon('finderFace')+'<strong>Maple Grove Computer Lab</strong></div><p>Click once to select an icon. Double-click or double-tap to open it. You can also use the arrow keys and Return.</p><p>Drag icons to arrange the desktop. Choose Special → Clean Up Desktop to put them back.</p><p>Drag the title bar to move a window or double-click it to roll it up. The box on the left closes the window. Reopen a lesson or game to continue.</p><p>Use the little monitor on the Control Strip to change the picture. Special → Match iMac Color restores the matching design. This browser remembers the case, picture, sound, clock, Control Strip and folder view.</p><p>Open Lab Day for Ms. Reed’s notes. Lab Day marks and fictional student scores stay in this browser when storage is available. Reset them separately in Lab Day, SuccessMaker’s Report or Reader’s Student Record. Reloading clears your other work.</p><p>Try the Apple menu for the aquarium and power controls. Look in Macintosh HD → Shared to see what the last class left behind.</p>');
+ popup('Finder Help','<div class="about">'+icon('finderFace')+'<strong>Maple Grove Computer Lab</strong></div><p>Click once to select an icon. Double-click or double-tap to open it. You can also use the arrow keys and Return.</p><p>Drag icons to arrange the desktop. This browser remembers their places. Use Edit → Undo Move to take back the last drag or Special → Clean Up Desktop to reset the arrangement.</p><p>Drag the title bar to move a window or double-click it to roll it up. The box on the left closes the window. Reopen a lesson or game to continue.</p><p>Use the little monitor on the Control Strip to change the picture. Special → Match iMac Color restores the matching design. This browser remembers the case, picture, sound, clock, Control Strip and folder view.</p><p>Open Lab Day for Ms. Reed’s notes. Lab Day marks and fictional student scores stay in this browser when storage is available. Reset them separately in Lab Day, SuccessMaker’s Report or Reader’s Student Record. Reloading clears your other work.</p><p>Try the Apple menu for the aquarium and power controls. Look in Macintosh HD → Shared to see what the last class left behind.</p>');
 }
 function finderMenu(key){
  const selected=!!selectedIcon;
@@ -193,11 +193,13 @@ const finderActions={
  tidy:cleanDesktop,undoIcon:undoMove,
  appearance:()=>setPicture(nextPicture()),matchCase:()=>setPicture('Match'),
  calendar:()=>setClock(!showDate),
- foldStrip:()=>{folded=!folded;syncStrip();saveDesktop()}
+ foldStrip:()=>{folded=!folded;syncStrip();restoreIcons();saveDesktop()}
 };
 
 const iconSelector='.desktop button,.listing button';
-for(const b of desktop.querySelectorAll('button')){
+const desktopIcons=Array.from(desktop.querySelectorAll('button'));
+const iconPositions=readIconPositions(desktopIcons);
+for(const b of desktopIcons){
  b.setAttribute('aria-pressed','false');
  const label=Array.from(b.querySelector('span').childNodes,n=>n.nodeName==='BR'?' ':n.textContent).join('');
  b.title='Double-click to open '+label;
@@ -251,13 +253,78 @@ function finderKey(e){
 function setIconOffset(b,x,y){
  b.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)';
 }
+// Each icon travels within the space between the menu bar and screen edges.
+function iconRange(r){
+ const top=$('.system').offsetHeight+3;
+ return {left:3,top,width:innerWidth-r.width-6,height:innerHeight-r.height-top-3};
+}
+function overlapsIcon(r,other){
+ return r.left<other.right&&r.right>other.left&&r.bottom>other.top&&r.top<other.bottom;
+}
+function fitIcon(base,point,occupied){
+ const range=iconRange(base);
+ const x=range.left+point[0]*range.width,y=range.top+point[1]*range.height;
+ const {width,height}=base;
+ // A narrower screen can push neighbors together. Try the nearest free
+ // edges without changing the coordinates saved for the original screen.
+ function candidate(left,top){
+  return new DOMRect(base.x+Math.round(left-base.x),base.y+Math.round(top-base.y),width,height);
+ }
+ const free=r=>!occupied.some(other=>overlapsIcon(r,other));
+ const target=candidate(x,y);
+ if(free(target))return target;
+ const xs=[x],ys=[y];
+ for(const r of occupied){
+  xs.push(r.left-width-3,r.right+3);
+  ys.push(r.top-height-3,r.bottom+3);
+ }
+ let best,distance=Infinity;
+ for(const left of xs)for(const top of ys){
+  if(left<range.left||top<range.top||left>range.left+range.width||top>range.top+range.height)continue;
+  const d=(left-x)**2+(top-y)**2;
+  if(d>=distance)continue;
+  const r=candidate(left,top);
+  if(free(r)){best=r;distance=d}
+ }
+ return best;
+}
+function restoreIcons(){
+ if(desktop.closest('#macShell'))return;
+ if(iconDrag){
+  iconDrag.icon.classList.remove('dragging');
+  ignoreClick=!!iconDrag.moving;iconDrag=null;
+ }
+ for(const b of desktopIcons)b.style.removeProperty('transform');
+ if(compactIcons()||!Object.keys(iconPositions).length)return;
+ const occupied=[$('#controlStrip').getBoundingClientRect()],moves=[];
+ for(const b of desktopIcons){
+  if(b.hidden)continue;
+  const base=b.getBoundingClientRect(),point=iconPositions[b.dataset.do];
+  if(point)moves.push({b,base,point});
+  else occupied.push(base);
+ }
+ for(const {b,base,point} of moves){
+  const r=fitIcon(base,point,occupied);
+  if(!r){
+   // If even the fallback positions are occupied, keep the original grid.
+   for(const icon of desktopIcons)icon.style.removeProperty('transform');
+   return;
+  }
+  setIconOffset(b,r.x-base.x,r.y-base.y);
+  occupied.push(r);
+ }
+}
 function cleanDesktop(){
- for(const b of desktop.querySelectorAll('button'))b.style.removeProperty('transform');
+ for(const id of Object.keys(iconPositions))delete iconPositions[id];
+ saveIconPositions(iconPositions);restoreIcons();
  lastMove=null;selectIcon(null);live('Desktop icons arranged');
 }
 function undoMove(){
  if(!lastMove)return;
- lastMove.icon.style.transform=lastMove.previous;
+ const {id,previous}=lastMove;
+ if(previous)iconPositions[id]=previous;
+ else delete iconPositions[id];
+ saveIconPositions(iconPositions);restoreIcons();
  lastMove=null;
 }
 function activateSurface(e){
@@ -282,7 +349,8 @@ document.addEventListener('pointerdown',e=>{
  iconDrag={icon,rect,id:e.pointerId,x:e.clientX,y:e.clientY,previous:icon.style.transform};
 });
 function compactIcons(){return innerWidth<=740||innerHeight<=560}
-desktop.addEventListener('pointermove',e=>{
+// A fast drag may leave the icon before the first pointermove reaches it.
+document.addEventListener('pointermove',e=>{
  const d=iconDrag;
  if(!d||e.pointerId!==d.id)return;
  const dx=e.clientX-d.x,dy=e.clientY-d.y;
@@ -292,10 +360,12 @@ desktop.addEventListener('pointermove',e=>{
   d.icon.setPointerCapture(d.id);d.icon.classList.add('dragging');
   const transform=getComputedStyle(d.icon).transform;
   const css=transform==='none'?new DOMMatrix():new DOMMatrix(transform);
-  d.left=css.e;d.top=css.f;
+  d.left=css.e;d.top=css.f;d.range=iconRange(d.rect);
  }
- setIconOffset(d.icon,d.left+Math.max(3-d.rect.left,Math.min(dx,innerWidth-d.rect.right-3)),
-  d.top+Math.max($('.system').offsetHeight+3-d.rect.top,Math.min(dy,innerHeight-d.rect.bottom-3)));
+ const {left,top,width,height}=d.range;
+ const x=Math.max(left,Math.min(d.rect.x+dx,left+width));
+ const y=Math.max(top,Math.min(d.rect.y+dy,top+height));
+ setIconOffset(d.icon,d.left+x-d.rect.x,d.top+y-d.rect.y);
 });
 function finishIconDrag(e){
  const d=iconDrag;
@@ -304,13 +374,16 @@ function finishIconDrag(e){
  if(!d.moving)return;
  d.icon.classList.remove('dragging');ignoreClick=true;
  const r=d.icon.getBoundingClientRect();
- const overlap=Array.from(desktop.querySelectorAll('button')).some(b=>{
-  if(b===d.icon)return false;
-  const other=b.getBoundingClientRect();
-  return r.left<other.right&&r.right>other.left&&r.bottom>other.top&&r.top<other.bottom;
- });
- if(overlap||e.type==='pointercancel')d.icon.style.transform=d.previous;
- else lastMove=d;
+ const overlap=desktopIcons.some(b=>b!==d.icon&&!b.hidden&&overlapsIcon(r,b.getBoundingClientRect()));
+ if(overlap||e.type==='pointercancel'||overlapsIcon(r,$('#controlStrip').getBoundingClientRect())){
+  d.icon.style.transform=d.previous;
+  return;
+ }
+ const range=d.range,id=d.icon.dataset.do;
+ const fraction=(value,span)=>Math.max(0,Math.min(1,value/span));
+ lastMove={id,previous:iconPositions[id]};
+ iconPositions[id]=[fraction(r.x-range.left,range.width),fraction(r.y-range.top,range.height)];
+ saveIconPositions(iconPositions);
 }
 document.addEventListener('pointerup',finishIconDrag);
 document.addEventListener('pointercancel',finishIconDrag);
