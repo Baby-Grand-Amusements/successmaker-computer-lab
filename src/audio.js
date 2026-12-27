@@ -45,14 +45,44 @@ function stopEffects(){
  for(const source of voices)source.stop();
  voices.clear();
 }
+
+// A single, softly struck tone. The bright overtones fade before the body.
+function powerChime(on){
+ if(!audioReady())return;
+ const now=context.currentTime;
+ function partial(hz,level,attack,decay){
+  const osc=context.createOscillator(),amp=context.createGain();
+  osc.frequency.setValueAtTime(hz,now);
+  if(!on)osc.frequency.exponentialRampToValueAtTime(hz*.56,now+decay);
+  amp.gain.setValueAtTime(0,now);
+  amp.gain.linearRampToValueAtTime(level,now+attack);
+  amp.gain.exponentialRampToValueAtTime(level*.42,now+decay*.26);
+  amp.gain.exponentialRampToValueAtTime(.0001,now+decay);
+  osc.connect(amp).connect(context.destination);
+  startVoice(osc,now);
+  osc.stop(now+decay+.01);
+ }
+ if(on){
+  partial(174,.072,.049,1.63);
+  partial(261,.061,.042,1.48);
+  partial(349,.044,.022,1.14);
+  partial(351,.033,.032,1.18);
+  partial(437,.029,.018,.93);
+  partial(698,.018,.008,.64);
+  partial(1052,.012,.005,.36);
+ }else{
+  partial(260,.078,.018,.46);
+  partial(521,.042,.007,.27);
+ }
+}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopEffects()});
 function blip(kind){
  if(!audioReady())return;
  try{
   const now=context.currentTime;
-  const [pitch,end,length,amount]=({power:[268,263,1.24,.082],printer:[95,174,.32,.026],start:[495,975,.24,.093],yes:[900,1160,.16,.087],try:[334,220,.14,.076],click:[660,360,.045,.05],drop:[440,296,.18,.085]})[kind];
+  const [pitch,end,length,amount]=({printer:[95,174,.32,.026],start:[495,975,.24,.093],yes:[900,1160,.16,.087],try:[334,220,.14,.076],click:[660,360,.045,.05],drop:[440,296,.18,.085]})[kind];
   const osc=context.createOscillator(),amp=context.createGain();
-  osc.type=kind==='power'?'triangle':kind==='printer'?'sawtooth':'sine';osc.frequency.setValueAtTime(pitch,now);osc.frequency.exponentialRampToValueAtTime(end,now+length*.45);
+  osc.type=kind==='printer'?'sawtooth':'sine';osc.frequency.setValueAtTime(pitch,now);osc.frequency.exponentialRampToValueAtTime(end,now+length*.45);
   amp.gain.setValueAtTime(.0001,now);amp.gain.exponentialRampToValueAtTime(amount,now+.009);amp.gain.exponentialRampToValueAtTime(.0001,now+length);
   osc.connect(amp).connect(context.destination);startVoice(osc,now);osc.stop(now+length+.01);
  }catch{/* The page also works when audio is unavailable. */}

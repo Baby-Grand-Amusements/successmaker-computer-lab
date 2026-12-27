@@ -51,6 +51,7 @@ function schoolMenu(app,key){
 
 const station=(()=>{
  const screen=$('#powerScreen'),key=$('#powerKey'),card=$('#bootCard'),row=$('#extensions'),tank=$('#fishTank');
+ const speaker=$('#startupSound');
  const surfaces=[$('.system'),desktop,frame,$('#controlStrip')];
  let timer,mode='',returnTo,lastInput=Date.now(),stopTank;
  function cover(state,label){
@@ -65,8 +66,22 @@ const station=(()=>{
   key.textContent=label;
   key.focus({preventScroll:true});
  }
+ // Some browsers hold Web Audio until a gesture. Only play while booting,
+ // so a later Finder click can never trigger a missed startup sound.
+ function endStartupAudio(){
+  context?.removeEventListener('statechange',playStartup);
+  if(document.activeElement===speaker)key.focus({preventScroll:true});
+  speaker.hidden=true;
+ }
+ function playStartup(){
+  if(mode!=='boot'||context.state!=='running')return;
+  endStartupAudio();
+  powerChime(true);
+ }
+ speaker.addEventListener('click',audioReady);
  function wake(){
   if(!mode)return;
+  if(mode==='boot')endStartupAudio();
   clearTimeout(timer);
   if(stopTank){stopTank();stopTank=null}
   mode='';
@@ -77,6 +92,10 @@ const station=(()=>{
  }
  function boot(){
   cover('boot','Skip Startup');
+  if(audioReady()){
+   context.addEventListener('statechange',playStartup);
+   playStartup();
+  }
   row.replaceChildren();
   const parts=[
    ['Starting up…','drive'],['Loading the desktop…','finderFace'],
@@ -86,6 +105,8 @@ const station=(()=>{
   let i=0;
   function step(){
    const [message,art]=parts[i++];
+   // Give an automatically starting context a moment before offering a button.
+   if(i===2&&sound&&context?.state==='suspended')speaker.hidden=false;
    $('#bootStatus').textContent=message;
    row.insertAdjacentHTML('beforeend',icon(art));
    $('.bootMeter i').style.width=Math.round(100*i/parts.length)+'%';
@@ -97,8 +118,8 @@ const station=(()=>{
   const verb=restart?'Restart':'Shut Down';
   ask(verb+' the lab Mac?','This only affects the pretend computer. Your work stays in this tab until you reload.',verb,()=>{
    closeWindow();
-   if(restart){boot();blip('power')}
-   else cover('off','Power On');
+   if(restart)boot();
+   else{cover('off','Power On');powerChime(false)}
   });
  }
  function aquarium(feed){
@@ -106,7 +127,7 @@ const station=(()=>{
   stopTank=drawTank(tank,feed);
  }
  key.addEventListener('click',()=>{
-  if(mode==='off'){boot();blip('power')}
+  if(mode==='off')boot();
   else wake();
  });
  function activity(){lastInput=Date.now()}
@@ -114,6 +135,7 @@ const station=(()=>{
   activity();
   // The aquarium wakes through the full-screen Wake button's click handler.
   if(!mode||mode==='saver')return;
+  if(mode==='boot'&&!speaker.hidden&&(e.key==='Tab'||e.target===speaker&&[' ','Enter'].includes(e.key)))return;
   if(mode==='off'&&[' ','Enter'].includes(e.key)&&!e.repeat)return;
   if(mode==='feed'&&e.key!=='Escape')return;
   e.preventDefault();e.stopImmediatePropagation();

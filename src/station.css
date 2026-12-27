@@ -12,8 +12,12 @@
 .bootMeter i{background:repeating-linear-gradient(120deg,#332786 0 5px,#635ac7 5px 10px);box-shadow:inset 0 1px #988ff4,inset 0 -1px #21124b}
 #extensions{position:absolute;left:12px;bottom:12px;display:flex;gap:6px}
 #extensions svg{width:30px;height:30px}
-#powerKey{position:absolute;bottom:14px;right:14px;background:#e5e5e5;border:1px solid #222;box-shadow:inset 1px 1px white,inset -1px -1px #858585;padding:5px 10px;font:13px var(--charcoal);border-radius:4px}
-#powerKey:active{background:#252363;color:white}
+#powerKey,#startupSound{position:absolute;background:#e5e5e5;border:1px solid #222;box-shadow:inset 1px 1px white,inset -1px -1px #858585;padding:5px 10px;font:13px var(--charcoal);border-radius:4px}
+#powerKey{bottom:14px;right:14px}
+#startupSound{top:calc(50% + 103px);display:flex;gap:7px;align-items:center}
+#startupSound svg{width:18px;height:18px}
+@media(max-height:355px){#startupSound{top:10px;left:10px}}
+#powerKey:active,#startupSound:active{background:#252363;color:white}
 #powerScreen[data-mode=off] #powerKey{position:relative;inset:auto;background:transparent;border:none;box-shadow:none;color:#c1d2db;font-size:15px;letter-spacing:.2px}
 #powerScreen[data-mode=off] #powerKey:before{content:"⏻";display:grid;place-items:center;margin:0 auto 13px;width:74px;height:74px;border-radius:50%;border:1px solid #557086;background:radial-gradient(at 45% 30%,#233040,#070910);color:#8fcffd;text-shadow:0 0 9px #438aff;font:40px Arial,sans-serif}
 #powerScreen[data-mode=off] #powerKey:hover:before{color:white;box-shadow:0 0 14px #388eff77}

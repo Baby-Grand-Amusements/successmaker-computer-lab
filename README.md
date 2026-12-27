@@ -33,7 +33,8 @@ The display stays dark while the page loads, then a brief, skippable startup lea
 - Drag the title bar to move a window. Double-click the title bar to roll it up or down. Zoom and restore with the square on the right.
 - The top-left close box returns to Finder. Reopening a student app resumes your work. The arcade reopens to the directory, where selecting a game resumes it. To switch directly, use the application menu by the clock.
 - Try the Control Strip at the bottom left to change desktop color, toggle sound, show the date, check the printer or open Finder Help.
-- The Apple menu offers **Restart** and **Shut Down**. Powering the simulated Mac back on plays a short original sound if sound is enabled. Your work stays open in memory.
+- The Mac plays a soft chime at startup. If your browser requires a click, **Play Startup Sound** appears under Welcome. Startup continues either way. The speaker beside the clock mutes the whole lab, including the quiet clicks when you open and close windows.
+- The Apple menu offers **Restart** and **Shut Down**. Your work stays open in memory.
 - **Aquarium** starts the screen saver. It also appears after a minute on an idle desktop. Click or tap anywhere to wake the Mac. Moving the pointer leaves the aquarium running. Reduced motion skips automatic startup animation and the idle screen saver.
 
 Logging out or quitting closes the active student session. Pick the same student again to recover their scores. Reloading clears unfinished work, games, temporary documents, pictures and the print queue.
