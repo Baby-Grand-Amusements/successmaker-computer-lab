@@ -7,6 +7,7 @@ const apps={
  day:{node:$('#dayApp'),label:'Lab Day',art:'dayIcon',action:'day'},
  paint:{node:$('#paintApp'),label:'Computer Lab Paint',art:'paintBox',action:'paint'},
  writer:{node:$('#writerApp'),label:'SimpleText',art:'writerIcon',action:'writer'},
+ orbit:{node:$('#orbitApp'),label:'Orbit Pop',art:'popIcon',action:'orbitPop'},
  finder:{node:finderWindow,label:'Finder',art:'finderFace'}
 };
 let selectedIcon=null,folderName='folder',listView=false;
@@ -100,6 +101,7 @@ function directory(which){
   item('day','dayIcon','Lab Day','Application'),
   item('paint','paintBox','Computer Lab Paint','Application'),
   item('writer','writerIcon','SimpleText','Application'),
+  item('orbitPop','popIcon','Orbit Pop','Game'),
   item('typing','keysIcon','Typing Practice','Activity'),
   item('sources','reading','References','Document')
  ];
@@ -111,7 +113,7 @@ function directory(which){
  showApp('finder');live(folderTitle()+', '+contents.length+' items');
 }
 function finderHelp(){
- popup('Finder Help','<div class="about">'+icon('finderFace')+'<strong>Maple Grove Computer Lab</strong></div><p>Click once to select an icon. Double-click or double-tap to open it. You can also use the arrow keys and Return.</p><p>Drag icons to arrange the desktop. Choose Special → Clean Up Desktop to put them back.</p><p>Drag the title bar to move a window or double-click it to roll it up. The box on the left closes the window. Reopen a lesson or game to continue.</p><p>Open Lab Day for Ms. Reed’s notes. Your four check marks stay in this browser when storage is available. Reset them in Lab Day. Reloading clears all other work.</p><p>Try the Apple menu for the aquarium and power controls. Look in Macintosh HD → Shared to see what the last class left behind.</p>');
+ popup('Finder Help','<div class="about">'+icon('finderFace')+'<strong>Maple Grove Computer Lab</strong></div><p>Click once to select an icon. Double-click or double-tap to open it. You can also use the arrow keys and Return.</p><p>Drag icons to arrange the desktop. Choose Special → Clean Up Desktop to put them back.</p><p>Drag the title bar to move a window or double-click it to roll it up. The box on the left closes the window. Reopen a lesson or game to continue.</p><p>Open Lab Day for Ms. Reed’s notes. Lab Day marks and fictional student scores stay in this browser when storage is available. Reset them separately in Lab Day, SuccessMaker’s Report or Reader’s Student Record. Reloading clears your other work.</p><p>Try the Apple menu for the aquarium and power controls. Look in Macintosh HD → Shared to see what the last class left behind.</p>');
 }
 function finderMenu(key){
  const selected=!!selectedIcon;

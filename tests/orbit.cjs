@@ -1,0 +1,59 @@
+const test=require('./drive.cjs');
+const assert=require('node:assert/strict');
+async function run(page,file,engine){
+ page.setDefaultTimeout(5500);
+ const get=s=>page.locator(s);
+ const click=s=>get(s).click();
+ await page.goto(file+'#desktop');
+ await click('#popShortcut');
+ assert(await get('#window').isHidden());
+ await page.keyboard.press('Enter');
+ await get('#orbitApp:visible').waitFor();
+ await page.keyboard.press('Space');
+ await page.waitForFunction(()=>Number(document.querySelector('.opScore').textContent)>0);
+ const points=await get('.opScore').textContent();
+ await click('.opGuide');assert.equal(await get('.opGuide').getAttribute('aria-pressed'),'false');
+ await click('#bar [data-do=closeWindow]');
+ assert(await get('#window').isHidden());
+ await get('#popShortcut').dblclick();
+ assert.equal(await get('.opScore').textContent(),points);
+ await click('.opReset');await click('#dialog .primary');
+ assert.equal(await get('.opScore').textContent(),'000000');
+ assert.equal(await get('.opBest').textContent(),points);
+ await page.setViewportSize({width:360,height:640});
+ const box=await get('#orbitApp canvas').boundingBox();
+ await page.mouse.click(box.x+box.width*.24,box.y+box.height*.4);
+ await page.waitForFunction(()=>document.querySelector('.opCount').innerText==='33');
+ assert((await get('#window').boundingBox()).height<=610);
+ await page.goto(file+'?replay#desktop');
+ await page.emulateMedia({reducedMotion:'reduce'});
+ // A repeatable source of colors and three winning runs, including bank shots.
+ await page.evaluate(()=>{let i=0;Math.random=()=>[.63,.17,.4,.93,.06,.54,.8][i++%7]});
+ await page.goto(file+'?replay#orbit');
+ await get('#orbitApp:visible').waitFor();
+ const rounds=[
+  [-33,24,-30,6,21,-30,-24,-45,-54],
+  [3,3,-3,-30,-3,30,-33,-30,-36,-30,-42,-42,0,-66,-42,-69,-57,-45],
+  [45,6,3,-30,-6,-30,0,30,18,-9,-33,-30,-48,18,9,-3,-45,0,-60,-6,-60,-24]
+ ];
+ for(const [n,moves] of rounds.entries()){
+  assert.match(await get('.opStage').textContent(),new RegExp('^'+(n+1)));
+  await page.evaluate(moves=>{
+   const root=document.querySelector('#orbitApp');
+   const hit=key=>root.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}));
+   let aim=0;
+   for(const target of moves){
+    while(target!==aim){const right=target>aim;hit(right?'ArrowRight':'ArrowLeft');aim+=right?3:-3}
+    hit(' ');
+   }
+  },moves);
+  assert(await get('.opCard').isVisible());
+  assert.equal(await get('.opContinue').textContent(),n<2?'Next Orbit':'Play Again');
+  await click('.opContinue');
+ }
+ assert(Number(await get('.opBest').textContent())>6000);
+ console.log(engine,'passed desktop launch, real-time firing, restart, mobile aiming, all three boards and replay');
+}
+Promise.all(process.argv.slice(2).map(async engine=>{
+ try{await test(engine,run)}catch(err){console.error(engine,err.stack);process.exitCode=1}
+}));

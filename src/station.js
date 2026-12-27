@@ -1,13 +1,14 @@
 // App aliases, documents, and common Mac menus.
 const schoolLinks=new Map([
  ['#paint','paint'],['#doodle','doodle'],['#day','day'],['#typing','typing'],
- ['#writer','writer'],['#report','bookReport'],['#shared','shared']
+ ['#writer','writer'],['#report','bookReport'],['#shared','shared'],['#orbit','orbitPop']
 ]);
 function printSchoolPage(title,selector){
  const source=$(selector);
  if(source)labPrint(title,{text:source.innerText.trim(),source});
 }
 const schoolActions={
+ orbitPop:()=>orbitPop.open(),orbitNew:()=>orbitPop.restart(),orbitGuide:()=>orbitPop.toggleGuide(),
  day:()=>labDay.open(),typing:()=>labDay.open('typing'),dayReset:()=>labDay.reset(),dayPrint:()=>labDay.print(),
  paint:()=>labPaint.open(),doodle:()=>labPaint.open(true),
  paintPrint:()=>labPaint.print(),paintSave:()=>labPaint.save(),paintUndo:()=>labPaint.undo(),
@@ -16,7 +17,7 @@ const schoolActions={
  writerNew:()=>labWriter.open('new'),writerPrint:()=>labWriter.print(),writerSave:()=>labWriter.save(),
  writerExport:()=>labWriter.exportText(),writerAll:()=>labWriter.selectAll(),
  printer:()=>{pauseArcade();labPrinter()},
- schoolHelp:()=>({day:labDay,writer:labWriter,paint:labPaint})[frame.dataset.app]?.help(),
+ schoolHelp:()=>({day:labDay,writer:labWriter,paint:labPaint,orbit:orbitPop})[frame.dataset.app]?.help(),
  shared:()=>directory('shared'),secret:()=>directory('secret'),
  saver:()=>station.aquarium(false),feedFish:()=>station.aquarium(true),
  restart:()=>station.power(true),shutdown:()=>station.power(false)
@@ -33,6 +34,7 @@ function appleCommands(){
 }
 function schoolMenu(app,key){
  const menuByApp={
+  orbit:{file:[['New Game…','orbitNew']],edit:[['Show Aim Guide','orbitGuide',orbitPop.guide()]]},
   day:{file:[['Lab Notes','day'],['Typing Practice','typing'],['Print Award…','dayPrint',false,!labDay.complete()]],
        edit:[['Reset Lab Day…','dayReset']]},
   paint:{file:[['Save as PNG…','paintSave'],['Print…','paintPrint']],

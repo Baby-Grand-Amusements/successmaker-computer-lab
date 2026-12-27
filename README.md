@@ -1,6 +1,6 @@
 # Violet Computer Lab
 
-**[Open the Mac desktop](https://dills122.github.io/successmaker-computer-lab/)** · **[Open SuccessMaker](https://dills122.github.io/successmaker-computer-lab/#successmaker)** · **[Open Accelerated Reader](https://dills122.github.io/successmaker-computer-lab/#reader)** · **[Open Cool Math Games](https://dills122.github.io/successmaker-computer-lab/#arcade)** · **[Play Field Day Lemonade Stand](https://dills122.github.io/successmaker-computer-lab/#lemonade)** · [Deployment status](https://github.com/dills122/successmaker-computer-lab/actions/workflows/pages.yml) · [Historical references](docs/research.md)
+**[Open the Mac desktop](https://dills122.github.io/successmaker-computer-lab/)** · **[Open SuccessMaker](https://dills122.github.io/successmaker-computer-lab/#successmaker)** · **[Open Accelerated Reader](https://dills122.github.io/successmaker-computer-lab/#reader)** · **[Open Cool Math Games](https://dills122.github.io/successmaker-computer-lab/#arcade)** · **[Play Field Day Lemonade Stand](https://dills122.github.io/successmaker-computer-lab/#lemonade)** · **[Play Orbit Pop](https://dills122.github.io/successmaker-computer-lab/#orbit)** · [Deployment status](https://github.com/dills122/successmaker-computer-lab/actions/workflows/pages.yml) · [Historical references](docs/research.md)
 
 A January morning in a 2004 elementary school computer lab. Double-click **SuccessMaker Enterprise** and press **Return** to let a fictional student sign in. Choose **Classroom**, then click the teal laptop. **QuickStart → Assignments** gets you to the same lessons.
 
@@ -14,7 +14,7 @@ This is an unofficial tribute inspired by memories of SuccessMaker Enterprise, A
 
 Double-click the yellow **Lab Day** notes. Ms. Reed left four optional jobs for Thursday, January 22. Finish a SuccessMaker lesson, take a Reader quiz, type three [Moon Mail messages](https://dills122.github.io/successmaker-computer-lab/#typing) and draw in Paint. Return to the notes for a sticker after each job and print an award when you have all four. Free time is always available.
 
-Only the four completion marks can survive a reload. They belong to the browser on this device and are shared by the fictional students. **Reset Day** clears them. If browser storage is unavailable they last until the page reloads. No profile, typing history, artwork or document is sent to a server or saved in browser storage.
+The four Lab Day check marks are shared by the fictional students. **Reset Day** clears the board. SuccessMaker and Reader keep their own score records for Jamie, Maya and Sam. The browser stores only those four marks and numeric score data tied to preset IDs. No names, passwords, typed documents, drawings or individual answers are stored. If browser storage is unavailable, the records last until reload.
 
 ### Making things
 
@@ -36,7 +36,15 @@ A brief, skippable startup leads to Finder. [Go straight to Finder](https://dill
 - The Apple menu offers **Restart** and **Shut Down**. Powering the simulated Mac back on plays a short original sound if sound is enabled. Your work stays open in memory.
 - **Aquarium** starts the screen saver. It also appears after a minute on an idle desktop. Click or tap anywhere to wake the Mac. Moving the pointer leaves the aquarium running. Reduced motion skips automatic startup animation and the idle screen saver.
 
-Each student application has its own fictional profile. Logging out or quitting clears that student session. Starting a new game clears that game's progress. Reloading clears the sessions, temporary documents, pictures and print queue. The four Lab Day marks are separate.
+Logging out or quitting closes the active student session. Pick the same student again to recover their scores. Reloading clears unfinished work, games, temporary documents, pictures and the print queue.
+
+## [Orbit Pop](https://dills122.github.io/successmaker-computer-lab/#orbit)
+
+[![Orbit Pop and the classroom Mac](docs/orbit.png)](https://dills122.github.io/successmaker-computer-lab/#orbit)
+
+Double-click **Orbit Pop • Unofficial**. Drag and release to fire or tap a target. Use Left and Right to aim, Shift to fine-tune and Space to shoot. The dotted line shows wall rebounds. Connect at least three matching symbols. A popped marble earns 10 points, a loose one earns 25 and consecutive matches add a bonus. Clear three orbits before running out of shots or crossing the red line.
+
+This is an original game with its own illustrations, boards and scoring. The desktop game and its high score stay in memory until you reload.
 
 ## Cool Math Games
 
@@ -69,7 +77,13 @@ Use **Home** or **Escape** to return to the directory. **Back** and **Forward** 
 
 [![Reader menu and quiz above the SuccessMaker column exercise and reading toolbar](docs/classroom.png)](https://dills122.github.io/successmaker-computer-lab/#reader)
 
-In **Reader**, select a student and choose **Login**. Open **Reading Practice**, select a title and choose **Read** to turn its pages. The literacy and newspaper options have their own readings. Click **Take Quiz** for five questions. Choose A–D or 1–4 and press Return. Print a take-home report, review your answers and check the record or your three-point goal. A score of at least 3 out of 5 earns a proportion of the available points. Only the best result for each title counts. This is a demo scoring system.
+In **Reader**, select a fictional student and choose **Login → Take Reading Practice Quizzes**.
+
+[![Ten print books from Heritage Elementary’s 2004 catalog](docs/library.png)](https://dills122.github.io/successmaker-computer-lab/#reader)
+
+**Library Books** lists ten real print titles that appeared in a 2004 school quiz catalog and the 2007 third-grade top 20. **Book Card** offers a short original reading prompt. Use your own copy of the book for the quiz. **Read Here** offers five complete on-screen readings, including two original Aesop retellings. The [research notes](docs/research.md) list the sources, years and exact ranks.
+
+Click **Read** to turn the pages of an on-screen story. The literacy and newspaper options have their own readings. Click **Take Quiz** for five questions. Choose A–D or 1–4 and press Return. Print a take-home report, review your answers and check the record or your three-point goal. A score of at least 3 out of 5 earns a proportion of the available points. Only the best result for each title counts. This is a demo scoring system. Choose **View Student Record Report → Reset** to clear that reader’s points and attempts.
 
 ## At your desk
 
@@ -85,10 +99,12 @@ In **Reader**, select a student and choose **Login**. Open **Reading Practice**,
 | The Clock Shop | Drag the red hour and blue minute hands, or use the step buttons. |
 | Rocket Math | Click a planet or aim with the arrow keys and fire with Space. |
 | Turtle Trails | Plan with the arrow keys or adjacent squares. Collect the stars and reach the boat. |
+| Word Tide | Use context clues to match five words with their meanings and earn pearls. |
+| Market Math | Pay for four supplies with coins. In the challenge round, give change from a dollar. |
 
 The circular tools in reading and math include a worked example and a current-session graph. Choose the owl and then **Practice** for a guided math example. A correct answer earns a yellow ribbon. The report counts first tries separately. Repeat uses a local English voice when available and always shows the text.
 
-Every completed lesson adds a sticker to the book. Earn all eight for a printable certificate. The speaker in the menu bar toggles sound effects. Use **F1** for help or **Escape** to leave an activity. Logging out or reloading clears the student’s lesson record.
+Every completed lesson adds a sticker to the book. Earn all ten for a printable certificate. The speaker in the menu bar toggles sound effects. Use **F1** for help or **Escape** to leave an activity. Use **Report** for the current student’s latest run, best score, combined performance and suggested practice. Print the report or choose **Reset** to clear only this student’s SuccessMaker record. Word Tide and Market Math unlock harder practice after a round at 80% or better.
 
 ## Build and play offline
 
@@ -118,11 +134,13 @@ node tests/station.cjs chromium webkit firefox
 node tests/day.cjs chromium webkit firefox
 node tests/paint.cjs chromium webkit firefox
 node tests/writer.cjs chromium webkit firefox
+node tests/records.cjs chromium webkit firefox
+node tests/orbit.cjs chromium webkit firefox
 ```
 
 ## Publishing
 
-Pull requests to `main` run the build and browser tests for the desktop and all six apps. Pushes to `main` and manual runs on that branch also deploy the checked `dist` folder through the GitHub Pages environment. Only the playable file goes to Pages.
+Pull requests to `main` run the build and browser tests for the desktop and all seven apps. Pushes to `main` and manual runs on that branch also deploy the checked `dist` folder through the GitHub Pages environment. Only the playable file goes to Pages.
 
 ## Credits
 

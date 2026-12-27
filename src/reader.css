@@ -92,3 +92,35 @@ button.arRow:hover{background:#e5edff}
  #readingApp[data-page=result]::before{display:none}
  .takeHome{inset:0!important;box-shadow:none!important}
 }
+
+/* A single selectable table with the header and status line kept in view. */
+.shelves{display:flex;gap:1cqw;position:absolute;top:9cqw;left:3.8cqw}
+#readingApp .shelves button[aria-pressed=true]{background:#182874;color:white;border-style:inset}
+.shelves+.quizzes{top:15.5cqw;bottom:10.6cqw}
+.scrollList{display:grid;grid-template-rows:auto 1fr 3.6cqw;box-shadow:none}
+.scrollList .arRow{width:100%}
+.arRows{overflow-y:scroll;scrollbar-gutter:stable;min-height:0;scrollbar-color:#cececf #e7e7e7}
+#readingApp .arRows .arRow{border:0;border-bottom:1px solid #ddd;font-weight:400;min-height:4.1cqw}
+.arRows .arRow:not([aria-pressed=true]):not(:hover){background:white}
+#readingApp .arRows .arRow:hover:not([aria-pressed=true]){background:#e5edff}
+#readingApp .quizzes .arRows .arRow{font-size:2cqw;min-height:3.84cqw}
+#readingApp .quizzes .arRows .arRow>*{padding:.32cqw .62cqw}
+#readingApp .quizzes .arRow{grid-template-columns:11.5% 8% 35% 27% 9% 9.5%}
+.arRows .arRow[aria-pressed=true]{background:#c8c9fa}
+.arRows .arRow>*{border:0}
+.arGrid.scrollList small{position:static;font-size:1.95cqw;line-height:3.4cqw;height:auto;background:#eee}
+.arRows:empty::after{content:'Take a quiz to start your reading record.';display:block;padding:2cqw;font-size:2.3cqw}
+.libraryCard{position:absolute;inset:11cqw 8cqw 12cqw;background:repeating-linear-gradient(#fff9dc 0 3.69cqw,#92b4d2 3.71cqw 3.78cqw);color:#152747;box-shadow:.3cqw .48cqw .65cqw #20304c;padding:0 3cqw;line-height:3.78cqw;overflow:auto}
+.libraryCard header,.libraryCard footer{display:flex;justify-content:space-between;font:bold 2.14cqw/3.78cqw Georgia;color:#732833}
+.libraryCard header{padding-top:1.9cqw;border-bottom:.22cqw double #a34444;background:#fff9dc;height:7.56cqw}
+#readingApp .libraryCard :is(.cardTitle,.cardTitle *,p){font-family:Georgia,serif}
+.cardTitle{margin-top:3.78cqw}
+.cardTitle b{display:block;font-size:3.25cqw}
+.libraryCard p{margin-top:3.78cqw;font-size:2.4cqw}
+.libraryCard footer{margin-top:3.78cqw;gap:1cqw}
+.libraryCard small{font-size:1.93cqw}
+@media(max-width:740px){
+ .shelves{top:8cqw}
+ #readingApp .arRows .arRow,#readingApp .quizzes .arRows .arRow{min-height:6.5cqw;font-size:2.28cqw}
+ .arControls{gap:1cqw}
+}

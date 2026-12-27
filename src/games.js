@@ -1,15 +1,17 @@
 // The original activities live entirely in the mock student's session.
-const themes=['','','','sea','rail','clockshop','cosmos','isle'];
+const themes=['','','','sea','rail','clockshop','cosmos','isle','sea','clockshop'];
 const scenes=['','sea','rail','cosmos','clockshop'];
 let scenery=0;
 const prizes=['book','paint','calculator','octopus','train','clock','rocket','turtle','shell','crab','fish','star','whale','boat','pearl','anchor'];
-const descriptions=['Read a story in three parts.','Stamp a picture and add a sentence.','Add, subtract and multiply.','Match pictures with words.','Spell four words to send the train on its way.','Move the hands to set the time.','Blast the planet with the right answer.','Plan a path to the boat.'];
+const descriptions=['Read a story in three parts.','Stamp a picture and add a sentence.','Add, subtract and multiply.','Match pictures with words.','Spell four words to send the train on its way.','Move the hands to set the time.','Blast the planet with the right answer.','Plan a path to the boat.','Use sentence clues to find the meaning.','Pay for school supplies with coins.'];
 const gameHelp={
  3:'Turn over two cards. A picture goes with its word. Find all six pairs in as few turns as you can. A new deck is shuffled each time.',
  4:'Click the letter blocks in order to spell the picture word, or type the letters. Use Undo or Backspace to remove one. Hint gives you the next letter. Fill every car to send the train away.',
  5:'Read the time on the ticket. Drag the short red hand to the hour and the long blue hand to the minutes. You can also use the plus and minus buttons. Each big mark is five minutes. Choose Check.',
  6:'Tap the planet with the correct answer to fire. Or steer with the left and right arrow keys and press Space to shoot. A missed shot gives you another try. Hit six planets.',
- 7:'Plan your trip with the arrows or the keyboard. You can also click the next square. Collect every star, avoid rocks and end at the sailboat. A dotted line shows your plan. Click Swim or press Return to run it.'
+ 7:'Plan your trip with the arrows or the keyboard. You can also click the next square. Collect every star, avoid rocks and end at the sailboat. A dotted line shows your plan. Click Swim or press Return to run it.',
+ 8:'Read the sentence. Choose the meaning of the yellow word. A wrong choice gives you a clue. Answer five to fill the tide pool. Score 80% to try harder words next time.',
+ 9:'Use pennies, nickels, dimes and quarters to pay the exact cost. Undo takes one coin back. Check your total for a hint. Score 80% to try making change next time.'
 };
 const rand=(a,b)=>a+Math.floor(Math.random()*(b+1-a));
 function shuffled(items){
@@ -32,13 +34,13 @@ let returnPage='room';
 function album(){
  if(view!=='album')returnPage=view;
  const badges=labels.map((l,i)=>button('medal'+i,decal(i)+'<span>'+l+'</span>',i in log?'full':'empty','aria-label="'+l+(i in log?', sticker earned':', earn this sticker')+'"')).join('');
- show('album','My Sticker Book','<section class="binder"><h2>'+name()+'’s Sticker Book <span>'+Object.keys(log).length+' of 8</span></h2><div class="pages">'+badges+'</div><div class="rings"></div><p>'+(Object.keys(log).length===8?'You earned your certificate!':'Click a sticker to choose a lesson.')+'</p></section>',
- 'Use your stickers in Story Painter.',(Object.keys(log).length===8?opener('Certificate','certificate',true):'')+opener('Report','report')+opener('Back','backAlbum'));
+ show('album','My Sticker Book','<section class="binder"><h2>'+name()+'’s Sticker Book <span>'+Object.keys(log).length+' of '+labels.length+'</span></h2><div class="pages">'+badges+'</div><div class="rings"></div><p>'+(Object.keys(log).length===labels.length?'You earned your certificate!':'Click a sticker to choose a lesson.')+'</p></section>',
+ 'Use your stickers in Story Painter.',(Object.keys(log).length===labels.length?opener('Certificate','certificate',true):'')+opener('Report','report')+opener('Back','backAlbum'));
 }
 function certificate(){
- if(Object.keys(log).length!==8)return;
+ if(Object.keys(log).length!==labels.length)return;
  const strip=labels.map((_,i)=>decal(i)).join('');
- show('certificate','Certificate of Achievement','<article class="diploma"><div class="foil">'+strip+'</div><p class="sealText">Maple Grove Elementary School</p><h2>Certificate of Achievement</h2><p>Presented to</p><strong>'+name()+'</strong><p>for completing all eight Computer Lab activities</p><div class="signatures"><span>Ms. Reed</span>'+icon('sunstar')+'<span>January 22, 2004</span></div></article>','All eight stickers collected!',opener('Print…','printAward')+opener('Back','fromCertificate'));
+ show('certificate','Certificate of Achievement','<article class="diploma"><div class="foil">'+strip+'</div><p class="sealText">Maple Grove Elementary School</p><h2>Certificate of Achievement</h2><p>Presented to</p><strong>'+name()+'</strong><p>for completing all ten Computer Lab activities</p><div class="signatures"><span>Ms. Reed</span>'+icon('sunstar')+'<span>January 22, 2004</span></div></article>','All ten stickers collected!',opener('Print…','printAward')+opener('Back','fromCertificate'));
 }
 function closeAlbum(){({quick,room,chooser:choose,picker,done:choose}[returnPage]||homePage)()}
 let game=null;
@@ -69,8 +71,10 @@ function say(msg,signal=''){
 }
 const note=t=>'<div class="gameNote" role="status">'+t+'</div>';
 function award(message){
- game.won=true;game.busy=false;log[selection]=message;labEarn('lesson');
- scene.insertAdjacentHTML('beforeend','<div class="victory"><div>'+decal(selection)+'<strong>'+['','','','All six pairs!','All aboard!','Right on time!','Mission complete!','Safe at the dock!'][selection]+'</strong><p>'+message+'</p>'+keycap('finish','Get Sticker','green')+'</div></div>');
+ game.won=true;game.busy=false;
+ const correct=[0,0,0,6,4,4,6,3,5,4][selection];
+ recordLesson(message,correct,selection===3?game.turns:correct+game.misses);
+ scene.insertAdjacentHTML('beforeend','<div class="victory"><div>'+decal(selection)+'<strong>'+['','','','All six pairs!','All aboard!','Right on time!','Mission complete!','Safe at the dock!','Five words found!','All paid up!'][selection]+'</strong><p>'+message+'</p>'+keycap('finish','Get Sticker','green')+'</div></div>');
  blip('start');$('[data-do=g_finish]').focus({preventScroll:true});
 }
 function startGame(){
@@ -80,12 +84,14 @@ function startGame(){
  if(selection===5)shop();
  if(selection===6)space();
  if(selection===7)trails();
+ if(selection===8)wordTide();
+ if(selection===9)marketMath();
 }
 function handleGame(action){
  if(!game||game.busy)return;
  if(game.won){if(action==='finish')finish();return}
  const [,cmd,num]=/^(\D+)(\d*)$/.exec(action);
- [null,null,null,flip,spell,turn,fly,plan][selection](cmd,Number(num));
+ [null,null,null,flip,spell,turn,fly,plan,tidePick,marketPay][selection](cmd,Number(num));
 }
 function gameKey(e){
  if(!game||game.won||['Escape','Tab'].includes(e.key)||(!scene.contains(e.target)&&e.target!==document.body))return false;
@@ -334,7 +340,7 @@ function plan(cmd,i){
     say('All the stars are on board!','yes');
     later(()=>{if(++g.round===3)award('3 islands explored');else trails()},960);
    }else{
-    say(left.length?'Your path missed a star. Keep planning!':'End your path at the sailboat.');
+    g.misses++;say(left.length?'Your path missed a star. Keep planning!':'End your path at the sailboat.');
     g.busy=false;turtleAt(g.origin);routeDisplay();$$('.picked').forEach(el=>el.classList.remove('picked'));
    }
   };

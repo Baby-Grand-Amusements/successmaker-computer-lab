@@ -1,0 +1,49 @@
+/* Ten stickers on a two-page spread. */
+.canvas .list{overflow:auto}
+.canvas .list button{font-size:2.08cqw;height:4.48cqw;padding:.48cqw .65cqw}
+.binder .pages{grid-template-columns:repeat(5,20%);background:repeating-linear-gradient(#fffdeb 0 3.34cqw,#c7d6e7 3.35cqw 3.45cqw)}
+.binder .rings{display:none}
+.binder .pages button{font-size:1.96cqw;padding:.4cqw}
+.binder .pages .decal{width:15.8cqw}
+.diploma .foil .decal{width:7.4cqw}
+.tools.earned{gap:.6cqw}
+#dialog[open]:has(.schoolResults){width:min(630px,96vw);display:flex;flex-direction:column}
+#dialog:has(.schoolResults) .titlebar{flex:none;height:auto;min-height:var(--top)}
+#dialog:has(.schoolResults) .message{min-height:0;overflow:auto}
+#dialog:has(.schoolResults) .actions{flex:none}
+.schoolResults{font:14px/1.35 Geneva,Arial,sans-serif;overflow:auto}
+.schoolResults th{text-align:left}
+.schoolResults td{text-align:center}
+.schoolResults thead{background:#162686;color:white}
+.schoolResults tbody tr:nth-child(even){background:#ebedff}
+.schoolResults p+p{margin-top:6px}
+@media(max-width:540px){
+ #dialog:has(.schoolResults) .message{padding:8px 3px}
+ #dialog:has(.schoolResults) .actions{gap:6px;flex-wrap:wrap;padding:5px}
+ #dialog:has(.schoolResults) .classic{padding:3px 8px;font-size:13px;min-width:52px}
+ .schoolResults{font-size:12px}
+ .schoolResults :is(th,td){padding:3px}
+}
+.tideCard,.cashBox{position:absolute;left:8%;right:8%;top:16%;height:34%;display:flex;align-items:center;border:.6cqw ridge #ffcf73;box-shadow:0 .45cqw 1.1cqw #0c154b99;border-radius:2cqw;background:#fff9d9;color:#172659;font:bold 3.35cqw/1.36 Georgia,serif;padding:1.7cqw;gap:2cqw}
+.tideCard>div{width:19cqw;flex:none}
+.tideCard mark{background:#ffe144;color:#36104b;padding:0 .3cqw}
+.tideChoices,.coinDrawer,.cashKeys,.tidePrize{position:absolute;display:flex;align-items:center;justify-content:center;gap:3cqw;left:0;right:0;top:55%}
+.tideShell{display:grid;justify-items:center;min-width:26cqw;gap:.25cqw}
+.tideShell .decal{width:9.3cqw}
+.tidePrize{top:79%;gap:2cqw}
+.tidePrize i{border-radius:50%;border:.23cqw solid #bfecff;background:#00416acc;box-shadow:inset .24cqw .6cqw #02054388}
+.tidePrize>*{width:6.3cqw;height:6.3cqw}
+.cashBox{left:11%;right:11%;top:14%;height:36%;font:bold 2.9cqw Arial;color:#441e0d;background:linear-gradient(120deg,#fffdec,#f9cd83)}
+.cashBox>div{width:33%;display:grid;justify-items:center;gap:1cqw}
+.cashBox strong{font-size:2.43cqw}
+.cashBox .decal{width:16cqw}
+.cashBox section{flex:1}
+.cashTotal{display:block;margin:1.25cqw auto;padding:.2cqw;color:#abff8f;font:bold 7.2cqw Monaco,monospace;background:#113627;text-shadow:0 0 .55cqw #30fd33;border:.61cqw inset #a37751}
+.cashCount{font-size:2.13cqw;white-space:nowrap}
+.coinDrawer{top:53%;gap:2.2cqw}
+.coinDrawer .coin{width:16cqw;display:grid;justify-items:center;font-size:2.12cqw;gap:.6cqw;background:linear-gradient(#87432e,#402317);color:#fff6c4;text-shadow:0 1px #261410}
+.coin b{width:9cqw;height:9cqw;display:grid;place-items:center;font-size:3.3cqw;line-height:1;letter-spacing:-.13cqw;border-radius:50%;border:.6cqw ridge #ddd;color:#454056;text-shadow:.15cqw .16cqw #fff;background:linear-gradient(120deg,#9594a1,#fff,#9896aa);box-shadow:0 .27cqw .35cqw #191009}
+.coin.c3 b{color:#562712;border-color:#e88e58;background:linear-gradient(110deg,#ac5b2e,#ffcf9e,#ba6a30)}
+.cashKeys{top:77%}
+.cashKeys button:disabled{opacity:.86}
+.cashKeys button{min-width:14cqw;padding:1cqw 1.8cqw}
