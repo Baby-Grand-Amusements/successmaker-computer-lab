@@ -51,6 +51,7 @@ function schoolMenu(app,key){
 
 const station=(()=>{
  const screen=$('#powerScreen'),key=$('#powerKey'),card=$('#bootCard'),row=$('#extensions'),tank=$('#fishTank');
+ const mac=$('#labMac'),exterior=$('#exterior');
  const surfaces=[$('.system'),desktop,frame,$('#controlStrip')];
  let timer,mode='',returnTo,lastInput=Date.now(),stopTank;
  function cover(state,label){
@@ -66,11 +67,21 @@ const station=(()=>{
   key.focus({preventScroll:true});
  }
  function off(){cover('off','Power On')}
+ function finishZoom(){screen.classList.remove('entering')}
+ exterior.addEventListener('animationend',e=>{if(e.target===exterior)finishZoom()});
+ function enterMac(width){
+  // The central 448 x 336 portion of the 800-unit case is inside the curved glass.
+  const scale=Math.max(screen.clientWidth/448,screen.clientHeight/336)*800/width;
+  screen.style.setProperty('--zoom',scale);
+  screen.style.setProperty('--start-size',Math.min(.64,width*.38/card.offsetWidth));
+  screen.classList.add('entering');
+ }
  function wake(){
   if(!mode)return;
   // A browser with audio disabled must not defer the chime to a later click.
   if(mode==='boot'&&context&&context.state!=='running')stopEffects();
   clearTimeout(timer);
+  finishZoom();
   if(stopTank){stopTank();stopTank=null}
   mode='';
   screen.hidden=true;
@@ -79,9 +90,11 @@ const station=(()=>{
   (returnTo?.isConnected&&returnTo!==document.body?returnTo:desktop).focus({preventScroll:true});
  }
  function boot(){
+  const width=mode==='off'&&!reduced()?mac.getBoundingClientRect().width:0;
   cover('boot','Skip Startup');
   // Start Web Audio inside the power button or Restart confirmation gesture.
   powerChime(true);
+  if(width)enterMac(width);
   row.replaceChildren();
   const parts=[
    ['Starting up…','drive'],['Loading the desktop…','finderFace'],
