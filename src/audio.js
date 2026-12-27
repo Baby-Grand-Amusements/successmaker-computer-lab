@@ -1,0 +1,67 @@
+// All sounds share the Mac's speaker switch and a single Web Audio context.
+let context;
+function audioReady(){
+ if(!sound||document.hidden)return false;
+ try{
+  context??=new (window.AudioContext||window.webkitAudioContext)();
+  if(context.state==='suspended'||context.state==='interrupted')context.resume().catch(()=>{});
+  return context.state!=='closed';
+ }catch{return false}
+}
+
+const clips=SOUND_SAMPLES,decoded=new Map(),voices=new Set();
+function sample(name,{volume=.65,rate=1,delay=0,pan=0}={}){
+ if(!audioReady())return;
+ if(!decoded.has(name)){
+  const bytes=Uint8Array.from(atob(clips[name]),c=>c.charCodeAt(0));
+  const data=new DataView(bytes.buffer);
+  const buffer=context.createBuffer(1,bytes.length/2,22050),out=buffer.getChannelData(0);
+  for(let i=0;i<out.length;i++)out[i]=data.getInt16(i*2,true)/32768;
+  decoded.set(name,buffer);
+ }
+ const source=context.createBufferSource(),gain=context.createGain();
+ source.buffer=decoded.get(name);
+ source.playbackRate.value=rate;
+ gain.gain.value=volume;
+ source.connect(gain);
+ if(pan&&context.createStereoPanner){
+  const stereo=context.createStereoPanner();
+  stereo.pan.value=pan;
+  gain.connect(stereo).connect(context.destination);
+ }else gain.connect(context.destination);
+ startVoice(source,context.currentTime+delay);
+}
+function startVoice(source,when){
+ // Bound simultaneous tails, including rapid fire with reduced motion.
+ if(voices.size>=12){
+  const oldest=voices.values().next().value;
+  oldest.stop();voices.delete(oldest);
+ }
+ voices.add(source);
+ source.onended=()=>voices.delete(source);
+ source.start(when);
+}
+function stopEffects(){
+ for(const source of voices)source.stop();
+ voices.clear();
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopEffects()});
+function blip(kind){
+ if(!audioReady())return;
+ try{
+  const now=context.currentTime;
+  const [pitch,end,length,amount]=({power:[268,263,1.24,.082],printer:[95,174,.32,.026],start:[495,975,.24,.093],yes:[900,1160,.16,.087],try:[334,220,.14,.076],click:[660,360,.045,.05],drop:[440,296,.18,.085]})[kind];
+  const osc=context.createOscillator(),amp=context.createGain();
+  osc.type=kind==='power'?'triangle':kind==='printer'?'sawtooth':'sine';osc.frequency.setValueAtTime(pitch,now);osc.frequency.exponentialRampToValueAtTime(end,now+length*.45);
+  amp.gain.setValueAtTime(.0001,now);amp.gain.exponentialRampToValueAtTime(amount,now+.009);amp.gain.exponentialRampToValueAtTime(.0001,now+length);
+  osc.connect(amp).connect(context.destination);startVoice(osc,now);osc.stop(now+length+.01);
+ }catch{/* The page also works when audio is unavailable. */}
+}
+function toggleSound(){
+ sound=!sound;
+ if(!sound){stopEffects();window.speechSynthesis?.cancel()}
+ $$('[data-do="sound"]').forEach(b=>{b.setAttribute('aria-pressed',String(sound));b.title=sound?'Turn sound off':'Turn sound on'});
+
+ if(sound)blip('yes');
+ live(sound?'Sound on':'Sound off');
+}

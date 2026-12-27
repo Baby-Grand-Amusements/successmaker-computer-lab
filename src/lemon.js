@@ -39,7 +39,7 @@ const lemonade=(()=>{
   s.cash-=cost;s.stock=left;s.extra.fill(0);
   s.stage='open';s.paused=false;
   s.sale={cost,made:s.count*6,sold:0,seen:0,earned:0,misses:0,comment:'Here they come!',change:null,bonus:0};
-  blip('start');scheduleSale(s);
+  sample('pour',{rate:1.1});scheduleSale(s);
  }
  function feedback(s){
   const [lemon,sweet,ice]=s.schedule[s.slot].mix.map((x,i)=>s.recipe[i]-x);
@@ -85,7 +85,7 @@ const lemonade=(()=>{
    if(s.stage!=='open'||s.paused||arcade.page!=='lemon'||!arcadeActive())return;
    if(s.ending){close(s);s.ending=false;drawArcade();return}
    s.ending=serve(s);
-   if(s.sale.bought)blip('click');
+   if(s.sale.bought)sample('coin',{volume:.47,rate:1+.04*(s.sale.sold%3)});
    // Keep the price controls mounted as the line advances.
    refreshSale(s);
    scheduleSale(s);

@@ -4,6 +4,17 @@ async function run(page,file,engine){
  page.setDefaultTimeout(5500);
  const get=s=>page.locator(s);
  const click=s=>get(s).click();
+ // Observe real playback requests, including the first interaction on a deep link.
+ await page.addInitScript(()=>{
+  window.played=[];
+  const start=AudioBufferSourceNode.prototype.start;
+  AudioBufferSourceNode.prototype.start=function(...args){
+   start.apply(this,args);
+   const clip=[...decoded].find(([,buffer])=>this.buffer===buffer);
+   if(clip)played.push(clip[0]);
+  };
+ });
+ const played=()=>page.evaluate(()=>window.played);
  await page.goto(file+'#desktop');
  await click('#popShortcut');
  assert(await get('#window').isHidden());
@@ -11,6 +22,7 @@ async function run(page,file,engine){
  await get('#orbitApp:visible').waitFor();
  await page.keyboard.press('Space');
  await page.waitForFunction(()=>Number(document.querySelector('.opScore').textContent)>0);
+ assert.deepEqual(await played(),['launch','match']);
  const points=await get('.opScore').textContent();
  await click('.opGuide');assert.equal(await get('.opGuide').getAttribute('aria-pressed'),'false');
  await click('#bar [data-do=closeWindow]');
@@ -21,10 +33,23 @@ async function run(page,file,engine){
  assert.equal(await get('.opScore').textContent(),'000000');
  assert.equal(await get('.opBest').textContent(),points);
  await page.setViewportSize({width:360,height:640});
+ await click('.volume');
+ assert.equal(await get('.volume').getAttribute('aria-pressed'),'false');
+ assert(await page.evaluate(()=>voices.size===0));
  const box=await get('#orbitApp canvas').boundingBox();
  await page.mouse.click(box.x+box.width*.24,box.y+box.height*.4);
  await page.waitForFunction(()=>document.querySelector('.opCount').innerText==='33');
  assert((await get('#window').boundingBox()).height<=610);
+ await page.waitForFunction(()=>document.querySelector('.opNote').textContent!=='Aim and fire. Match three of the same kind.');
+ assert.deepEqual(await played(),['launch','match']);
+ await click('.volume');
+ assert.equal(await get('#controlStrip [data-do=sound]').getAttribute('aria-pressed'),'true');
+ await page.goto(file+'?bank#orbit');
+ for(let n=0;n<14;n++)await page.keyboard.press('ArrowRight');
+ assert.deepEqual(await played(),[]);
+ await page.keyboard.press('Space');
+ await page.waitForFunction(()=>window.played.length>=3);
+ assert.deepEqual(await played(),['launch','bank','knock']);
  await page.goto(file+'?replay#desktop');
  await page.emulateMedia({reducedMotion:'reduce'});
  // A repeatable source of colors and three winning runs, including bank shots.
@@ -52,7 +77,15 @@ async function run(page,file,engine){
   await click('.opContinue');
  }
  assert(Number(await get('.opBest').textContent())>6000);
- console.log(engine,'passed desktop launch, real-time firing, restart, mobile aiming, all three boards and replay');
+ assert((await played()).includes('drop'));
+ assert((await played()).includes('sparkle'));
+ // Audio can be unavailable or disabled by the browser. Shots must still count.
+ await page.addInitScript(()=>{window.AudioContext=window.webkitAudioContext=undefined});
+ await page.goto(file+'?silent#orbit');
+ await click('.opShoot');
+ assert(Number(await get('.opScore').textContent())>0);
+ assert.deepEqual(await played(),[]);
+ console.log(engine,'passed launch, banking and match sounds, mute, silent play, restart, mobile aiming, all three boards and replay');
 }
 Promise.all(process.argv.slice(2).map(async engine=>{
  try{await test(engine,run)}catch(err){console.error(engine,err.stack);process.exitCode=1}

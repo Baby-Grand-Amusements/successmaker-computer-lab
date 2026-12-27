@@ -212,8 +212,12 @@ function readerAction(cmd){
  }
  else if(cmd==='login'){ar.record=scoreBooks.get('reader',ar.profile);return arGo('menu')}
  else if(cmd.startsWith('kind')){ar.kind=i;ar.shelf=0;ar.book=library.findIndex(matchesShelf);ar.page='list'}
- else if(cmd==='read'){ar.leaf=0;ar.page='book'}
- else if(cmd==='page'||cmd==='prev')ar.leaf=Math.max(0,Math.min(library[ar.book].pages.length-1,ar.leaf+(cmd==='page'?1:-1)));
+ else if(cmd==='read'){ar.leaf=0;ar.page='book';sample('paper')}
+ else if(cmd==='page'||cmd==='prev'){
+  const next=Math.max(0,Math.min(library[ar.book].pages.length-1,ar.leaf+(cmd==='page'?1:-1)));
+  if(ar.leaf!==next)sample('paper',{rate:cmd==='page'?1.22:.96});
+  ar.leaf=next;
+ }
  else if(cmd==='take'){
   const b=library[ar.book];
   return popup('Reading Quiz','<p><b>'+b.title+'</b> by '+b.author+'</p><p>Quiz '+b.id+' &nbsp; · &nbsp; 5 questions &nbsp; · &nbsp; '+b.points.toFixed(1)+' possible points</p><p>'+(b.rank?'Read the print book first. These five questions were written for this demo.':'Read the selection before you begin. You can change each answer until you click Next.')+'</p>',[['Cancel'],['Start Quiz',()=>{
@@ -232,7 +236,8 @@ function readerAction(cmd){
    const when=schoolTime().toLocaleString('en-US',{dateStyle:'short',timeStyle:'short'});
    ar.record[ar.book]={last:score,when,best:Math.max(score,prior?.best||0),count:1+(prior?.count||0)};
    scoreBooks.save('reader',ar.profile,ar.record);
-   ar.page='result';labEarn('reader');blip('yes');
+   ar.page='result';labEarn('reader');sample('paper',{rate:1.38});
+   if(score===5)sample('sparkle',{delay:.18});
   }
  }else if(cmd==='cancel')return ask('Stop this quiz?','This unfinished quiz will be left out of your record.','Stop',()=>arGo('list'));
  else if(cmd==='back')ar.page=({list:'menu',book:'list',review:'result',roster:'roster'}[ar.page]||'menu');

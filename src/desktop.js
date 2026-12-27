@@ -1,26 +1,3 @@
-let context;
-function blip(kind){
- if(!sound)return;
- try{
-  context??=new (window.AudioContext||window.webkitAudioContext)();
-  if(context.state==='suspended')context.resume();
-  const now=context.currentTime;
-  const [pitch,end,length,amount]=({power:[268,263,1.24,.082],printer:[95,174,.32,.026],start:[495,975,.24,.059],yes:[900,1160,.16,.054],try:[334,220,.14,.042],click:[660,360,.045,.032],drop:[440,296,.18,.054]})[kind];
-  const osc=context.createOscillator(),amp=context.createGain();
-  osc.type=kind==='power'?'triangle':kind==='printer'?'sawtooth':'sine';osc.frequency.setValueAtTime(pitch,now);osc.frequency.exponentialRampToValueAtTime(end,now+length*.45);
-  amp.gain.setValueAtTime(.0001,now);amp.gain.exponentialRampToValueAtTime(amount,now+.009);amp.gain.exponentialRampToValueAtTime(.0001,now+length);
-  osc.connect(amp).connect(context.destination);osc.start(now);osc.stop(now+length+.01);
- }catch{/* The page also works when audio is unavailable. */}
-}
-function toggleSound(){
- sound=!sound;
- if(!sound)window.speechSynthesis?.cancel();
- $$('[data-do="sound"]').forEach(b=>{b.setAttribute('aria-pressed',String(sound));b.title=sound?'Turn sound off':'Turn sound on'});
-
- if(sound)blip('yes');else if(context)context.suspend().catch(()=>{});
- live(sound?'Sound on':'Sound off');
-}
-
 // Local Mac-style desktop
 const clockStart=Date.now();
 let showDate=false;

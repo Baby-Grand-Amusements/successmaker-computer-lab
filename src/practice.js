@@ -82,6 +82,7 @@ function marketPay(cmd,i){
  if(cmd==='coin'){
   if(g.total>=100){say('Use Undo or Clear to take coins back.');return}
   g.purse.push(coinValues[i]);
+  sample('coin',{rate:1.16-.09*i,volume:.52});
  }
  countMoney();say('Check your coins when you are ready.');
 }

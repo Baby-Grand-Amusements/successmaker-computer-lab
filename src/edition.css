@@ -146,7 +146,7 @@ body{font-family:"Lucida Grande",Arial,sans-serif}
  .metal,.tools .metal{font-size:2.58cqw}
  .foot .hint{max-height:40px}
 }
-@media(max-width:380px){.sysright .volume{display:none}.system button{padding:0 5px}.foot .classic{font-size:11px}.foot .hint{font-size:10px}}
+@media(max-width:380px){.system button{padding:0 5px}.foot .classic{font-size:11px}.foot .hint{font-size:10px}}
 
 
 .canvas>.quickmark{width:102%;height:102%;left:-22%;top:9%}

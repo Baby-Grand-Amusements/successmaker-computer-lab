@@ -25,7 +25,7 @@ The four Lab Day check marks are shared by the fictional students. **Reset Day**
 
 ## Using the Mac
 
-A brief, skippable startup leads to Finder. [Go straight to Finder](https://dills122.github.io/successmaker-computer-lab/#desktop) or use an app link to bypass startup. The simulator uses one foreground window at a time.
+The display stays dark while the page loads, then a brief, skippable startup leads to Finder. [Go straight to Finder](https://dills122.github.io/successmaker-computer-lab/#desktop) or use an app link to bypass startup. The simulator uses one foreground window at a time.
 
 - Click an icon once to select it. Double-click, double-tap or press Return to open it. Click the desktop to deselect.
 - Drag icons to arrange the desktop. Use **Edit → Undo Move** or **Special → Clean Up Desktop** to restore them.
@@ -43,6 +43,8 @@ Logging out or quitting closes the active student session. Pick the same student
 [![Orbit Pop and the classroom Mac](docs/orbit.png)](https://dills122.github.io/successmaker-computer-lab/#orbit)
 
 Double-click **Orbit Pop • Unofficial**. Drag and release to fire or tap a target. Use Left and Right to aim, Shift to fine-tune and Space to shoot. The dotted line shows wall rebounds. Connect at least three matching symbols. A popped marble earns 10 points, a loose one earns 25 and consecutive matches add a bonus. Clear three orbits before running out of shots or crossing the red line.
+
+Listen for the launcher, a ping on the side the marble hits and a clatter as loose marbles fall. Consecutive matches raise the pitch of the pops. Click the speaker by the clock to mute the whole Mac.
 
 This is an original game with its own illustrations, boards and scoring. The desktop game and its high score stay in memory until you reload.
 
@@ -108,7 +110,7 @@ Every completed lesson adds a sticker to the book. Earn all ten for a printable 
 
 ## Build and play offline
 
-Node.js 22 builds the full demo as a single file with embedded artwork. Open `dist/index.html` directly in a browser. No server, account, or runtime dependencies are required.
+Node.js 22 builds the full demo as a single file with embedded artwork and sound effects. Open `dist/index.html` directly in a browser. No server, account, or runtime dependencies are required.
 
 ```sh
 npm run build
@@ -144,4 +146,4 @@ Pull requests to `main` run the build and browser tests for the desktop and all 
 
 ## Credits
 
-The desktop and educational software are new illustrations of remembered interfaces. The background and sticker sheets use generated artwork. Historical material is linked in the research notes. Product names and marks belong to their respective owners.
+The desktop and educational software are new illustrations of remembered interfaces. The background and sticker sheets use generated artwork. The short effects in `assets/sounds` were made with OpenAI Sound, trimmed and mixed for the lab. The Mac also uses synthesized Web Audio effects. Historical material is linked in the research notes. Product names and marks belong to their respective owners.

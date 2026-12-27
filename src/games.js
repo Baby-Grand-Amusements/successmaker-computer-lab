@@ -75,7 +75,7 @@ function award(message){
  const correct=[0,0,0,6,4,4,6,3,5,4][selection];
  recordLesson(message,correct,selection===3?game.turns:correct+game.misses);
  scene.insertAdjacentHTML('beforeend','<div class="victory"><div>'+decal(selection)+'<strong>'+['','','','All six pairs!','All aboard!','Right on time!','Mission complete!','Safe at the dock!','Five words found!','All paid up!'][selection]+'</strong><p>'+message+'</p>'+keycap('finish','Get Sticker','green')+'</div></div>');
- blip('start');$('[data-do=g_finish]').focus({preventScroll:true});
+ sample('sparkle');$('[data-do=g_finish]').focus({preventScroll:true});
 }
 function startGame(){
  leaveGame();game={busy:false,won:false,round:0,misses:0};
@@ -364,7 +364,8 @@ function plan(cmd,i){
 
 // Short synthesized sound effects use the desktop's existing audio switch.
 function effect(kind){
- if(!sound||!context||context.state!=='running')return;
+ if(kind==='bubble')return sample('bubble',{rate:1.14,volume:.48});
+ if(!audioReady())return;
  const t=context.currentTime;
  if(kind==='steam'){
   const samples=Math.ceil(.2*context.sampleRate);
@@ -373,14 +374,14 @@ function effect(kind){
   for(const d of [0,.38,.69,.94,1.15,1.32]){
    const src=context.createBufferSource(),f=context.createBiquadFilter(),v=context.createGain();
    src.buffer=buf;f.type='bandpass';f.frequency.value=1040;v.gain.value=.082;
-   src.connect(f);f.connect(v);v.connect(context.destination);src.start(t+d);
+   src.connect(f);f.connect(v);v.connect(context.destination);startVoice(src,t+d);
   }
   return
  }
- const [a,b,life]=({bubble:[430,1270,.105],shot:[1560,129,.27],tick:[1290,673,.042]})[kind];
+ const [a,b,life]=({shot:[1560,129,.27],tick:[1290,673,.042]})[kind];
  const tone=context.createOscillator(),gain=context.createGain();
  tone.type=kind==='shot'?'triangle':'sine';
  tone.frequency.setValueAtTime(a,t);tone.frequency.exponentialRampToValueAtTime(b,t+life*.82);
  gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.052,t+.008);gain.gain.exponentialRampToValueAtTime(.0001,t+life);
- tone.connect(gain);gain.connect(context.destination);tone.start(t);tone.stop(t+life);
+ tone.connect(gain);gain.connect(context.destination);startVoice(tone,t);tone.stop(t+life);
 }
