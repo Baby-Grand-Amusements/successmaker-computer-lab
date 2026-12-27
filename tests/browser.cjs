@@ -20,6 +20,7 @@ async function play(p,old,engine){
  await p.emulateMedia({reducedMotion:'reduce'});
  await p.goto(dest);p.setDefaultTimeout(10500);
  await p.setViewportSize({width:1254,height:778});
+ await p.getByRole('button',{name:'Power On'}).click();
  const click=s=>p.locator(s).click(),act=a=>click('button[data-do="'+a+'"]:visible'),g=a=>act('g_'+a),key=k=>p.keyboard.press(k),ok=()=>click('dialog .primary');
  const assertScene=async view=>p.waitForFunction(v=>document.querySelector('#scene').dataset.view===v,view);
  const wait=async()=>p.waitForFunction(()=>game&&!game.busy);

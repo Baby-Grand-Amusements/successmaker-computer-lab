@@ -2,7 +2,7 @@
 
 **[Open the Mac desktop](https://dills122.github.io/successmaker-computer-lab/)** · **[Open SuccessMaker](https://dills122.github.io/successmaker-computer-lab/#successmaker)** · **[Open Accelerated Reader](https://dills122.github.io/successmaker-computer-lab/#reader)** · **[Open Cool Math Games](https://dills122.github.io/successmaker-computer-lab/#arcade)** · **[Play Field Day Lemonade Stand](https://dills122.github.io/successmaker-computer-lab/#lemonade)** · **[Play Orbit Pop](https://dills122.github.io/successmaker-computer-lab/#orbit)** · [Deployment status](https://github.com/dills122/successmaker-computer-lab/actions/workflows/pages.yml) · [Historical references](docs/research.md)
 
-A January morning in a 2004 elementary school computer lab. Double-click **SuccessMaker Enterprise** and press **Return** to let a fictional student sign in. Choose **Classroom**, then click the teal laptop. **QuickStart → Assignments** gets you to the same lessons.
+A January morning in a 2004 elementary school computer lab. Press the gold power button on the iMac. Double-click **SuccessMaker Enterprise** and press **Return** to let a fictional student sign in. Choose **Classroom**, then click the teal laptop. **QuickStart → Assignments** gets you to the same lessons.
 
 [![The Classroom folder on the simulated Mac desktop](docs/finder.png)](https://dills122.github.io/successmaker-computer-lab/)
 
@@ -25,7 +25,7 @@ The four Lab Day check marks are shared by the fictional students. **Reset Day**
 
 ## Using the Mac
 
-The display stays dark while the page loads, then a brief, skippable startup leads to Finder. [Go straight to Finder](https://dills122.github.io/successmaker-computer-lab/#desktop) or use an app link to bypass startup. The simulator uses one foreground window at a time.
+The lab opens with the Mac powered off. Click or tap the gold **Power On** button, or press Return or Space, to hear the startup chime and boot into Finder. **Skip Startup** takes you straight to the desktop. [Go straight to Finder](https://dills122.github.io/successmaker-computer-lab/#desktop) or use an app link to bypass startup. The simulator uses one foreground window at a time.
 
 - Click an icon once to select it. Double-click, double-tap or press Return to open it. Click the desktop to deselect.
 - Drag icons to arrange the desktop. Use **Edit → Undo Move** or **Special → Clean Up Desktop** to restore them.
@@ -33,9 +33,9 @@ The display stays dark while the page loads, then a brief, skippable startup lea
 - Drag the title bar to move a window. Double-click the title bar to roll it up or down. Zoom and restore with the square on the right.
 - The top-left close box returns to Finder. Reopening a student app resumes your work. The arcade reopens to the directory, where selecting a game resumes it. To switch directly, use the application menu by the clock.
 - Try the Control Strip at the bottom left to change desktop color, toggle sound, show the date, check the printer or open Finder Help.
-- The Mac plays a soft chime at startup. If your browser requires a click, **Play Startup Sound** appears under Welcome. Startup continues either way. The speaker beside the clock mutes the whole lab, including the quiet clicks when you open and close windows.
+- The speaker beside the clock mutes the whole lab, including the power sounds and the quiet clicks when you open and close windows.
 - The Apple menu offers **Restart** and **Shut Down**. Your work stays open in memory.
-- **Aquarium** starts the screen saver. It also appears after a minute on an idle desktop. Click or tap anywhere to wake the Mac. Moving the pointer leaves the aquarium running. Reduced motion skips automatic startup animation and the idle screen saver.
+- **Aquarium** starts the screen saver. It also appears after a minute on an idle desktop. Click or tap anywhere to wake the Mac. Moving the pointer leaves the aquarium running. Reduced motion shortens startup and disables the idle screen saver.
 
 Logging out or quitting closes the active student session. Pick the same student again to recover their scores. Reloading clears unfinished work, games, temporary documents, pictures and the print queue.
 

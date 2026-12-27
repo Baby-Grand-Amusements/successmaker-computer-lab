@@ -386,6 +386,6 @@ function route(){
 // the initial screen in one synchronous pass, before the browser can paint.
 document.body.hidden=false;
 layout();
-if(!location.hash&&!reduced())station.boot();
-else route();
+if(location.hash)route();
+else station.off();
 window.addEventListener('hashchange',route);

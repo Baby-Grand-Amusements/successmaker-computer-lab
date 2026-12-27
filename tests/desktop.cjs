@@ -27,7 +27,7 @@ async function run(page,file,engine){
   await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.down();
   await page.mouse.move(x,y,{steps:8});await page.mouse.up();
  };
- await page.goto(file);
+ await page.goto(file+'#desktop');
  await finder();
  assert.equal(await get('#scene').innerHTML(),'');
  await icon('open').click();await finder();
@@ -122,6 +122,8 @@ async function run(page,file,engine){
  try{
   phone.setDefaultTimeout(3500);
   await phone.goto(file);
+  await phone.getByRole('button',{name:'Power On'}).tap();
+  await phone.getByRole('button',{name:'Skip Startup'}).tap();
   await phone.locator('#arcShortcut').tap();
   assert(await phone.locator('#window').isHidden());
   await phone.locator('#arcShortcut').tap();
