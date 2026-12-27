@@ -34,8 +34,8 @@ The lab opens with the Mac powered off. Click or tap the gold **Power On** butto
 - The top-left close box returns to Finder. Reopening a student app resumes your work. The arcade reopens to the directory, where selecting a game resumes it. To switch directly, use the application menu by the clock.
 - Try the Control Strip at the bottom left to change desktop color, toggle sound, show the date, check the printer or open Finder Help.
 - The speaker beside the clock mutes the whole lab, including the power sounds and the quiet clicks when you open and close windows.
-- The Apple menu offers **Restart** and **Shut Down**. Your work stays open in memory.
-- **Aquarium** starts the screen saver. It also appears after a minute on an idle desktop. Click or tap anywhere to wake the Mac. Moving the pointer leaves the aquarium running. Reduced motion skips the [power-on zoom](docs/research.md#entering-the-mac), shortens startup and disables the idle screen saver.
+- Choose **Shut Down** from the Apple or Special menu to pull back from Finder and watch the picture shrink to a glowing line, then a dot. **Restart** stays inside the Mac. Your work stays in memory.
+- **Aquarium** starts the screen saver. It also appears after a minute on an idle desktop. Click or tap anywhere to wake the Mac. Moving the pointer leaves the aquarium running. Reduced motion skips the [power-on zoom](docs/research.md#entering-the-mac) and the shutdown animation, shortens startup and disables the idle screen saver.
 
 Logging out or quitting closes the active student session. Pick the same student again to recover their scores. Reloading clears unfinished work, games, temporary documents, pictures and the print queue.
 
