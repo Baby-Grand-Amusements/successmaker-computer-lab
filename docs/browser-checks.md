@@ -7,6 +7,7 @@
 Node.js 22 builds the full demo as a single file with embedded artwork and sound effects. Open `dist/index.html` directly in a browser. No server, account, or runtime dependencies are required.
 
 ```sh
+npm ci
 npm run build
 ```
 

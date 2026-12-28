@@ -16,13 +16,14 @@ Finish a lesson and a quiz, type three [Moon Mail messages](https://dills122.git
 
 ## What the lab remembers
 
-The four Lab Day check marks are shared by the fictional students. **Reset Day** clears the board. SuccessMaker and Reader keep their own score records for Jamie, Maya and Sam. The browser stores those four marks, numeric scores tied to preset IDs and [your Mac preferences](docs/lab-guide.md#using-the-mac). No names, passwords, typed documents, drawings or individual answers are stored. If browser storage is unavailable, records and preferences last until reload.
+The four Lab Day check marks are shared by the fictional students. **Reset Day** clears the board. SuccessMaker and Reader keep their own score records for Jamie, Maya and Sam. The browser stores those four marks, numeric scores tied to preset IDs, [your Mac preferences](docs/lab-guide.md#using-the-mac), and the Orbit Pop high scores with the names players type for them. No other names, passwords, typed documents, drawings or individual answers are stored. If browser storage is unavailable, records and preferences last until reload.
 
 ## Build and play offline
 
 Node.js 22 builds the full demo as a single file with embedded artwork and sound effects. Open `dist/index.html` directly in a browser. No server, account, or runtime dependencies are required.
 
 ```sh
+npm ci
 npm run build
 ```
 
@@ -30,6 +31,6 @@ See [browser checks and publishing](docs/browser-checks.md) or check the [Pages 
 
 ## Credits
 
-The desktop and educational software are new illustrations of remembered interfaces. The background and sticker sheets use generated artwork. The short effects in `assets/sounds` were made with OpenAI Sound, trimmed and mixed for the lab. The Mac also uses synthesized Web Audio effects. Historical material is linked in the [research notes](docs/research.md). Product names and marks belong to their respective owners.
+The desktop and educational software are new illustrations of remembered interfaces. The background and sticker sheets use generated artwork. The short effects in `assets/sounds` were made with OpenAI Sound, trimmed and mixed for the lab. The Mac also uses synthesized Web Audio effects. Orbit Pop keeps its high scores with [Scorecade](https://www.npmjs.com/package/scorecade). Historical material is linked in the [research notes](docs/research.md). Product names and marks belong to their respective owners.
 
 This is an unofficial tribute inspired by memories of SuccessMaker Enterprise, Accelerated Reader and Cool Math Games. It has no affiliation with the publishers or any school. All activities, demo profiles, classroom mail and awards are fictional. The login boxes are buttons. They cannot receive or transmit credentials.
