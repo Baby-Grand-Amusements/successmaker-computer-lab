@@ -10,7 +10,7 @@
 
 Double-click the yellow **Lab Day** notes. Ms. Reed left four optional jobs for Thursday, January 22. Finish a SuccessMaker lesson, take a Reader quiz, type three [Moon Mail messages](https://dills122.github.io/successmaker-computer-lab/#typing) and draw in Paint. Return to the notes for a sticker after each job and print an award when you have all four. Free time is always available.
 
-The four Lab Day check marks are shared by the fictional students. **Reset Day** clears the board. SuccessMaker and Reader keep their own score records for Jamie, Maya and Sam. The browser stores those four marks, numeric scores tied to preset IDs and [your Mac preferences](#using-the-mac). No names, passwords, typed documents, drawings or individual answers are stored. If browser storage is unavailable, records and preferences last until reload.
+The four Lab Day check marks are shared by the fictional students. **Reset Day** clears the board. SuccessMaker and Reader keep their own score records for Jamie, Maya and Sam. The browser stores those four marks, numeric scores tied to preset IDs, [your Mac preferences](#using-the-mac), and the Orbit Pop high scores with the names players type for them. No other names, passwords, typed documents, drawings or individual answers are stored. If browser storage is unavailable, records and preferences last until reload.
 
 ### Making things
 
@@ -49,7 +49,7 @@ Double-click **Orbit Pop • Unofficial**. Drag and release to fire or tap a tar
 
 Listen for the launcher, a ping on the side the marble hits and a clatter as loose marbles fall. Consecutive matches raise the pitch of the pops. Click the speaker by the clock to mute the whole Mac.
 
-This is an original game with its own illustrations, boards and scoring. The desktop game and its high score stay in memory until you reload.
+This is an original game with its own illustrations, boards and scoring. The high scores appear when a game ends and stay in this browser. The game itself stays in memory until you reload.
 
 ## Cool Math Games
 

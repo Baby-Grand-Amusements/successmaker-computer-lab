@@ -11,7 +11,10 @@ const orbitPop=(()=>{
   ['#ffd2e2','#fc3466','#890d4b','♥'],['#edff82','#72e32f','#136338','✚'],
   ['#ffdcff','#c466ff','#511492','☾'],['#d8fff8','#0ad5b1','#01585c','▲']
  ];
- let canvas,ctx,sky,state,frameId,previous,activePointer,showGuide=true,high=0;
+ // Scores stay in this browser. Without the library, the high score lasts for this visit.
+ let scores,run;
+ try{scores=Scorecade.createScores({game:'violet-orbit-pop',boards:{score:{name:'High Scores'}}})}catch{}
+ let canvas,ctx,sky,state,frameId,previous,activePointer,showGuide=true,high=scores?.best('score')||0;
  const get=s=>root.querySelector(s);
  const field=new Map();
  const index=(r,c)=>r*10+c;
@@ -67,7 +70,7 @@ const orbitPop=(()=>{
  function loadLevel(n,score){
   cancelAnimationFrame(frameId);frameId=null;activePointer=null;stopEffects();
   const [title,shots,rows]=levels[n];
-  field.clear();
+  field.clear();run=scores?.start();
   rows.forEach((s,r)=>[...s].forEach((ch,c)=>{
    if(ch!==' ')field.set(index(r,c),{...slot(r,c),color:+ch});
   }));
@@ -89,6 +92,9 @@ const orbitPop=(()=>{
  function finishRound(won){
   const last=won&&state.n===levels.length-1;
   state.over=true;state.particles=[];
+  // Every orbit counts, in case you leave after it. The board waits for the end of the game.
+  get('score-panel').toggleAttribute('no-scores',!run||won&&!last);
+  run?.finish({score:state.score});
   get('.opCard').hidden=false;
   get('.opCard b').textContent=last?'All orbits clear!':won?'Orbit clear!':'Out of orbit!';
   get('.opCard span').textContent=won?state.score+' points':state.shots?'The marbles reached the line.':'You used your last shot.';
@@ -186,7 +192,7 @@ const orbitPop=(()=>{
   }
  }
  function help(){
-  popup('Orbit Pop','<div class="about">'+icon('popIcon')+'<strong>Orbit Pop • Unofficial</strong></div><p>Drag to aim and release to launch. You can also tap a target, or use the arrow keys and Space. Hold Shift to fine-tune your aim. Bounce shots off the walls.</p><p>Link three or more matching symbols for 10 points each. Loose marbles fall for 25 each. Chain matches for bonuses. Clear all three orbits before you run out of shots or reach the red line.</p><p>The speaker in the menu bar turns sound effects on and off.</p><p>An original school computer game. The high score lasts for this visit.</p>');
+  popup('Orbit Pop','<div class="about">'+icon('popIcon')+'<strong>Orbit Pop • Unofficial</strong></div><p>Drag to aim and release to launch. You can also tap a target, or use the arrow keys and Space. Hold Shift to fine-tune your aim. Bounce shots off the walls.</p><p>Link three or more matching symbols for 10 points each. Loose marbles fall for 25 each. Chain matches for bonuses. Clear all three orbits before you run out of shots or reach the red line.</p><p>The speaker in the menu bar turns sound effects on and off.</p><p>An original school computer game. High scores are kept in this browser.</p>');
  }
  function restart(){ask('Start over?','Return to the first orbit with a fresh score?','New Game',()=>{loadLevel(0,0);root.focus()})}
  function toggleGuide(){showGuide=!showGuide;get('.opGuide').setAttribute('aria-pressed',String(showGuide));draw()}
@@ -197,7 +203,7 @@ const orbitPop=(()=>{
    return;
   }
   root.innerHTML='<div class="opConsole"><div class="opWell"><canvas width="480" height="600" tabindex="0" aria-label="Aim with left and right. Press Space to launch."></canvas>'+
-   '<div class="opCard" hidden><b></b><span></span><button type="button" class="classic opContinue"></button></div></div>'+
+   '<div class="opCard" hidden><score-panel layout="stack" rows="3"><b></b><span></span><button type="button" class="classic opContinue" autofocus></button></score-panel></div></div>'+
    '<aside><h2>Orbit<span>POP!</span></h2><div class="opStage"></div>'+
    '<div class="opMeter">SCORE<output class="opScore"></output>BEST<output class="opBest"></output></div>'+
    '<div class="opLoad"><div>NEXT<i role="img" class="opNext"></i></div><div>SHOTS<b class="opCount"></b></div></div>'+
