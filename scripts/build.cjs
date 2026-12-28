@@ -45,6 +45,9 @@ html = insert(insert(html, '/*STYLE*/', css), '/*SCRIPT*/', code);
 if (/<(form|input|textarea)\b|(?:src|href)="(?:file:|\/Users\/)|\b(localStorage|sessionStorage)\b/.test(html.replace(read('src/progress.js'), ''))) {
   throw Error('Unexpected data entry, local path or storage in the demo');
 }
+// Scorecade keeps Orbit Pop's high scores, with a box for the player's name.
+// It joins after the check above, which still covers everything else.
+html = insert(html, '/*SCORECADE*/', read('node_modules/scorecade/dist/scorecade.js'));
 const dest = path.join(root, 'dist');
 fs.mkdirSync(dest, { recursive: true });
 fs.writeFileSync(path.join(dest, 'index.html'), html);
