@@ -11,9 +11,9 @@ const orbitPop=(()=>{
   ['#ffd2e2','#fc3466','#890d4b','♥'],['#edff82','#72e32f','#136338','✚'],
   ['#ffdcff','#c466ff','#511492','☾'],['#d8fff8','#0ad5b1','#01585c','▲']
  ];
- // Scores stay in this browser. Without the library, the high score lasts for this visit.
+ // Everyone shares the scoreboard. Without the library, the high score lasts for this visit.
  let scores,run;
- try{scores=Scorecade.createScores({game:'violet-orbit-pop',boards:{score:{name:'High Scores'}}})}catch{}
+ try{scores=Scorecade.createScores({game:'violet-orbit-pop',url:'https://scores.shwimp.dev',savedAs:'shwimp-scores:v1',boards:{score:{name:'High Scores'}}})}catch{}
  let canvas,ctx,sky,state,frameId,previous,activePointer,showGuide=true,high=scores?.best('score')||0;
  const get=s=>root.querySelector(s);
  const field=new Map();
@@ -192,7 +192,7 @@ const orbitPop=(()=>{
   }
  }
  function help(){
-  popup('Orbit Pop','<div class="about">'+icon('popIcon')+'<strong>Orbit Pop • Unofficial</strong></div><p>Drag to aim and release to launch. You can also tap a target, or use the arrow keys and Space. Hold Shift to fine-tune your aim. Bounce shots off the walls.</p><p>Link three or more matching symbols for 10 points each. Loose marbles fall for 25 each. Chain matches for bonuses. Clear all three orbits before you run out of shots or reach the red line.</p><p>The speaker in the menu bar turns sound effects on and off.</p><p>An original school computer game. High scores are kept in this browser.</p>');
+  popup('Orbit Pop','<div class="about">'+icon('popIcon')+'<strong>Orbit Pop • Unofficial</strong></div><p>Drag to aim and release to launch. You can also tap a target, or use the arrow keys and Space. Hold Shift to fine-tune your aim. Bounce shots off the walls.</p><p>Link three or more matching symbols for 10 points each. Loose marbles fall for 25 each. Chain matches for bonuses. Clear all three orbits before you run out of shots or reach the red line.</p><p>The speaker in the menu bar turns sound effects on and off.</p><p>An original school computer game. High scores are public. Everyone can see your name, so don’t use your full name.</p>');
  }
  function restart(){ask('Start over?','Return to the first orbit with a fresh score?','New Game',()=>{loadLevel(0,0);root.focus()})}
  function toggleGuide(){showGuide=!showGuide;get('.opGuide').setAttribute('aria-pressed',String(showGuide));draw()}

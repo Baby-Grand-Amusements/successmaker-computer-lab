@@ -38,7 +38,7 @@ score-panel::part(button){color:#111;border:1px solid #111;border-radius:7px;bac
 /* A list like those in the Finder, with the player's own row selected. */
 score-panel::part(board-box){padding:0;border:1px solid #111;box-shadow:-1px -1px #999,1px 1px white}
 score-panel::part(head){margin:0;padding:.5cqw .8cqw;border-bottom:1px solid #111;background:linear-gradient(#eee,#cecece);box-shadow:inset 1px 1px white}
-score-panel::part(blank){visibility:visible}
+score-panel::part(blank){visibility:inherit}
 score-panel::part(even){background:#ebedff}
 score-panel::part(me){background:#261b91;color:white;--score-muted:#d3d3ff}
 score-panel::part(value){font-family:Monaco,monospace}

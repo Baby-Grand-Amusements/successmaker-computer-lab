@@ -16,7 +16,9 @@ Finish a lesson and a quiz, type three [Moon Mail messages](https://dills122.git
 
 ## What the lab remembers
 
-The four Lab Day check marks are shared by the fictional students. **Reset Day** clears the board. SuccessMaker and Reader keep their own score records for Jamie, Maya and Sam. The browser stores those four marks, numeric scores tied to preset IDs, [your Mac preferences](docs/lab-guide.md#using-the-mac), and the Orbit Pop high scores with the names players type for them. No other names, passwords, typed documents, drawings or individual answers are stored. If browser storage is unavailable, records and preferences last until reload.
+The four Lab Day check marks are shared by the fictional students. **Reset Day** clears the board. SuccessMaker and Reader keep their own score records for Jamie, Maya and Sam. The browser stores those four marks, numeric scores tied to preset IDs, [your Mac preferences](docs/lab-guide.md#using-the-mac), and your best score in Orbit Pop, with your name if you add one. No other names, passwords, typed documents, drawings or individual answers are stored. If browser storage is unavailable, records and preferences last until reload.
+
+Only Orbit Pop goes online, for its [public scoreboard](docs/lab-guide.md#orbit-pop).
 
 ## Build and play offline
 
