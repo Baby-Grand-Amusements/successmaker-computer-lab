@@ -203,7 +203,7 @@ const orbitPop=(()=>{
    return;
   }
   root.innerHTML='<div class="opConsole"><div class="opWell"><canvas width="480" height="600" tabindex="0" aria-label="Aim with left and right. Press Space to launch."></canvas>'+
-   '<div class="opCard" hidden><score-panel layout="stack" rows="3"><b></b><span></span><button type="button" class="classic opContinue" autofocus></button></score-panel></div></div>'+
+   '<div class="opCard" hidden><score-panel compact layout="stack" rows="5"><div class="opSays">'+icon('popIcon')+'<b></b><span></span></div><button type="button" slot="after" class="classic primary opContinue" autofocus></button></score-panel></div></div>'+
    '<aside><h2>Orbit<span>POP!</span></h2><div class="opStage"></div>'+
    '<div class="opMeter">SCORE<output class="opScore"></output>BEST<output class="opBest"></output></div>'+
    '<div class="opLoad"><div>NEXT<i role="img" class="opNext"></i></div><div>SHOTS<b class="opCount"></b></div></div>'+

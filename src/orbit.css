@@ -21,21 +21,28 @@
 .opPad{display:grid;grid-template-columns:1fr 1.43fr 1fr;gap:.6cqw}
 .opConsole .opPad button{border-radius:1.6cqw;height:6.2cqw}
 .opConsole .opPad .opShoot{background:linear-gradient(#fffe8d,#ff9908);color:#552a05;border-color:#ffc049;font-size:2.75cqw}
-.opCard{position:absolute;inset:28% 9% auto;display:grid;justify-items:center;gap:1.9cqw;background:#ddd;border:.46cqw outset white;box-shadow:0 1cqw 1.3cqw #0008;padding:3cqw 1cqw;color:#171347}
-.opCard b{font-size:4.55cqw}.opCard button{font-size:2.7cqw}
-/* The end of a game brings the high scores and fills the well. A cleared orbit only shows its points. */
-.opCard:not(:has([no-scores])){inset:1% 3% auto;max-height:98%;padding:1.3cqw;overflow:auto;z-index:1}
+.opCard{position:absolute;inset:28% 9% auto;background:#ddd;border:1px solid #101019;box-shadow:inset 1px 1px white,inset -1px -1px #666,0 1cqw 1.3cqw #0008;padding:2cqw;color:#111;font:2.2cqw/1.35 var(--charcoal)}
+.opSays{display:grid;grid-template-columns:7.4cqw 1fr;column-gap:1.8cqw;align-items:center}
+.opSays svg{grid-row:1/3;width:7.4cqw;height:7.4cqw}
+.opSays b{align-self:end;font-size:3.5cqw;line-height:1.1}.opSays span{align-self:start}
+.opCard button{font-size:2.3cqw;min-height:4.4cqw;padding:.4cqw 2.4cqw}
+/* The end of a game brings the high scores, in the same dialog. A cleared orbit only shows its points. */
+.opCard:not(:has([no-scores])){inset:3% 4% auto;max-height:95%;overflow:auto;z-index:1}
 .opCard:has([waiting]){visibility:hidden}
-score-panel{width:100%;--score-font:Geneva,Arial,sans-serif;--score-size:2.1cqw;--score-gap:1.2cqw;--score-radius:0px;--score-text:white;--score-muted:#b6cbff;--score-surface:#111937;--score-line:#354e86;--score-accent:#ffe84c;--score-on-accent:#111645}
+score-panel{--score-font:var(--charcoal);--score-size:2.1cqw;--score-gap:1.2cqw;--score-radius:0px;--score-text:#111;--score-muted:#4c4a5c;--score-surface:white;--score-line:transparent;--score-accent:#261b91;--score-on-accent:white}
 score-panel:not(:defined){display:contents}
-score-panel::part(content){display:grid;justify-items:center;gap:1.9cqw}
-score-panel:not([no-scores])::part(content){gap:1cqw}
-score-panel::part(box){border:.45cqw inset #758fc8}
-score-panel::part(input){border:.3cqw inset #758fc8;background:white;color:#111645}
-score-panel::part(button){border:.3cqw outset #ffc049;background:linear-gradient(#fffe8d,#ff9908);color:#552a05}
-score-panel::part(title){color:#fff5c6}
-score-panel::part(value){font-family:Monaco,monospace;color:#7bff95}
-score-panel::part(me){background:#2a4076}
+score-panel::part(form-box){padding:0;border:0;background:none}
+score-panel::part(result){font-weight:bold}
+score-panel::part(input){border:1px solid #111;box-shadow:inset 1px 1px #999}
+score-panel::part(button){color:#111;border:1px solid #111;border-radius:7px;background:linear-gradient(#eee,#cecece);box-shadow:inset 1px 1px white,inset -1px -1px #888}
+/* A list like those in the Finder, with the player's own row selected. */
+score-panel::part(board-box){padding:0;border:1px solid #111;box-shadow:-1px -1px #999,1px 1px white}
+score-panel::part(head){margin:0;padding:.5cqw .8cqw;border-bottom:1px solid #111;background:linear-gradient(#eee,#cecece);box-shadow:inset 1px 1px white}
+score-panel::part(blank){visibility:visible}
+score-panel::part(even){background:#ebedff}
+score-panel::part(me){background:#261b91;color:white;--score-muted:#d3d3ff}
+score-panel::part(value){font-family:Monaco,monospace}
+score-panel::part(after){text-align:right;padding:2px}
 .opNote{background:#ddd;box-shadow:inset 1px 1px #888,inset -1px -1px white;font:2.17cqw/3.93cqw Geneva,Arial;text-align:center}
 @media(max-width:500px) and (orientation:portrait){
  #window[data-app=orbit]{width:min(100vw - 12px,(100dvh - 85px)*.74)}
@@ -49,15 +56,18 @@ score-panel::part(me){background:#2a4076}
  .opConsole aside button,.opConsole .opPad .opShoot{font-size:3.5cqw;min-height:7.2cqw}
  .opConsole .opPad button{height:100%}
  .opNote{font-size:3.25cqw;line-height:1.3;padding:1.5cqw}
- .opCard{font-size:3.7cqw}.opCard button{font-size:4cqw}
- score-panel{--score-size:3.2cqw;--score-gap:1.8cqw}
+ .opCard{font-size:3.4cqw;padding:2.6cqw}.opCard button{font-size:3.7cqw;min-height:7.6cqw}
+ .opSays{grid-template-columns:11cqw 1fr}.opSays svg{width:11cqw;height:11cqw}.opSays b{font-size:5cqw}
+ score-panel{--score-size:3.3cqw;--score-gap:1.8cqw}
 }
 /* On a phone held sideways the well is too small, so the scores get the whole screen. */
 @media(max-height:480px){
- .opCard:not(:has([no-scores])){position:fixed;inset:50% auto auto 50%;translate:calc(-50% - var(--x,0px)) calc(-50% - var(--y,0px));width:min(94vw,600px);max-height:calc(100dvh - var(--bar) - 10px);padding:8px;font-size:14px}
- .opCard:not(:has([no-scores])) :is(b,button){font-size:16px}
- score-panel{--score-size:12px;--score-gap:8px}
- score-panel:not([no-scores])::part(content){grid-auto-flow:column;align-items:center}
- /* The form is beside the board, with room for the names of four other players, so that nothing moves when it closes. */
- score-panel::part(scores){flex-direction:row}
+ .opCard:not(:has([no-scores])){position:fixed;inset:50% auto auto 50%;translate:calc(-50% - var(--x,0px)) calc(-50% - var(--y,0px));width:min(94vw,600px);max-height:calc(100dvh - var(--bar) - 10px);padding:10px;font-size:13px}
+ .opCard:not(:has([no-scores])) .opSays{grid-template-columns:36px auto 1fr;column-gap:10px}
+ .opCard:not(:has([no-scores])) .opSays svg{grid-row:1;width:36px;height:36px}
+ .opCard:not(:has([no-scores])) .opSays :is(b,span){align-self:center}
+ .opCard:not(:has([no-scores])) b{font-size:18px}
+ .opCard:not(:has([no-scores])) button{font-size:14px;min-height:28px;padding:3px 14px}
+ score-panel{--score-size:13px;--score-gap:8px}
+ score-panel::part(scores){flex-direction:row;column-gap:18px}
 }
