@@ -10,7 +10,7 @@
 
 Double-click the yellow **Lab Day** notes. Ms. Reed left four optional jobs for Thursday, January 22. Finish a SuccessMaker lesson, take a Reader quiz, type three [Moon Mail messages](https://dills122.github.io/successmaker-computer-lab/#typing) and draw in Paint. Return to the notes for a sticker after each job and print an award when you have all four. Free time is always available.
 
-The four Lab Day check marks are shared by the fictional students. **Reset Day** clears the board. SuccessMaker and Reader keep their own score records for Jamie, Maya and Sam. The browser stores those four marks, numeric scores tied to preset IDs, [your Mac preferences](#using-the-mac), and the Orbit Pop high scores with the names players type for them. No other names, passwords, typed documents, drawings or individual answers are stored. If browser storage is unavailable, records and preferences last until reload.
+The four Lab Day check marks are shared by the fictional students. **Reset Day** clears the board. SuccessMaker and Reader keep their own score records for Jamie, Maya and Sam. The browser stores those four marks, numeric scores tied to preset IDs, [your Mac preferences](#using-the-mac), and your best score in Orbit Pop, with your name if you add one. No other names, passwords, typed documents, drawings or individual answers are stored. If browser storage is unavailable, records and preferences last until reload.
 
 ### Making things
 
@@ -49,7 +49,16 @@ Double-click **Orbit Pop • Unofficial**. Drag and release to fire or tap a tar
 
 Listen for the launcher, a ping on the side the marble hits and a clatter as loose marbles fall. Consecutive matches raise the pitch of the pops. Click the speaker by the clock to mute the whole Mac.
 
-This is an original game with its own illustrations, boards and scoring. The high scores appear when a game ends and stay in this browser. The game itself stays in memory until you reload.
+This is an original game with its own illustrations, boards and scoring. The game itself stays in memory until you reload.
+
+The high scores appear when a game ends. They are a public scoreboard for today, this week and all time.
+
+- **A name is optional.** Choose **Skip** and your score stays on your device.
+- **Everyone can see your name and scores**, so don't use your full name. **Change name** also lets you remove all your scores.
+- **One name works in every game** on this site that shares these scoreboards.
+- **The game plays the same without a connection.** A game that started online and couldn't be posted is sent the next time you open Orbit Pop, if that is within a day.
+
+Orbit Pop contacts `scores.shwimp.dev` when it shows a scoreboard, starts a game or posts a score. If you choose a name, the service stores that name, your best scores, and your games from the last 7 days. It also keeps a scrambled fingerprint of your network and browser type for 30 days, to limit spam and to recognize you if you clear your browser. It never stores your network address.
 
 ## Cool Math Games
 
