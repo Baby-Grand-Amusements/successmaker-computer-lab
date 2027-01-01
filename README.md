@@ -2,17 +2,17 @@
 
 It’s January 2004. Your iMac is off, Ms. Reed has left four jobs on a yellow note, and the arcade is a double-click away.
 
-**[Power up the Mac](https://dills122.github.io/successmaker-computer-lab/)** · [Lab Day checklist](https://dills122.github.io/successmaker-computer-lab/#day) · [Mac controls](docs/lab-guide.md#using-the-mac)
+**[Power up the Mac](https://baby-grand-amusements.github.io/successmaker-computer-lab/)** · [Lab Day checklist](https://baby-grand-amusements.github.io/successmaker-computer-lab/#day) · [Mac controls](docs/lab-guide.md#using-the-mac)
 
-[![The Classroom folder on the simulated Mac desktop](docs/finder.png)](https://dills122.github.io/successmaker-computer-lab/)
+[![The Classroom folder on the simulated Mac desktop](docs/finder.png)](https://baby-grand-amusements.github.io/successmaker-computer-lab/)
 
 ## Choose an activity
 
-- **[SuccessMaker](https://dills122.github.io/successmaker-computer-lab/#successmaker)** — Press **Return** to sign in as a fictional student. Choose **Classroom**, then click the teal laptop to begin a lesson.
-- **[Accelerated Reader](https://dills122.github.io/successmaker-computer-lab/#reader)** — Take a quiz, then check your progress.
-- **[Cool Math Games](https://dills122.github.io/successmaker-computer-lab/#arcade)** — Head straight to [Field Day Lemonade Stand](https://dills122.github.io/successmaker-computer-lab/#lemonade) or [Orbit Pop](https://dills122.github.io/successmaker-computer-lab/#orbit).
+- **[SuccessMaker](https://baby-grand-amusements.github.io/successmaker-computer-lab/#successmaker)** — Press **Return** to sign in as a fictional student. Choose **Classroom**, then click the teal laptop to begin a lesson.
+- **[Accelerated Reader](https://baby-grand-amusements.github.io/successmaker-computer-lab/#reader)** — Take a quiz, then check your progress.
+- **[Cool Math Games](https://baby-grand-amusements.github.io/successmaker-computer-lab/#arcade)** — Head straight to [Field Day Lemonade Stand](https://baby-grand-amusements.github.io/successmaker-computer-lab/#lemonade) or [Orbit Pop](https://baby-grand-amusements.github.io/successmaker-computer-lab/#orbit).
 
-Finish a lesson and a quiz, type three [Moon Mail messages](https://dills122.github.io/successmaker-computer-lab/#typing) and draw in Paint. Return to the yellow notes to collect stickers and print your award. The [lab guide](docs/lab-guide.md) covers every activity, desktop shortcuts and screenshots.
+Finish a lesson and a quiz, type three [Moon Mail messages](https://baby-grand-amusements.github.io/successmaker-computer-lab/#typing) and draw in Paint. Return to the yellow notes to collect stickers and print your award. The [lab guide](docs/lab-guide.md) covers every activity, desktop shortcuts and screenshots.
 
 ## What the lab remembers
 

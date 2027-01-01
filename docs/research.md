@@ -54,7 +54,7 @@ The [Pearson school proposal, page 4](https://agenda.brevardschools.org/publishi
 
 The original screenshots show password prompts. This demo skips them. The original five readings and local retellings use illustrative quiz IDs, levels and points. The print-book shelf uses historical catalog data as described below. All quiz questions were written for this project. No publisher software or courseware is included.
 
-[![The project's two student applications](classroom.png)](https://dills122.github.io/successmaker-computer-lab/#reader)
+[![The project's two student applications](classroom.png)](https://baby-grand-amusements.github.io/successmaker-computer-lab/#reader)
 
 ## Classroom clues in print
 
@@ -66,7 +66,7 @@ The original screenshots show password prompts. This demo skips them. The origin
 
 [Web Design Museum’s 2004 Cool Math Games screenshot](https://www.webdesignmuseum.org/gallery/cool-math-games-in-2004) shows a black page, small multicolored navigation, a ringed planet, red section borders, a featured title and a yellow grid with blue underlined links. The directory lists Lemonade Stand, Lunar Lander, All Lights, Tower of Hanoi, several arithmetic challenges and others. The [teacher guide](https://www.coolmath4teachers.com/cool-math-games.html) describes using simulation and strategy games in class. It does not date individual releases.
 
-[![Arcade directory and three games from this project](arcade.png)](https://dills122.github.io/successmaker-computer-lab/#arcade)
+[![Arcade directory and three games from this project](arcade.png)](https://baby-grand-amusements.github.io/successmaker-computer-lab/#arcade)
 
 The featured game and the six directory links lead to original browser games. We drew a new directory header, added a dice banner in place of advertising, and built local Back, Forward and Home controls. The portal, fictional intranet address and game art are new. No archived games or assets are bundled. **Links** points to the museum and to the official [Lemonade Stand](https://www.coolmathgames.com/0-lemonade-stand) and [Tower of Hanoi](https://www.coolmathgames.com/0-tower-of-hanoi) pages. Those sites may offer different versions today.
 
@@ -80,7 +80,7 @@ The [2004 directory](https://www.webdesignmuseum.org/gallery/cool-math-games-in-
 
 [Coolmath’s Lemonade Stand](https://www.coolmathgames.com/0-lemonade-stand) lists a 1998 release and describes ingredients, recipes, pricing and the weather. The [Lemonade Stand Daily Guide, PDF page 72](https://www.sos.ms.gov/adminsearch/ACCode/00000482c.pdf#page=72) asks students to collect customer reactions and investigate supply costs, leftovers and selling out. This later classroom document helps explain how teachers used the simulation. It does not establish the appearance of the 2004 game.
 
-[![An original school fundraiser inside the classroom Mac](lemonade.png)](https://dills122.github.io/successmaker-computer-lab/#lemonade)
+[![An original school fundraiser inside the classroom Mac](lemonade.png)](https://baby-grand-amusements.github.io/successmaker-computer-lab/#lemonade)
 
 Our schoolyard, visitors, fundraiser, sales model and change-making challenge are original. Four days of school events supply eight chances to adjust the mix. Customers comment as they pass, and the account book breaks down each session. No Flash player, embedded site, or publisher files are needed.
 
