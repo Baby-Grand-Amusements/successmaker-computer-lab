@@ -75,7 +75,8 @@ async function run(page,file,engine){
     hit(' ');
    }
   },moves);
-  assert(await get('.opCard').isVisible());
+  // The final card stays hidden while the scoreboard resolves its offline fallback.
+  await get('.opCard').waitFor({state:'visible'});
   assert.equal(await get('.opContinue').textContent(),n<2?'Next Orbit':'Play Again');
   await click('.opContinue');
  }
