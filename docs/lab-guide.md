@@ -4,18 +4,18 @@
 
 [Lab Day](#computer-lab-day) · [Mac controls](#using-the-mac) · [Orbit Pop](#orbit-pop) · [Arcade](#cool-math-games) · [Reader](#accelerated-reader) · [Lessons](#at-your-desk)
 
-## [Computer Lab Day](https://dills122.github.io/successmaker-computer-lab/#day)
+## [Computer Lab Day](https://baby-grand-amusements.github.io/successmaker-computer-lab/#day)
 
-[![Ms. Reed’s checklist, class rules and stickers pinned to the board](day.png)](https://dills122.github.io/successmaker-computer-lab/#day)
+[![Ms. Reed’s checklist, class rules and stickers pinned to the board](day.png)](https://baby-grand-amusements.github.io/successmaker-computer-lab/#day)
 
-Double-click the yellow **Lab Day** notes. Ms. Reed left four optional jobs for Thursday, January 22. Finish a SuccessMaker lesson, take a Reader quiz, type three [Moon Mail messages](https://dills122.github.io/successmaker-computer-lab/#typing) and draw in Paint. Return to the notes for a sticker after each job and print an award when you have all four. Free time is always available.
+Double-click the yellow **Lab Day** notes. Ms. Reed left four optional jobs for Thursday, January 22. Finish a SuccessMaker lesson, take a Reader quiz, type three [Moon Mail messages](https://baby-grand-amusements.github.io/successmaker-computer-lab/#typing) and draw in Paint. Return to the notes for a sticker after each job and print an award when you have all four. Free time is always available.
 
 The four Lab Day check marks are shared by the fictional students. **Reset Day** clears the board. SuccessMaker and Reader keep their own score records for Jamie, Maya and Sam. The browser stores those four marks, numeric scores tied to preset IDs, [your Mac preferences](#using-the-mac), and your best score in Orbit Pop, with your name if you add one. No other names, passwords, typed documents, drawings or individual answers are stored. If browser storage is unavailable, records and preferences last until reload.
 
 ### Making things
 
-- [Computer Lab Paint](https://dills122.github.io/successmaker-computer-lab/#paint) has six tools, 20 colors and eight stamps. Hold Space and use the arrow keys on the paper to draw with a keyboard. Choose **Save PNG** to download your picture.
-- [SimpleText](https://dills122.github.io/successmaker-computer-lab/#writer) lets you type and format a story. **Save** puts a copy called *My Story* on the simulated desktop for this visit. **Export** downloads a plain text file. Keep personal details out of the story.
+- [Computer Lab Paint](https://baby-grand-amusements.github.io/successmaker-computer-lab/#paint) has six tools, 20 colors and eight stamps. Hold Space and use the arrow keys on the paper to draw with a keyboard. Choose **Save PNG** to download your picture.
+- [SimpleText](https://baby-grand-amusements.github.io/successmaker-computer-lab/#writer) lets you type and format a story. **Save** puts a copy called *My Story* on the simulated desktop for this visit. **Export** downloads a plain text file. Keep personal details out of the story.
 - **Print** sends your work to PrintMonitor. Check the queue from the Apple menu or the Control Strip. When the last sheet runs out, choose **Add Paper**. Only **System Print** opens the browser’s print dialog.
 - Look inside **Macintosh HD → Shared** for a drawing and a book report left behind by the last class. One folder has a very specific instruction on it.
 
@@ -25,7 +25,7 @@ The lab opens with the Mac powered off. Choose a swatch below the Mac to try one
 
 The lab remembers the case, desktop picture, icon positions, sound, date or time display, Control Strip and Finder folder view in this browser. Muting the speaker also silences the next startup. Reloading clears open windows and unsaved work.
 
-Press Tab from the power button and use the arrow keys to change colors. Escape returns focus to the power button. Click or tap the gold **Power On** button, or press Return or Space, to hear the startup chime and boot into Finder. The Welcome panel lights up inside the glass and expands to fill your screen. **Skip Startup** takes you straight to the desktop. [Go straight to Finder](https://dills122.github.io/successmaker-computer-lab/#desktop) or use an app link to bypass startup. The simulator uses one foreground window at a time.
+Press Tab from the power button and use the arrow keys to change colors. Escape returns focus to the power button. Click or tap the gold **Power On** button, or press Return or Space, to hear the startup chime and boot into Finder. The Welcome panel lights up inside the glass and expands to fill your screen. **Skip Startup** takes you straight to the desktop. [Go straight to Finder](https://baby-grand-amusements.github.io/successmaker-computer-lab/#desktop) or use an app link to bypass startup. The simulator uses one foreground window at a time.
 
 - Click an icon once to select it. Double-click, double-tap or press Return to open it. Click the desktop to deselect.
 - Drag an icon to an empty spot. Finder remembers its position the next time you boot up in this browser. Small screens use a compact grid and keep your saved layout for when you return to a larger screen.
@@ -41,9 +41,9 @@ Press Tab from the power button and use the arrow keys to change colors. Escape 
 
 Logging out or quitting closes the active student session. Pick the same student again to recover their scores. Reloading clears unfinished work, games, temporary documents, pictures and the print queue.
 
-## [Orbit Pop](https://dills122.github.io/successmaker-computer-lab/#orbit)
+## [Orbit Pop](https://baby-grand-amusements.github.io/successmaker-computer-lab/#orbit)
 
-[![Orbit Pop and the classroom Mac](orbit.png)](https://dills122.github.io/successmaker-computer-lab/#orbit)
+[![Orbit Pop and the classroom Mac](orbit.png)](https://baby-grand-amusements.github.io/successmaker-computer-lab/#orbit)
 
 Double-click **Orbit Pop • Unofficial**. Drag and release to fire or tap a target. Use Left and Right to aim, Shift to fine-tune and Space to shoot. The dotted line shows wall rebounds. Connect at least three matching symbols. A popped marble earns 10 points, a loose one earns 25 and consecutive matches add a bonus. Clear three orbits before running out of shots or crossing the red line.
 
@@ -62,13 +62,13 @@ Orbit Pop contacts `scores.shwimp.dev` when it shows a scoreboard, starts a game
 
 ## Cool Math Games
 
-[![Classroom directory, Field Day Lemonade Stand, Moon Mail and Glow Grid](arcade.png)](https://dills122.github.io/successmaker-computer-lab/#arcade)
+[![Classroom directory, Field Day Lemonade Stand, Moon Mail and Glow Grid](arcade.png)](https://baby-grand-amusements.github.io/successmaker-computer-lab/#arcade)
 
 The simulated browser is a local school directory inspired by [a screenshot from 2004](https://www.webdesignmuseum.org/gallery/cool-math-games-in-2004). All seven games, their illustrations and their levels are original. The address bar is scenery. **Links** opens a list of optional online references, including four games listed on the 2004 page.
 
-### [Field Day Lemonade Stand](https://dills122.github.io/successmaker-computer-lab/#lemonade)
+### [Field Day Lemonade Stand](https://baby-grand-amusements.github.io/successmaker-computer-lab/#lemonade)
 
-[![The lemonade stand during a sale on the classroom Mac](lemonade.png)](https://dills122.github.io/successmaker-computer-lab/#lemonade)
+[![The lemonade stand during a sale on the classroom Mac](lemonade.png)](https://baby-grand-amusements.github.io/successmaker-computer-lab/#lemonade)
 
 Choose the featured game. The class starts with $10 and has four school days to earn another $55 for a field trip. Set the number of pitchers, recipe and price. The shop automatically includes enough supplies for the batch. Buy extra packs when prices look good. Unused supplies carry over, but the ice melts after lunch and mixed lemonade goes to waste at each bell.
 
@@ -89,11 +89,11 @@ Use **Home** or **Escape** to return to the directory. **Back** and **Forward** 
 
 ## Accelerated Reader
 
-[![Reader menu and quiz above the SuccessMaker column exercise and reading toolbar](classroom.png)](https://dills122.github.io/successmaker-computer-lab/#reader)
+[![Reader menu and quiz above the SuccessMaker column exercise and reading toolbar](classroom.png)](https://baby-grand-amusements.github.io/successmaker-computer-lab/#reader)
 
 In **Reader**, select a fictional student and choose **Login → Take Reading Practice Quizzes**.
 
-[![Ten print books from Heritage Elementary’s 2004 catalog](library.png)](https://dills122.github.io/successmaker-computer-lab/#reader)
+[![Ten print books from Heritage Elementary’s 2004 catalog](library.png)](https://baby-grand-amusements.github.io/successmaker-computer-lab/#reader)
 
 **Library Books** lists ten real print titles that appeared in a 2004 school quiz catalog and the 2007 third-grade top 20. **Book Card** offers a short original reading prompt. Use your own copy of the book for the quiz. **Read Here** offers five complete on-screen readings, including two original Aesop retellings. The [research notes](research.md) list the sources, years and exact ranks.
 
@@ -101,7 +101,7 @@ Click **Read** to turn the pages of an on-screen story. The literacy and newspap
 
 ## At your desk
 
-[![Five games and the completed sticker book](gameplay.png)](https://dills122.github.io/successmaker-computer-lab/#successmaker)
+[![Five games and the completed sticker book](gameplay.png)](https://baby-grand-amusements.github.io/successmaker-computer-lab/#successmaker)
 
 | Activity | How to play |
 | --- | --- |
